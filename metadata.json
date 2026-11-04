@@ -5,7 +5,9 @@
   "branch": "codex/privacy-appcheck",
   "checkpoints_count": 1,
   "files_touched": [
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "site/account-deletion/index.html",
+    "site/site-manifest.json"
   ],
   "sessions": [
     {
@@ -17,12 +19,11 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 85549,
+    "input_tokens": 501,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 888576,
-    "output_tokens": 9081,
-    "api_call_count": 14,
-    "subagent_tokens_complete": false
+    "cache_read_tokens": 184832,
+    "output_tokens": 2195,
+    "api_call_count": 2
   },
   "redaction": {
     "replacements": 4,
