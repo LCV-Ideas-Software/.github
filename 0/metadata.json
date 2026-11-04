@@ -1,0 +1,38 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6M9NBWJ0QPRA98SW2G57DM4",
+  "session_id": "01a1a897-142f-79e2-920d-32a3fb293703",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-04T22:07:54.1103331Z",
+  "branch": "codex/privacy-appcheck",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.1-sol",
+  "turn_id": "7c7ffda3035f",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 85549,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 888576,
+    "output_tokens": 9081,
+    "api_call_count": 14,
+    "subagent_tokens_complete": false
+  },
+  "redaction": {
+    "replacements": 4,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
