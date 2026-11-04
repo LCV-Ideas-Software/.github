@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6K8BM5TEDDKK9Q0T33E4C81",
+  "session_id": "01a1a638-f57e-77f1-a704-1d251a565a31",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-04T12:53:26.397522Z",
+  "branch": "codex/admiapp-59-account-deletion-ptbr",
+  "checkpoints_count": 2,
+  "files_touched": [
+    "THIRDPARTY.md"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.1-sol",
+  "turn_id": "b64c5f01bf53",
+  "checkpoint_transcript_start": 215,
+  "transcript_lines_at_start": 215,
+  "compact_transcript_start": 26,
+  "token_usage": {
+    "input_tokens": 148560,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1782400,
+    "output_tokens": 20632,
+    "api_call_count": 15,
+    "subagent_tokens_complete": false
+  },
+  "redaction": {
+    "replacements": 6,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}
