@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6KC5WWKT382T30YZQZJBN57",
+  "strategy": "manual-commit",
+  "branch": "codex/fix-site-checkpoint-discovery-20261104",
+  "checkpoints_count": 2,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 8989,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1682688,
+    "output_tokens": 13478,
+    "api_call_count": 9,
+    "subagent_tokens": {
+      "input_tokens": 835,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 212224,
+      "output_tokens": 301,
+      "api_call_count": 2
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 10,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
