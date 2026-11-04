@@ -6,7 +6,9 @@
   "checkpoints_count": 1,
   "files_touched": [
     "CHANGELOG.md",
-    "README.md"
+    "README.md",
+    "site/account-deletion/index.html",
+    "site/site-manifest.json"
   ],
   "sessions": [
     {
@@ -18,12 +20,11 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 93603,
+    "input_tokens": 2071,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 1262976,
-    "output_tokens": 13981,
-    "api_call_count": 16,
-    "subagent_tokens_complete": false
+    "cache_read_tokens": 457856,
+    "output_tokens": 4393,
+    "api_call_count": 4
   },
   "redaction": {
     "replacements": 6,
