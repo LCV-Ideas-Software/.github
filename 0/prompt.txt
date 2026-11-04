@@ -1,3 +1,176 @@
+TAREFA NATIVA — PREPARAR LOCALMENTE A PUBLICAÇÃO DO SITE PÚBLICO (.github), ADMIAPP-59
+
+Execute nesta sessão Codex CLI iniciada na raiz C:\Users\lcvle\lcv-workspace\.worktrees\admiapp-59-public-site-20261103. A raiz lançará esta CLI dentro da sessão autenticada persistente op run 68424. Não abra outra sessão op run, não leia/exporte segredos e não solicite uma nova aprovação para as ações locais expressamente autorizadas aqui.
+
+OBJETIVO E LIMITE DESTA EXECUÇÃO
+
+Preparar os commits locais reais das alterações pendentes já aprovadas do site institucional, com a meta account-deletion-api vazia e o canal de privacidade por e-mail disponível. PRIMEIRO vincule nativamente a sessão original comprovada e faça o commit do WIP aprovado; SOMENTE DEPOIS obtenha a main pelo Git remoto e integre-a localmente, com merge SSH-assinado se necessário. Esta execução termina com recibos locais concretos. Não publica branch, site, checkpoint ou relatório em serviço externo.
+
+PROIBIÇÕES
+
+Nenhum push, force-push, chamada de API, gh, PR, merge externo, deploy, dispatch ou criação de tracking. Nenhum handshake/amend de PR nesta execução: nenhuma PR será criada ou consultada aqui. Não invoque GPG/OpenPGP, não use --no-verify ou -n, não enfraqueça assinatura/hooks e não escreva trailers/checkpoints manualmente. Não use attach --force, IDs alheios, commits vazios ou edição cosmética para produzir captura. Não execute git reset --hard, git clean, stash pop/drop/clear nem restaure alterações alheias. Não atualize dependências, Actions, lockfiles ou ferramentas como manutenção incidental. Não abra nova revisão do código aprovado ou auditoria de outros repositórios.
+
+ESTADO DOCUMENTADO — LOCAL, NÃO REMOTO
+
+- Repositório: LCV-Ideas-Software/.github.
+- Branch: codex/admiapp-59-account-deletion-ptbr.
+- HEAD inventariado: f90616330f714e65a88815cbacfee20956f1b8a2.
+- Ref LOCAL de acompanhamento da branch: 9b61b28c0d8ee4bfe6672243dc963e095059aa96.
+- Ref LOCAL origin/main: feb21bc2abefeeaecaeedabe43d4b964a3e8420a.
+- Base comum LOCAL: 671cb9b93fd41c7d0c7170c8b920e2ccff58b993.
+- Comparação histórica local: dois commits exclusivos da branch e um da main; dois à frente da ref local da branch. Não chame esses dados de estado remoto atual.
+- Oito arquivos modificados, sem staging no inventário. Há oito stashes, enumerados em public-local-state.json; o stash da integração anterior é 6cb325c149cc99497f2639db8c81ada06705808a. Todos devem ser preservados por OID, mesmo se a numeração stash@ mudar por atividade alheia.
+
+ESCOPO EXATO DO WIP APROVADO
+
+.github/workflows/pages.yml
+.github/workflows/site-parity.yml
+.node-version
+CHANGELOG.md
+README.md
+site/account-deletion/index.html
+site/site-manifest.json
+test/institutional-boundary.test.mjs
+
+Não acrescente temp/, configurações locais, arquivos de outra tarefa ou nova superfície executável ao commit. Esta lista não autoriza sobrescrever conteúdo que tenha mudado desde o inventário. Identifique e preserve qualquer divergência de autoria ou escopo antes do staging.
+
+PROVAS A LER, SEM REPETIR A REVISÃO OU OS TESTES
+
+Dentro desta worktree:
+- temp/sites-readiness-local-inventory/report.md
+- temp/sites-readiness-local-inventory/result.json
+- temp/sites-readiness-local-inventory/public-local-state.json
+- temp/sites-readiness-local-inventory/site-parity-inventory.json
+- temp/sites-readiness-local-inventory/source-session-proof.json
+- temp/whole-review-fixes/result.json e tests.log
+- temp/node26-pin-migration-result.json
+- temp/site-pr-body.md
+- .entire/settings.json e .entire/settings.local.json
+- temp/entire/private-checkpoint-configuration.txt
+
+Recibo único de paridade: SHA-256 03bcf3228caee419d1e1f620248a5cfa94cd5bfc982370d74afe416e5413558c; 32 arquivos idênticos em cada site e 31 entradas em cada manifesto. HTML aprovado: 49af8e050cd9d93d1ad93c5a075cf36cf1fc8c49f10afbfceeb8c3dc0d563895. Manifesto aprovado: 2afd40ef40708d6e3df5d1e8ccc6918090e5b3b4c6e08ff5f84afb559dd36d9e. Oito hashes do WIP estão em public-local-state.json.
+
+Já passaram 14/14 testes locais na rodada whole-review-fixes, sem falhas/skips, em Node v26.13.0. NÃO repita essa suíte, o navegador, auditorias, instalações ou builds apenas para fazer commit. As 13 execuções de navegador foram simuladas e antecedem o HTML final; não as apresente como execução no hash atual ou como integração real. Conferência leve de hashes/estado, staging e assinatura é parte desta preparação, não uma nova bateria.
+
+PROVENIÊNCIA COMPROVADA
+
+Sessão original: 01a1a41a-1b73-79d0-9ef6-47bbf47a3ba7.
+Origem: C:\Users\lcvle\lcv-workspace.
+Rollout original: C:\Users\lcvle\.codex\sessions\2026\11\03\rollout-2026-11-03T22-08-56-01a1a41a-1b73-79d0-9ef6-47bbf47a3ba7.jsonl.
+Prova metadata: temp/sites-readiness-local-inventory/source-session-proof.json, SHA-256 d9f62f3a5654d824f8a2f9def91c789d632cd1dde79112aa0b93d51c9a1303fe.
+
+As chamadas custom_tool_call 4625 e 4632 contêm apply_patch Update File nas páginas dos dois sites; os resultados correspondentes são custom_tool_call_output 4628 e 4635. A prova exclui leitura e patch apenas temporário. Ela demonstra edição real das páginas, sem atribuir automaticamente todos os oito arquivos à sessão nem provar upload remoto. Não copie o rollout, prompts, código ou dados pessoais para recibos.
+
+ORDEM OBRIGATÓRIA
+
+1. PREFLIGHT LOCAL E HOOKS
+
+Leia os AGENTS aplicáveis e .entire/agent-guide.md. Confirme o diretório real e a raiz Git desta worktree; remova somente da sessão de processo um GIT_COMMON_DIR herdado de outro repositório, se existir. Confirme a branch esperada. Não faça checkout/reset para encaixar um estado inesperado.
+
+Crie todos os recibos desta execução somente em temp/site-publication-preparation/ desta worktree. Aponte TEMP, TMP, TMPDIR e os caches eventualmente necessários para esse temp local. Não mude CODEX_HOME nem configurações globais. Use português brasileiro e horários DD/MM/AAAA HH:MM:SS, Brasília, nos relatórios.
+
+Leia os helps nativos de entire status, entire agent list, entire session adopt e entire checkpoint list antes de usar opções cuja disponibilidade não esteja confirmada. Confira entire status --detailed e entire agent list. Confirme que os hooks Codex já existem e foram carregados no início desta CLI. Hooks adicionados depois do início não demonstram captura desta sessão: se houver ausência ou inconsistência, registre a evidência e pare antes do commit, sem improvisar captura.
+
+A proteção OBRIGATÓRIA é checkpoint_remote com provider github e repo LCV-Ideas-Software/.github-private, inclusive neste repositório público. A configuração local ignorada pelo Git e o recibo posterior à configuração documentam essa rota; o status.log histórico que dizia origin está ultrapassado. Confira a configuração efetiva e o status atual. Se o destino efetivo não for privado ou não for demonstrável, pare antes da adoção/commit. Não envie checkpoint, transcrição ou refs Entire ao origin público. Não modifique nem estagie settings.local.json.
+
+Registre HEAD, árvore, pais, branch, index, alterações, refs locais e OIDs de TODOS os stashes antes de qualquer mutação. Confronte os oito arquivos com public-local-state.json e os hashes HTML/manifesto aprovados. Garanta que a meta permaneça vazia. Preserve qualquer mudança alheia. Estado/index divergente não autoriza reset, unstaging de terceiros ou ampliação de escopo; registre a diferença e pare se ela impedir o commit restrito.
+
+Confira que o formato nativo de assinatura Git é ssh, usando a configuração gpg.format somente como leitura. Não invoque nem configure GPG/OpenPGP. Não imprima user.email, chaves, tokens, variáveis secretas ou metadados pessoais desnecessários. Falha de assinatura exige recibo concreto; não desabilite assinatura ou hook.
+
+2. ADOÇÃO NATIVA E PRIMEIRO COMMIT DO WIP APROVADO
+
+Depois dos helps/status/hooks, e antes do commit, execute nativamente:
+entire session adopt 01a1a41a-1b73-79d0-9ef6-47bbf47a3ba7 --from 'C:\Users\lcvle\lcv-workspace'
+
+Use a sintaxe exata confirmada pelo help instalado. Não invente flags ou use uma variante sem suporte. Execute a adoção uma vez e confira seu resultado nativo, a sessão de origem e a associação à worktree alvo. Se falhar, grave o erro original com exit/status/horário, redigindo apenas segredos e dados pessoais, e pare. Não selecione outra sessão, não fabrique trailer, não faça attach --force nem modifique fonte para gerar captura.
+
+Estagie exclusivamente os oito caminhos aprovados, após confirmar que seu conteúdo e o index permitem esse isolamento. Confira a lista staged e o diff staged quanto a espaço/escopo; temp/ e configurações locais devem estar ausentes. Faça o PRIMEIRO commit real, SSH-assinado, com:
+git commit -S -m 'fix(site): preparar formulário e preservar atendimento por e-mail'
+
+Esse commit vem ANTES de fetch/merge da main. Não execute a suíte 14/14 novamente para esse commit se os hashes aprovados não mudaram. Confira imediatamente SHA completo, tree, pais, assinatura criptográfica SSH, resultado de confiança local e trailers produzidos pelo hook. Use a listagem nativa local de checkpoints conforme o help para relacionar o ID real à sessão adotada e à ref local. Não assuma IDs a partir do inventário antigo.
+
+Se o checkpoint obrigatório não for produzido ou sua origem não for comprovável, registre a falha e pare antes de fetch. Não acrescente trailer ou ID manualmente nem invente um segundo commit para preencher a lacuna. A assinatura local G/U não deve ser promovida a GitHub Verified: registre separadamente validade criptográfica e confiança local, sem consulta de API. Capture/redaija a saída de verificação antes de persistir ou exibir qualquer dado pessoal.
+
+3. SOMENTE AGORA: LEITURA GIT REMOTA E INTEGRAÇÃO LOCAL DA MAIN
+
+Após o commit aprovado e sua captura verificável, estão autorizadas somente as leituras remotas Git necessárias: obter por Git nativo as refs reais refs/heads/main e refs/heads/codex/admiapp-59-account-deletion-ptbr do origin, e fazer fetch de main sem tags. Não use API, gh, Entire remoto, download de segredos ou push. Não reutilize como prova atual as refs locais registradas acima.
+
+Antes da primeira leitura remota, confirme que origin identifica exatamente LCV-Ideas-Software/.github, sem exibir credenciais ou userinfo da URL. Uma origem diferente exige erro concreto e interrupção; não a reconfigure silenciosamente.
+
+Registre comandos, horários, exits, nomes completos das refs e OIDs retornados. Registre separadamente o SHA de main anunciado pelo remoto e o SHA efetivamente obtido em FETCH_HEAD. Se houver mudança entre as leituras, descreva a diferença; não rotule um SHA antigo como estado atual. A branch remota pode estar ausente: preserve a resposta e não crie ref remota para contornar isso. Não sobrescreva deliberadamente ref de branch alheia.
+
+Use o commit main efetivamente obtido pelo fetch para decidir a integração. Se já for ancestral do HEAD, não crie merge desnecessário. Se uma atualização puder ser fast-forward, não force commit cosmético. Se houver divergência que precise de merge, faça merge LOCAL com assinatura SSH, opção -S e mensagem Conventional Commits; não use o alias --gpg-sign. Preserve os commits reais e os stashes existentes; não faça rebase/amend para reescrever o primeiro commit aprovado.
+
+Conflitos só autorizam resolução estritamente necessária à integração com a main, preservando código e dados de outras tarefas. Registre arquivos envolvidos e hashes antes/depois. Mudança relevante de HTML, manifesto, guardas ou workflows exige validação proporcional ao delta; se a integração só acrescentar documentação e mantiver os bytes relevantes aprovados, reutilize os recibos e não repita as suítes. Não afrouxe guardas para fazê-las passar. Não altere a meta vazia nem ative o formulário ou infraestrutura. Se um conflito não puder ser resolvido dentro desse escopo, preserve o estado e informe a evidência; não descarte o trabalho.
+
+Todo commit adicional real de integração precisa de assinatura SSH e captura/trailers nativos verificáveis. Não transporte trailers manualmente de outro commit. Não execute handshake/amend pós-PR: criação/consulta/publicação de PR continua fora deste escopo.
+
+4. RECIBO FINAL E ENTREGA, SEM PUSH
+
+Grave temp/site-publication-preparation/result.json e report.md com:
+- status final LOCAL_PREPARATION_COMPLETE_NO_PUSH ou STOPPED_WITH_REPRODUCIBLE_ERROR;
+- diretório, branch, HEAD/tree/pais iniciais, commit do WIP e commit/HEAD final após eventual integração;
+- cada checkpoint real, trailer literal nativo, ref local, sessão original adotada, sessão CLI atual e recibos de adoção/captura;
+- formato ssh, resultado da verificação criptográfica, confiança local e limites de GitHub Verified não consultado;
+- hashes dos oito caminhos antes do primeiro commit e no final, diferenças de integração e meta API ainda vazia;
+- status e index finais, OIDs dos oito stashes antes/depois e preservação de alterações alheias;
+- refs branch/main anunciadas pelo Git remoto, horários/exits, main obtida em FETCH_HEAD e decisão causal de integrar ou não;
+- testes anteriores 14/14 herdados dos recibos, sem confundir com testes desta execução; eventuais verificações novas necessárias ao delta, com comandos/exits próprios e sem somar rodadas;
+- zero push/API/PR/deploy/merge externo e nenhuma alegação de publicação ou upload remoto do checkpoint;
+- caminhos dos logs redigidos e qualquer falha original que impeça a conclusão.
+
+Não elimine temp/, recibos ou stashes nesta entrega intermediária: a raiz precisa preservá-los remotamente e coordenar a publicação posterior. Não deixe processos de validação dispensáveis ativos. Ao terminar, devolva somente estado concreto, SHA/tree/checkpoints, hashes e caminhos dos recibos. Não ofereça nem execute a etapa externa seguinte.
+
+Leitura adicional comprovada pela coordenação: strategy_options.checkpoint_remote é um objeto com provider=github e repo=LCV-Ideas-Software/.github-private. Não compare esse objeto com string e não altere a rota privada já correta.
+
+---
+
+Continue a preparação local já autorizada nesta mesma sessão Codex CLI e worktree. A falha anterior de adopt está preservada e não deve ser repetida: --from exige uma worktree Git que já acompanhe a sessão; a pasta mãe original não possui .git. Não inicialize Git na pasta mãe e não fabrique um repositório de origem.
+
+A ajuda nativa instalada de entire session attach declara explicitamente que importa sessões que não foram capturadas por hooks. Se o commit já possui checkpoint, adiciona a sessão a ele sem alterar o histórico Git. Esta é a alternativa oficial autorizada para recuperar a transcrição original comprovada. A autorização do operador para vincular as sessões pelo comando nativo attach --force está no Master Directive recebido; o único uso adicional permitido nesta continuação é anexar a sessão original real abaixo ao commit real do WIP aprovado desta worktree. A proibição desse comando no prompt anterior fica substituída somente por este caso concreto. Nenhuma autorização de publicação de branch/site ou de edição cosmética foi acrescentada.
+
+Sessão original comprovada: 01a1a41a-1b73-79d0-9ef6-47bbf47a3ba7. Transcrição global Codex em C:\Users\lcvle\.codex\sessions\2026\11\03\rollout-2026-11-03T22-08-56-01a1a41a-1b73-79d0-9ef6-47bbf47a3ba7.jsonl. A prova metadata do inventário relaciona as chamadas reais de edição das duas páginas; não atribua automaticamente todos os demais arquivos à sessão. Não copie nem imprima o rollout.
+
+Guarde os novos recibos somente em temp/site-publication-preparation/attach-route desta worktree; preserve o relatório e os logs anteriores. Configure TEMP/TMP/TMPDIR nessa pasta e mantenha a mesma autenticação herdada do op run 68424, sem novo login ou leitura de segredos. Toda assinatura continua SSH; nenhum GPG/OpenPGP ou bypass de hooks.
+
+Ordem desta continuação:
+
+1. Releia a ajuda de attach/adopt, a configuração local de captura e o estado desta worktree. Os hooks Codex foram conferidos antes do lançamento. A CLI atual já está corretamente na raiz do repositório. No site público, strategy_options.checkpoint_remote é objeto com provider=github e repo=LCV-Ideas-Software/.github-private; preserve essa configuração e não compare o objeto com uma string. Os checkpoints públicos e qualquer transcrição continuam restritos ao destino privado.
+2. Confirme que a branch, os oito arquivos públicos ou sete arquivos privados e seus hashes correspondem ao inventário aprovado do prompt original. Preserve os stashes por OID. Não repita 14/14 ou 15/15, instalação, navegador, auditoria ou build para fazer commit. Nenhuma fonte foi alterada na tentativa anterior. A meta da API deve continuar vazia e a paridade anterior não deve ser anunciada como publicação.
+3. Faça staging SOMENTE dos arquivos aprovados desta worktree e crie o commit real com git commit -S, mensagem feat(privacy): prepara formulário verificado de exclusão. Verifique SHA, árvore, assinatura SSH e o checkpoint nativo imediatamente. Não escreva trailers manualmente. A transcrição desta CLI e a transcrição original são fatos diferentes e devem permanecer identificadas separadamente.
+4. Execute entire session attach da sessão original com --agent codex e --commit do SHA novo, primeiro SEM --force, redirecionando privadamente a descrição do plano; em automação a ajuda prevê saída não zero sem executar a alteração. Leia esse plano. Se ele descrever o commit já ligado ao checkpoint, adição da sessão verdadeira, nenhuma alteração do histórico e destino privado correto, execute esse MESMO comando com --force. Esse vínculo nativo é expressamente autorizado nesta continuação; não solicite ao operador uma aprovação já dada para a recuperação de captura. Se o plano disser que a sessão já está presente, confirme e não duplique a escrita. Se não houver checkpoint, o plano exigir reescrever histórico, o destino privado divergir ou faltar a transcrição real, pare com o plano e a prova concreta; a coordenação tratará o caso, sem attach arbitrário, IDs alheios ou commits artificiais.
+5. Verifique SHA/árvore/assinatura antes e depois: devem permanecer iguais e SSH válido. Confira pelo mecanismo nativo de checkpoint que a sessão original foi incluída, além da CLI atual quando esta tiver sido capturada. Não afirme upload remoto sem readback remoto efetivamente executado. Não faça push de branch, não abra PR e não faça handshake/amend. Se o comando nativo anexar metadados remotos por sua própria semântica, registre exatamente o efeito e o destino privado em vez de afirmar que nada foi enviado; nenhum envio a repositório público está autorizado.
+6. Depois do WIP assinado e da captura recuperada, confira origin somente em memória e registre host/owner/repository sanitizados, sem URL com credenciais. Leia as refs de branch/main por git ls-remote, faça git fetch --no-tags origin main e registre o objeto efetivamente obtido. Integre-o por merge local SSH assinado se ainda não for ancestral de HEAD, com Conventional Commit. Não crie merge apenas para gerar checkpoint. Preserve o conteúdo aprovado e os stashes; nunca faça reset --hard, clean ou stash pop/drop/clear. Conflitos que alterem fonte relevante exigem validação proporcional e recibo separado; não repita suítes sem alteração pertinente. Não mude a cópia irmã automaticamente. Não atualize dependências ou faça manutenção fora do delta desta tarefa.
+7. Verifique os commits/checkpoints locais novos, SHA final, árvore, parents, assinatura SSH, hashes de fonte, meta vazia, status e stashes. Salve report.md e result.json em attach-route, diferenciando a tentativa anterior, adoção recusada, vínculo por attach, captura local, quaisquer efeitos remotos nativos e validações anteriores/novas. Não declare fornecedores, e-mail, formulário, exclusão ou publicação comprovados. Termine com a branch preparada localmente, sem push/API gh/PR/deploy/handshake ou publicação do site.
+
+Se qualquer guarda falhar, registre o erro real sem e-mail/autor/credenciais e preserve o estado; não force um resultado de sucesso. Não repita a adoção da pasta mãe que já foi recusada.
+
+---
+
+Execute somente o amend SSH obrigatório após a criação da PR desta worktree; o operador exige essa etapa do protocolo LCV-517. A coordenação confirmou as PRs nativas: pública .github#431, head f61472dbbdd7697f26b5b4650106e62d00efcb45, base feb21bc2abefeeaecaeedabe43d4b964a3e8420a; privada .github-private#195, head558609606b62b9aff68f69e698cdedde6c9764ed, baseec5832943b096c68e2cf90493118c5325775839f. Ambas têm autor e assignee lcv-leo, labels Codex/Feature. Os registros reais estão em temp/site-publication-publish/pr-created.json de cada worktree.
+
+Esta CLI continua na raiz da mesma worktree e sessão nativa de antes. Não inicie outro op run, login ou sessão de captura e não leia credenciais. Não faça API, push, novo PR, merge externo, alteração de fonte, novo teste, atualização de dependência ou novo attach/adopt nesta tarefa.
+
+Registre somente sob temp/site-publication-preparation/handshake; preserve todos os recibos anteriores e os stashes. Confirme a branch codex/admiapp-59-account-deletion-ptbr e o HEAD exato da PR criada correspondente à worktree. Confirme estado rastreado limpo, árvore, parents, mensagem, assinatura SSH, trailer e checkpoint nativo atuais. No site público, a rota permanece strategy_options.checkpoint_remote={provider:github,repo:LCV-Ideas-Software/.github-private}; nenhum destino público de transcrição é permitido.
+
+Execute EXATAMENTE UMA VEZ git commit --amend --no-edit -S. Não invoque GPG/OpenPGP, não use --no-verify/-n, não invente trailer e não altere arquivo algum. Essa é a etapa obrigatória depois de a PR existir, não um commit artificial. Confira imediatamente o novo SHA, árvore idêntica, mesmos parents/mensagem/trailers/checkpoint e assinatura SSH válida. Os commits anteriores devem permanecer intactos. Não faça outro amend se alguma guarda falhar; preserve o estado e o erro real para coordenação.
+
+Salve result.json e report.md com SHA anterior/final, árvore, parents, checkpoint/ref/objeto local, validação SSH, comandos/exitcodes, fonte da autorização e indicação clara de amendAttempts=1 e pushed=false. Redija qualquer saída de autor/e-mail/segredo antes de gravar recibos visíveis; não mostre conversa nem transcrição. Não repita as suítes14/15, navegador ou hashes que não mudaram. A coordenação fará o push com lease exato do SHA anterior, verificará a privacidade do remoto e acompanhará os gates do novo head.
+
+---
+
+Continue na raiz específica desta worktree, sob a sessão Codex existente e herdando op run. Não recomece pesquisa, não repita suítes, não altere HTML/manifests/workflows/lockfiles. O PR já existe e o handshake foi concluído exatamente uma vez: NÃO faça amend nem force-push.
+
+Leia THIRDPARTY.md ao vivo. Corrija exclusivamente o escopo das duas seções Google tag e Google Tag Manager: todas as páginas exceto site/account-deletion/index.html; a página de exclusão não carrega tag, Tag Manager nem noscript para evitar que dados pessoais/credenciais do fluxo sejam expostos a rastreamento. Atualize títulos, frase Every index.html e três células Scope correspondentes. Preserve integralmente termos/licenças/URLs e todo restante do arquivo. Não altere site/ nem textos jurídicos. Não use regex global. Validação adequada: diff --check e conferência do diff/escopos; sem repetir testes para prosa.
+
+Antes do commit, Entire status --detailed e agent list na raiz. Confirme gpg.format=ssh; jamais invoque GPG/OpenPGP. Faça um commit SSH -S Conventional Commits docs(privacy): corrige escopo do rastreamento no inventário. Verifique trailer CP, assinatura e guarde resultado em temp/site-inventory-fix/result.json com SHA/tree/CP/arquivos/diffcheck. Não publique ainda.
+
+Recupere também os vínculos dos dois commits legados desta worktree com a sessão original 01a1a41a-1b73-79d0-9ef6-47bbf47a3ba7, usando apenas o comando nativo entire session attach --agent codex --commit e a rota privada já configurada LCV-Ideas-Software/.github-private. Os commits são públicos9b61b28c0d8ee4bfe6672243dc963e095059aa96 e f90616330f714e65a88815cbacfee20956f1b8a2; privadosf9852260235f0ce84e395cf7e7e4f0e0a1e72dc3 e5fa89ed6fefb14f76cad1ecdab3e30a725c2bc25. Escolha apenas os2 pertencentes ao repoatual. Todos já estão publicados como ancestrais do head remoto. Prova de execução original: publicWT/temp/sites-readiness-local-inventory/final-prepush/legacy-session-proof.json. Verifique alcance remoto antes; rode attach sem force para ler o plano. Somente se comprovar commit já publicado, metadata-only e push privado, execute --force conforme autorização expressa do usuário AGENTS seção4A/recuperação. Nunca altere SHAs/trailers dos legados nem reescreva o novo commit/mergehistórico. Se plano exigirrewrite ou destino público, pare só essa recuperação e registre evidência. Guarde IDsCP e provas SHAantes/depois. Não faça gitinit na pasta pai. Não edite configurações nem repita tentativa adopt da pasta pai que já falhou128.
+
+Final: reporte somente caminhos e resultado; não exponha e-mails, segredos nem transcript. Deixe todo código existente e stashes intocados. Não crie/mude PRnem comentários, não push debranch; a coordenação publicará após conferir.
+
+---
+
 Corrija o pré-requisito nativo de descoberta dos checkpoints públicos pelo servidor Entire. Não reabra a revisão do formulário, não repita testes/navegador. Execute somente nesta worktree pública sob a sessão nativa Codex existente, herdando op run. Os PRs431/195 já foram mesclados e publicados.
 
 Prova: o squash publicado público193b78a4bf4f6899c177e3d2c01d1c70727b96f0 tem .entire/settings.json sem strategy_options.checkpoint_remote; somente o settings.local.json tem {provider:'github',repo:'LCV-Ideas-Software/.github-private'}. Gitrefs privados reais existem. Contudo native checkpoint explain --repo .github e --repo .github-private não encontra o CP01M6K8BM5TEDDKK9Q0T33E4C81, e o Dispatch púREDACTED só cobre429/430,0dos3CPs431. Não é defeito de código do formulário. Documentação OFICIAL lida pelo revisor: https://docs.entire.com/guides/checkpoints/store-checkpoints-in-another-repo exige checkpoint_remote COMMITADO em .entire/settings.json para entire.com descobrir o destino privado; destino e fonte já possuem Dispatchs na célulaUS. Não troque destino nem torne sessões públicas.
