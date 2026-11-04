@@ -1,0 +1,39 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6KW3AF2D0A0P16D1B23MQZX",
+  "session_id": "01a1a7bc-dd06-7a70-bf6c-c8bdc4d9bcf3",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-04T18:10:51.195181Z",
+  "branch": "codex/require-deletion-contact-20261104",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "README.md",
+    "site/account-deletion/index.html"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.1-sol",
+  "turn_id": "276afa010016",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 76494,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1696000,
+    "output_tokens": 11328,
+    "api_call_count": 20
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 3,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
