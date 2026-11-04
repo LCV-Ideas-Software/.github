@@ -1,0 +1,33 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6K4S5CDWPFZXGDBAB43AJ11",
+  "session_id": "01a1a41a-1b73-79d0-9ef6-47bbf47a3ba7",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-04T11:24:12.6215452Z",
+  "checkpoints_count": 72,
+  "files_touched": null,
+  "agent": "Codex",
+  "model": "",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 4750685,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 290972032,
+    "output_tokens": 1018912,
+    "api_call_count": 1220
+  },
+  "redaction": {
+    "replacements": 2801,
+    "layers": {
+      "betterleaks": 127,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 50,
+      "credentialed_uri": 3,
+      "entropy": 2770,
+      "key_context": 8,
+      "provider_token": 1,
+      "shell_stdin": 1
+    }
+  }
+}
