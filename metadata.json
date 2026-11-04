@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6KR96PMJFA446J2001799AS",
+  "strategy": "manual-commit",
+  "branch": "codex/activate-public-deletion-form-20261104",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 37512,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1513088,
+    "output_tokens": 15069,
+    "api_call_count": 14,
+    "subagent_tokens_complete": false
+  },
+  "redaction": {
+    "replacements": 10,
+    "layers": {
+      "betterleaks": 4,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 8,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
