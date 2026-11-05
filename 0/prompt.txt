@@ -1,0 +1,21 @@
+Continue a PR457, branch codex/privacy-unified-email, head remoto esperado f4dfba22c200db8912ae546d88377106d73246f0, sessão atual. Não criar PR/draft/merge/deploy/handshake. Não repetir suítes do HTML privado já aprovado. Use somente credenciais herdadas; nenhum op run/login/desbloqueio novo.
+
+Copie byte a byte os dois arquivos site/account-deletion/index.html e site/site-manifest.json da worktree privacy-site-unified-private-20261104. HTML final aprovado: 0c74f94667c75017bd034333714024047d629ca3f7ad3fc55b322f9b39cffbd7; manifesto:60c0524cf5c607e51c35ceb0b4c983b056ab46eaa88b568cc4a88187a3d9ffd1. Revisão independente: github-operations/temp/account-deletion-active/private-202-findings-classification.md. Leia somente delta desde seu snapshot anterior, não reabra todo o projeto.
+
+Corrige recuperação pré-confirmação com navegação explícita URL limpa em nova aba, conserva convite original, unifica lista terminal, remove mensagens BDC mortas. Mesma correção resolve os findings públicos 01M6MF63A4AMBA7FF57VNEEKA4 e 01M6MF639Z2Q0Q56R17EXMMGY7. Validações de contrato/estado permanecem; não afrouxar por hipótese de API futura. Raiz está classificando 01M6MF63A9Y7AY4XYVVP4B4W6B.
+
+Atualize README/CHANGELOG próprios apenas para comportamento final, sem narrativa de refatoração/revisão. Verifique paridade completa site com fonte privada (33 arquivos), os14 guards públicos, formatação e diff. Não repetir86/36/30browsercases: fonte privada passou30novos +1estático+15guards comhashfinal. Nenhum novo arquivo executável permanente.
+
+AUTORIZADO commit SSH -S e push normal depois das verificações locais e inspeção do delta exato; Entire capture/checkpoint obrigatório. Não criar/alterar draft, não repetir handshake da PR existente. Não merge/deploy. Atualize corpo PR comestadofinal e recibos. Publique somente os4arquivos necessários. Grave progresso/heads/paridade/recibos em temp/review-fixes-progress.json e temp/review-fixes-publication.json. Temporários permanecem até preservação remota pela raiz.
+
+---
+
+Continue a PR457, branch codex/privacy-unified-email, head remoto esperado f4dfba22c200db8912ae546d88377106d73246f0, sessão atual. Não criar PR/draft/merge/deploy/handshake. Não repetir suítes do HTML privado já aprovado. Use somente credenciais herdadas; nenhum op run/login/desbloqueio novo.
+
+Copie byte a byte os dois arquivos site/account-deletion/index.html e site/site-manifest.json da worktree privacy-site-unified-private-20261104. HTML final aprovado: 0c74f94667c75017bd034333714024047d629ca3f7ad3fc55b322f9b39cffbd7; manifesto:60c0524cf5c607e51c35ceb0b4c983b056ab46eaa88b568cc4a88187a3d9ffd1. Revisão independente: github-operations/temp/account-deletion-active/private-202-findings-classification.md. Leia somente delta desde seu snapshot anterior, não reabra todo o projeto.
+
+Corrige recuperação pré-confirmação com navegação explícita URL limpa em nova aba, conserva convite original, unifica lista terminal, remove mensagens BDC mortas. Mesma correção resolve os findings públicos 01M6MF63A4AMBA7FF57VNEEKA4 e 01M6MF639Z2Q0Q56R17EXMMGY7. Validações de contrato/estado permanecem; não afrouxar por hipótese de API futura. Raiz está classificando 01M6MF63A9Y7AY4XYVVP4B4W6B.
+
+Atualize README/CHANGELOG próprios apenas para comportamento final, sem narrativa de refatoração/revisão. Verifique paridade completa site com fonte privada (33 arquivos), os14 guards públicos, formatação e diff. Não repetir86/36/30browsercases: fonte privada passou30novos +1estático+15guards comhashfinal. Nenhum novo arquivo executável permanente.
+
+AUTORIZADO commit SSH -S e push normal depois das verificações locais e inspeção do delta exato; Entire capture/checkpoint obrigatório. Não criar/alterar draft, não repetir handshake da PR existente. Não merge/deploy. Atualize corpo PR comestadofinal e recibos. Publique somente os4arquivos necessários. Grave progresso/heads/paridade/recibos em temp/review-fixes-progress.json e temp/review-fixes-publication.json. Temporários permanecem até preservação remota pela raiz.
