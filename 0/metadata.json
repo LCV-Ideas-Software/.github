@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6Q8CTSQKB0MN48Z2VWSW378",
+  "session_id": "5ce4f2a7-05f2-47ed-977c-29978bf9dbf9",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-06T01:43:28.7073201Z",
+  "branch": "claude/lcv-581-master-text-round-8",
+  "checkpoints_count": 1,
+  "save_step_count": 1,
+  "files_touched": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "efd0951de700",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 94902,
+    "cache_read_tokens": 280262,
+    "output_tokens": 784,
+    "api_call_count": 3
+  },
+  "redaction": {
+    "replacements": 1,
+    "layers": {
+      "betterleaks": 1,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}
