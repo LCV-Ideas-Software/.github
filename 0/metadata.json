@@ -1,0 +1,38 @@
+{
+  "cli_version": "0.12.2-lcv.roadmap.1",
+  "checkpoint_id": "01M6SF4TFPETM89H8BW9DMXNFK",
+  "session_id": "b4597496-98f4-4b3a-bda6-63974be71ca1",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-06T22:19:57.8441506Z",
+  "branch": "claude/lcv-591-licensing-rule",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-mythos-5-1",
+  "turn_id": "10847132a8d0",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 130,
+    "cache_creation_tokens": 94658,
+    "cache_read_tokens": 533156,
+    "output_tokens": 953,
+    "api_call_count": 5
+  },
+  "redaction": {
+    "replacements": 1,
+    "layers": {
+      "betterleaks": 1,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
