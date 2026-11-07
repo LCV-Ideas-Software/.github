@@ -1,0 +1,10 @@
+You are running inside the Git root `C:/Users/lcvle/lcv-workspace/.github-org` (repository `LCV-Ideas-Software/.github`), through the `op run` terminal, on branch `claude/lcv-591-licensing-rule`. Perform this task completely and autonomously. Never pass `--no-verify`, never amend, never force-push, never merge.
+
+1. `git rev-parse --show-toplevel` must print `C:/Users/lcvle/lcv-workspace/.github-org`; `git branch --show-current` must print `claude/lcv-591-licensing-rule`; `git status --porcelain` must be empty apart from `temp/`; `git rev-list --count origin/claude/lcv-591-licensing-rule..HEAD` must print `11`. If any check fails, stop and report.
+2. `python -X utf8 -I temp/edit18.py`. `git diff --stat` must list exactly AGENTS.md and CLAUDE.md.
+3. `git add AGENTS.md CLAUDE.md`; `git commit -S -F temp/commit-msg18.txt` (message already written; do not change it). Verify `git log -1 --show-signature --format=fuller` shows a good SSH signature and `git log -1 --format=%B` has an `Entire-Checkpoint:` trailer; if either is missing, stop and report without pushing.
+4. `git push origin claude/lcv-591-licensing-rule` (plain push, no force). Then `git ls-remote origin refs/heads/claude/lcv-591-licensing-rule` must equal `git rev-parse HEAD`.
+5. `gh pr edit 465 --repo LCV-Ideas-Software/.github --title "docs(agents): correct the licensing rule, require adversarial review before the push, and make the reviewer prompts the review lenses" --body-file C:/Users/lcvle/lcv-workspace/github-operations/temp/pr-body-v2.md`, then `gh pr view 465 --repo LCV-Ideas-Software/.github --json title,headRefOid,isDraft` and confirm the title, that headRefOid equals HEAD, and isDraft is false.
+6. Delete `temp/edit18.py` and `temp/commit-msg18.txt`.
+
+Final output: exactly one JSON object on the last line with keys `repo`, `head_sha`, `pushed`, `signature_ok`, `entire_checkpoint`, `pr_title_ok`, `notes`.
