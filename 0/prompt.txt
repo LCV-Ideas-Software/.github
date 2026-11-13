@@ -1,0 +1,10 @@
+You are in the public `.github` repository root (C:\Users\lcvle\lcv-workspace\.github-org) on branch `claude/fix-sponsor-amount-parsing` (commit e1a25c2e, not pushed). Do NOT push or call gh/APIs.
+
+.github-private added commit 7653c17 on its branch claude/fix-sponsor-amount-parsing (C:\Users\lcvle\lcv-workspace\.github-private): "fix(sponsor): do not invite a retry after the order exists" (Entire finding 01M794AYHPF0CCKQSYZCJ6ZGZA). Mirror it byte-for-byte, as Section 5.F Exception #3 requires:
+1. Write the exact bytes of site/sponsor/index.html and site/site-manifest.json from `git -C C:/Users/lcvle/lcv-workspace/.github-private show 7653c17:<path>` (no encoding/newline conversion; use git cat-file blob with cmd /c redirection as before).
+2. Verify SHA-256: site/sponsor/index.html 7EED62056023A5749023A80E5BAB17B59CDD5EA01AE9C65DD763B513063EC91A, site/site-manifest.json 7764E3BE7EC869C0420483DFC8C9DD11A997B47C0033DCA5B93B0C79094DA23C, and that `git rev-parse HEAD:site` after staging equals the site/ tree of 7653c17 in .github-private.
+3. `npm run site:manifest` must leave the manifest unchanged; run `npm test`.
+4. Mirror the CHANGELOG Unreleased addition per this repo's convention.
+5. Commit with SSH signing (message in temp/commit-msg.txt, same subject, body stating it mirrors .github-private 7653c17 byte-for-byte, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`; `git commit -S -F temp/commit-msg.txt`, never --no-verify).
+6. Update temp/pr-body.md to describe both commits and the new hashes.
+Report SHA, Entire-Checkpoint trailer, verified hashes, test results.
