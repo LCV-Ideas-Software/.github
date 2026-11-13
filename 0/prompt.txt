@@ -1,0 +1,10 @@
+You are in the public `.github` repository root (C:\Users\lcvle\lcv-workspace\.github-org) on branch `claude/fix-sponsor-amount-parsing` (not pushed). Do NOT push or call gh/APIs. Do NOT delete temp/ or files in it you did not create.
+
+.github-private added commit 90e534c on its branch claude/fix-sponsor-amount-parsing (C:\Users\lcvle\lcv-workspace\.github-private): "fix(sponsor): no auto-update promise when the 3DS link is refused". Mirror it byte-for-byte (Section 5.F Exception #3):
+1. Write the exact bytes of site/sponsor/index.html and site/site-manifest.json from .github-private commit 90e534c (git cat-file blob with cmd /c redirection, no conversion).
+2. Verify SHA-256: site/sponsor/index.html 05F30D4021459F35BE3B503CA816AC3C0F5C1DD3890FC25A483F75CA3960CF7B, site/site-manifest.json 46F614C05A9E817F540F773A4192239C392CC1A74D5A7CE4B6FFD3439B4E5DDF, and that the staged site/ tree equals `git -C ../.github-private rev-parse 90e534c:site`.
+3. `npm run site:manifest` leaves the manifest unchanged; run `npm test`.
+4. Mirror the CHANGELOG Unreleased update.
+5. New SSH-signed commit (message in temp/commit-msg.txt, same subject, body: mirrors .github-private 90e534c byte-for-byte, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`; `git commit -S -F temp/commit-msg.txt`, never --no-verify).
+6. Update temp/pr-body.md to cover all mirrored commits and final hashes.
+Report SHA, Entire-Checkpoint trailer, verified hashes, tests.
