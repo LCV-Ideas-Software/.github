@@ -1,0 +1,28 @@
+You are in the repository root at C:\Users\lcvle\lcv-workspace\.github-org on branch `claude/lcv-644-alerts` (unpushed; keep its commit). Wait until the twin checkout C:\Users\lcvle\lcv-workspace\.github-private has a commit whose subject starts with `fix(account-deletion):` on its `claude/lcv-644-alerts` branch (poll `git -C C:\Users\lcvle\lcv-workspace\.github-private log --format=%s -3 claude/lcv-644-alerts` every 30 seconds, up to 40 minutes), then copy the bytes of `site/account-deletion/index.html` and `site/site-manifest.json` from it (binary copy) and verify every file under `site/` is SHA-256-identical in both checkouts.
+Follow AGENTS.md. Do NOT push or call gh/APIs; do NOT delete temp/ files you did not create.
+
+Rules for this change (operator directive after repeated slop findings):
+- Before writing anything, search the repository for the helpers, constants, lists, rules and docs that already cover the same concept, and reuse or update them. Never add a parallel copy.
+- For any server-side guard or contract change, trace every caller up to the UI and update them in the same change.
+- When removing an integration, remove everything that existed only for it: permissions, step ids, env vars, comments, docs, CHANGELOG/README/THIRDPARTY/SECURITY/AGENTS references. Before deleting a step id, grep the whole repository for `steps.<id>` and any other use.
+- Never delete a comment that explains a still-present design; restore any such comment a previous change deleted by mistake (use `git log -p` to recover its exact text).
+- Minimal diff: no drive-by edits, no comment that restates code or narrates the change.
+- Run the repository's own checks exactly as CI does (lint/format including Biome/Prettier/actionlint/zizmor when the repo uses them, typecheck, tests). Pre-existing failures must be shown on origin/main.
+
+Fix every item below on this branch, in SSH-signed commits (one per item): temp/commit-msg.txt (Conventional Commits subject; body naming each item and LCV-644; last line `Co-Authored-By: Claude Mythos 5.2 <noreply@anthropic.com>`), `git add` only the changed files, `git commit -S -F temp/commit-msg.txt` (never --no-verify). If the repository's CHANGELOG.md records CI or security changes under Unreleased, add one concise line in the file's language and format.
+Then write temp/pr-title.txt (one Conventional Commits line naming every change on the whole branch, `git log origin/main..HEAD`) and update or create temp/pr-body.md (English; one bullet per change on the whole branch with file:line root cause and fix; tests and checks run with results; last line `🤖 Generated with [Claude Code](https://claude.com/claude-code)`). Report SHA, `git diff --stat origin/main...HEAD` and the checks.
+
+Items:
+- [code-scanning alert github-operations#46, coordinated change] The account-deletion page `site/account-deletion/index.html` obtains a Firebase App Check token but sends `X-Firebase-AppCheck` only on `POST /sessions/confirm` (`callApi` around line 843: the header is added only when `path === "/sessions/confirm" && appCheckToken`; `sendConfirmation` calls `"/sessions"` around line 1073 with `appCheckToken` undefined, line 1079). The service (github-operations `services/account-deletion-intake`) will start requiring the header on `POST /sessions` in a twin pull request. Make the page obtain the App Check token before `POST /sessions` the same way it already does before the confirmation, and send it on both calls (`callApi` adds the header whenever a token is given). If the token cannot be obtained, show the page's existing error state instead of calling the service. No other change to the page.
+- `site/` must stay byte-identical with the twin repository (AGENTS.md section 5.F exception #3): after the edit run `npm run site:manifest` and the repository's site and boundary tests. A sibling session makes the same edit in the twin; if the twin checkout already has the change, copy its bytes instead of re-editing.
+- Commit subject: `fix(account-deletion): send the App Check token when requesting the sign-in link`. temp/pr-title.txt: `fix(site): refuse framing of the sponsor page and send App Check when requesting the account deletion link`; temp/pr-body.md: one bullet per change (the branch already holds the sponsor framing commit), checks run, last line `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+
+---
+
+<task-notification>
+<task-id>bkvfr6grf</task-id>
+<tool-use-id>toolu_01KKu9B7dwqtHz1dqhfEVS52</tool-use-id>
+<output-file>C:\Users\lcvle\lcv-workspace\.github-org\temp\claude\ef091fee4f0d9f54\75c8c254-6540-437c-b78d-58ba570ac6a4\tasks\bkvfr6grf.output</output-file>
+<status>completed</status>
+<summary>Background command "Poll twin branch for account-deletion commit" completed (exit code 0)</summary>
+</task-notification>
