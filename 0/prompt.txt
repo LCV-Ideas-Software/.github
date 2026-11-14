@@ -1,0 +1,16 @@
+You are in the repository root at C:\Users\lcvle\lcv-workspace\.github-org on branch `claude/lcv-644-audit-fixes` (keep the existing commits; first `git fetch origin` and merge `origin/claude/lcv-644-audit-fixes` with `git merge -S --no-edit` if it exists and has commits the branch lacks).
+Follow AGENTS.md. Do NOT push or call gh/APIs; do NOT delete temp/ files you did not create.
+
+Rules for this change (operator directive after repeated slop findings):
+- Before writing anything, search the repository for the helpers, constants, lists, rules and docs that already cover the same concept, and reuse or update them. Never add a parallel copy.
+- For any server-side guard or contract change, trace every caller up to the UI and update them in the same change.
+- When removing an integration, remove everything that existed only for it: permissions, step ids, env vars, comments, docs, CHANGELOG/README/THIRDPARTY/SECURITY/AGENTS references. Before deleting a step id, grep the whole repository for `steps.<id>` and any other use.
+- Never delete a comment that explains a still-present design; restore any such comment a previous change deleted by mistake (use `git log -p` to recover its exact text).
+- Minimal diff: no drive-by edits, no comment that restates code or narrates the change.
+- Run the repository's own checks exactly as CI does (lint/format including Biome/Prettier/actionlint/zizmor when the repo uses them, typecheck, tests). Pre-existing failures must be shown on origin/main.
+
+Fix every item below on this branch, in ONE new SSH-signed commit: temp/commit-msg.txt (Conventional Commits subject; body naming each item and LCV-644; last line `Co-Authored-By: Claude Mythos 5.2 <noreply@anthropic.com>`), `git add` only the changed files, `git commit -S -F temp/commit-msg.txt` (never --no-verify). If the repository's CHANGELOG.md records CI or security changes under Unreleased, add one concise line in the file's language and format.
+Then write temp/pr-title.txt (one Conventional Commits line naming every change on the whole branch, `git log origin/main..HEAD`) and update or create temp/pr-body.md (English; one bullet per change on the whole branch with file:line root cause and fix; tests and checks run with results; last line `🤖 Generated with [Claude Code](https://claude.com/claude-code)`). Report SHA, `git diff --stat origin/main...HEAD` and the checks.
+
+Items:
+- [three-lens review] THIRDPARTY.md (around line 150): the reference "the precedence is explicit at `site/sponsor/index.html:<lines>`" must point at the three code lines `var explicitDeviceId =` / `typeof window.deviceId === "string" ? window.deviceId : "";` / `var deviceId = window.MP_DEVICE_SESSION_ID || explicitDeviceId;` in this branch's `site/sponsor/index.html` (find the line numbers with `git grep -n "var deviceId = window.MP_DEVICE_SESSION_ID" HEAD -- site/sponsor/index.html`; expected 1380-1382). Correct the reference and any CHANGELOG/pr-body sentence that states a different number. No other change.
