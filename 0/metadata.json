@@ -1,0 +1,80 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M7C5PR02K5M37ABY1QNY1Y85",
+  "session_id": "3b05348e-8792-442b-a66d-fccf9e7685eb",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-14T04:40:32.8541992Z",
+  "branch": "claude/lcv-644-app-check-link-request",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "README.md",
+    "test/institutional-boundary.test.mjs"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "85cb61b4e066",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 44,
+    "cache_creation_tokens": 152488,
+    "cache_read_tokens": 3158710,
+    "output_tokens": 13126,
+    "api_call_count": 21
+  },
+  "session_token_usage": {
+    "input_tokens": 44,
+    "cache_creation_tokens": 152488,
+    "cache_read_tokens": 3158710,
+    "output_tokens": 13126,
+    "api_call_count": 21
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01SDydq8PtT2F3qRyGGpARMW",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "windows-11-pwsh7-expert"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "85cb61b4e066",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 35,
+        "end": 36,
+        "entry_ids": [
+          "774a70e9-ddf3-4a2d-bf2e-e3c3dcd513f4"
+        ],
+        "tool_use_id": "toolu_01SDydq8PtT2F3qRyGGpARMW"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01SDydq8PtT2F3qRyGGpARMW"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: windows-11-pwsh7-expert",
+        "default_collapsed": true
+      }
+    }
+  ]
+}
