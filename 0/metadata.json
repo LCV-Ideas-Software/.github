@@ -1,0 +1,44 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M7CBVR697D3ABF0RAEAJ1ZQ9",
+  "session_id": "6066383a-3e52-4ee6-9adb-fa1cd915c7f3",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-14T06:28:07.960844Z",
+  "branch": "claude/lcv-653-master-text",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "fc096b022bdf",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 40,
+    "cache_creation_tokens": 124878,
+    "cache_read_tokens": 2683729,
+    "output_tokens": 7674,
+    "api_call_count": 20
+  },
+  "session_token_usage": {
+    "input_tokens": 40,
+    "cache_creation_tokens": 124878,
+    "cache_read_tokens": 2683729,
+    "output_tokens": 7674,
+    "api_call_count": 20
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
