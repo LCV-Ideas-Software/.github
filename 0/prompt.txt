@@ -1,0 +1,17 @@
+You are in the repository root at C:\Users\lcvle\lcv-workspace\.github-org, on branch `claude/lcv-644-audit-fixes` created from origin/main for this task.
+Follow AGENTS.md. Do NOT push or call gh/APIs; do NOT delete temp/ files you did not create.
+
+Rules for this change (operator directive after repeated slop findings):
+- Before writing anything, search the repository for the helpers, constants, lists, rules and docs that already cover the same concept, and reuse or update them. Never add a parallel copy.
+- For any server-side guard or contract change, trace every caller up to the UI and update them in the same change.
+- When removing an integration, remove everything that existed only for it: permissions, step ids, env vars, comments, docs, CHANGELOG/README/THIRDPARTY/SECURITY/AGENTS references. Before deleting a step id, grep the whole repository for `steps.<id>` and any other use.
+- Never delete a comment that explains a still-present design; restore any such comment a previous change deleted by mistake (use `git log -p` to recover its exact text).
+- Minimal diff: no drive-by edits, no comment that restates code or narrates the change.
+- Run the repository's own checks exactly as CI does (lint/format including Biome/Prettier/actionlint/zizmor when the repo uses them, typecheck, tests). Pre-existing failures must be shown on origin/main.
+
+Fix every item below on this branch, in ONE new SSH-signed commit: temp/commit-msg.txt (Conventional Commits subject; body naming each item and LCV-644; last line `Co-Authored-By: Claude Mythos 5.2 <noreply@anthropic.com>`), `git add` only the changed files, `git commit -S -F temp/commit-msg.txt` (never --no-verify). If the repository's CHANGELOG.md records CI or security changes under Unreleased, add one concise line in the file's language and format.
+Then write temp/pr-title.txt (one Conventional Commits line naming every change on the whole branch, `git log origin/main..HEAD`) and update or create temp/pr-body.md (English; one bullet per change on the whole branch with file:line root cause and fix; tests and checks run with results; last line `🤖 Generated with [Claude Code](https://claude.com/claude-code)`). Report SHA, `git diff --stat origin/main...HEAD` and the checks.
+
+Items:
+- [audit of #469, low, regression] site/sponsor/index.html: the strict `parseAmountCents` (around lines 989-1004) returns null for an amount that is still being typed and ends in a separator ("10," or "10."). The debounced `input` listener (around lines 1558-1561, `scheduleCardFormMount` -> `mountCardForm(true)`) then unmounts the card form, shows the range error and scrolls the page to the status box in the middle of a valid entry. Before #469 that intermediate value parsed as 10. Do not run the mount/error path from the `input` listener while the trimmed value is an incomplete number ending in `,` or `.`; blur and submit keep validating strictly (they already re-validate). Do not loosen `parseAmountCents` itself.
+- `site/` is byte-for-byte mirrored in the `.github-private` repository with a SHA-256 manifest (AGENTS.md section 5.F, exception #3): after the edit run the repository's own `npm run site:manifest` and its site tests; a sibling session will copy the same bytes to `.github-private`.
