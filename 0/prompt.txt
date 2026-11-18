@@ -1,0 +1,20 @@
+Review profile: general
+
+Task: Review this change for correctness, regressions, API design, missing tests, maintainability, and user-facing behavior changes. Return only real, actionable defects with concrete evidence and an exact code pointer. No praise, summaries, speculation, style preferences, or nice-to-have refactors.
+
+Output format:
+- Start with one verdict line: approve / approve with nits / request changes, plus a short reason.
+- Then list actionable findings only. Each finding MUST be a separate top-level Markdown bullet starting with [high], [medium], or [low].
+- Include an exact file:line pointer in each finding when possible, plus the bug, impact, and fix in one concise paragraph.
+- Do not combine multiple defects in one bullet or paragraph. Do not emit severity-heading paragraphs like "**[HIGH] ...**" without a leading bullet.
+- If there are no actionable findings, output only the verdict line.
+- Keep the report compact: quote only the minimal relevant snippet (a few lines) per finding. Never paste whole files, full diffs, or large logs, and skip decorative formatting like tables or ASCII art — it wastes effort and is not rendered.
+
+Review the change according to the profile task.
+
+Scope: review the commits unique to this branch vs refs/remotes/origin/main, plus any uncommitted changes in the working tree. Ignore code outside this scope.
+
+Checkpoint context from commits in scope:
+- 01M7BQQ70995QPEB3G18HZ95X2: prompt: You are in the .github-org repository root on branch `claude/remove-rollouts-leftovers` (create it from origin/main if it does not exist yet; if it exists, it holds earlier unpushed work of this campaign: keep it). Follow AGENTS.md. Do NOT push or call gh/APIs; do NOT delete temp/ files you did not create. Rules for...
+
+Use `entire checkpoint explain <id>` for full checkpoint context, or `entire checkpoint explain <id> --raw-transcript` for raw transcripts.

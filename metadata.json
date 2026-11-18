@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M7BR7W62Y6VC32MBVF8RQZKD",
+  "strategy": "manual-commit",
+  "branch": "claude/remove-rollouts-leftovers",
+  "checkpoints_count": 1,
+  "files_touched": null,
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 85946,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 1881856,
+    "output_tokens": 10785,
+    "api_call_count": 26,
+    "subagent_tokens": {
+      "input_tokens": 19811,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 897408,
+      "output_tokens": 3497,
+      "api_call_count": 10
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 36,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 4,
+      "credentialed_uri": 0,
+      "entropy": 31,
+      "key_context": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "has_review": true
+}
