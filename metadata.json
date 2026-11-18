@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M7P1QV8WAZ4TZRJSD8Q0XA88",
+  "strategy": "manual-commit",
+  "branch": "codex/lcv-666-dependencies",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/dependency-review.yml",
+    "CHANGELOG.md",
+    "workflow-templates/dependency-review.yml"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 75717,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 899840,
+    "output_tokens": 8976,
+    "api_call_count": 12,
+    "subagent_tokens": {
+      "input_tokens": 31174,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 752512,
+      "output_tokens": 5554,
+      "api_call_count": 9
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 8,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 4,
+      "key_context": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
