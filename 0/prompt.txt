@@ -1,0 +1,37 @@
+Read-only preflight. In this existing worktree run entire session current --json. Return only this native current session identifier and resolution, and whether they prove Capture. Do not edit files, commit, push or touch external services.
+
+---
+
+Read-only preflight. In this existing worktree run entire session current --json. Return only this native current session identifier and resolution, and whether they prove Capture. Do not edit files, commit, push or touch external services.
+
+---
+
+Read-only. Run exactly entire session current --json, then return its resolution and session identifier. No other action.
+
+---
+
+Read-only. Run exactly entire session current --json, then return its resolution and session identifier. No other action.
+
+---
+
+Prepare a local patch only for the two independently verified action updates in the public organization starter templates. Prove that Entire identifies this current Copilot session as caller-env or ancestry in this worktree before editing; if it cannot, stop. Read the full AGENTS.md, CLAUDE.md and instructions on pinned dependencies. Protect the existing public repository context. Update workflow-templates/zizmor.yml from 0.8.1 to 0.9.2 at 1b4550e929643b8b26a62303c6bd64814271a4f1 and workflow-templates/scorecard.yml from 2.5.0 to 2.6.0 at 23f22cd43608bae7a1f1fa2603d7314dee9538a5, keeping the current explicit scanner selection 1.32.0 and existing permissions, inputs and publication behavior. Read THIRDPARTY.md, update applicable current license URLs, and add a concise entry under Unreleased in CHANGELOG.md. Inspect README and contract surfaces. Everything else including the Claude template awaits a separate decision. Use built-in editing tools. No package installation or local tests, no staging, commits, pushes or remote writes in this turn. Return the exact capture result and changed file list.
+
+---
+
+Prepare a local patch only for the two independently verified action updates in the public organization starter templates. Prove that Entire identifies this current Copilot session as caller-env or ancestry in this worktree before editing; if it cannot, stop. Read the full AGENTS.md, CLAUDE.md and instructions on pinned dependencies. Protect the existing public repository context. Update workflow-templates/zizmor.yml from 0.8.1 to 0.9.2 at 1b4550e929643b8b26a62303c6bd64814271a4f1 and workflow-templates/scorecard.yml from 2.5.0 to 2.6.0 at 23f22cd43608bae7a1f1fa2603d7314dee9538a5, keeping the current explicit scanner selection 1.32.0 and existing permissions, inputs and publication behavior. Read THIRDPARTY.md, update applicable current license URLs, and add a concise entry under Unreleased in CHANGELOG.md. Inspect README and contract surfaces. Everything else including the Claude template awaits a separate decision. Use built-in editing tools. No package installation or local tests, no staging, commits, pushes or remote writes in this turn. Return the exact capture result and changed file list.
+
+---
+
+Prepare the requested two-template local edit now. Your verified Entire session is fcc36d5e-e37e-448f-a8d3-8c8e6e475dfd. First use entire session current --json and proceed only with caller-env or ancestry. You have the confirmed release pins, upstream licenses and current local files. Use local built-in read/edit tools only for the four named files: workflow-templates/zizmor.yml (0.9.2, 1b4550e929643b8b26a62303c6bd64814271a4f1), workflow-templates/scorecard.yml (2.6.0, 23f22cd43608bae7a1f1fa2603d7314dee9538a5), THIRDPARTY.md (applicable license URL at the new pin), CHANGELOG.md (Unreleased). Preserve the explicit zizmor scanner 1.32.0 and Scorecard publish_results false. Do not change Claude, make auxiliary probes, use any remote connector, write to session scratch, run builds or tests, stage, commit or publish. No further remote research is needed. Return edited files and capture evidence.
+
+---
+
+Prepare the requested two-template local edit now. Your verified Entire session is fcc36d5e-e37e-448f-a8d3-8c8e6e475dfd. First use entire session current --json and proceed only with caller-env or ancestry. You have the confirmed release pins, upstream licenses and current local files. Use local built-in read/edit tools only for the four named files: workflow-templates/zizmor.yml (0.9.2, 1b4550e929643b8b26a62303c6bd64814271a4f1), workflow-templates/scorecard.yml (2.6.0, 23f22cd43608bae7a1f1fa2603d7314dee9538a5), THIRDPARTY.md (applicable license URL at the new pin), CHANGELOG.md (Unreleased). Preserve the explicit zizmor scanner 1.32.0 and Scorecard publish_results false. Do not change Claude, make auxiliary probes, use any remote connector, write to session scratch, run builds or tests, stage, commit or publish. No further remote research is needed. Return edited files and capture evidence.
+
+---
+
+In the same captured worktree-rooted author session, finalize the two completed starter template changes (zizmor and Scorecard). This is local only. Verify your current Entire identity is caller-env or ancestry before working. Shorten the newly added Unreleased note to just the two user-visible action updates in one or two sentences. Remove the unrelated pending third-template statement, issue identifiers and process narration from this changelog entry. Keep existing style and all pre-existing notes. Use the built-in edit and file-creation tools. In temp/commit-msg.txt write the Conventional Commit subject "ci(deps): refresh zizmor and Scorecard starter actions". Stage only CHANGELOG.md, THIRDPARTY.md, workflow-templates/zizmor.yml, workflow-templates/scorecard.yml, then run git commit -S -F temp/commit-msg.txt from this repo-rooted session. Use a separate tool call per native git command, with no pipeline if not necessary. Confirm the signed commit, linked Entire checkpoint ID and the exact after-commit tree. Prepare temp/pr-body.md in English briefly describing the two public version changes and CI-only validation. Do not push, merge, create a PR, use remote tools, print prompts, or modify the Claude starter. Report the commit SHA and checkpoint.
+
+---
+
+In the same captured worktree-rooted author session, finalize the two completed starter template changes (zizmor and Scorecard). This is local only. Verify your current Entire identity is caller-env or ancestry before working. Shorten the newly added Unreleased note to just the two user-visible action updates in one or two sentences. Remove the unrelated pending third-template statement, issue identifiers and process narration from this changelog entry. Keep existing style and all pre-existing notes. Use the built-in edit and file-creation tools. In temp/commit-msg.txt write the Conventional Commit subject "ci(deps): refresh zizmor and Scorecard starter actions". Stage only CHANGELOG.md, THIRDPARTY.md, workflow-templates/zizmor.yml, workflow-templates/scorecard.yml, then run git commit -S -F temp/commit-msg.txt from this repo-rooted session. Use a separate tool call per native git command, with no pipeline if not necessary. Confirm the signed commit, linked Entire checkpoint ID and the exact after-commit tree. Prepare temp/pr-body.md in English briefly describing the two public version changes and CI-only validation. Do not push, merge, create a PR, use remote tools, print prompts, or modify the Claude starter. Report the commit SHA and checkpoint.
