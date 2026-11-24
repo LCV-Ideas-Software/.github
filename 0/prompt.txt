@@ -1,0 +1,9 @@
+You are continuing work in C:\Users\lcvle\lcv-workspace\.github on branch `claude/privacy-1-18-firebase-analytics` (privacy policy 1.18). Follow AGENTS.md. Do NOT push or open a PR.
+
+`site/` must be byte-identical between this repository and `.github-private` (site parity gate). In `.github-private`, commit `bb3640314c882264fa0a7df2d91db20933719fe7` (branch `claude/privacy-1-18-firebase-analytics`) aligns the section 15.1 retention item and states that the apps lack the advertising-identifier permissions in `site/privacy/index.html` section 7.3 and regenerated `site/site-manifest.json`. Read that commit (`git -C ../.github-private show bb36403`).
+
+1. Bring exactly those two files into this checkout byte-for-byte: write each with `git -C ../.github-private show bb36403:<path>` redirected as raw bytes (e.g. `git -C ../.github-private cat-file blob bb36403:<path>` piped through cmd's binary-safe redirection, or `git show` into a file using `--output`), then confirm with `git hash-object site/privacy/index.html site/site-manifest.json` that the blob IDs equal `git -C ../.github-private rev-parse bb36403:site/privacy/index.html bb36403:site/site-manifest.json`, and that `git rev-parse HEAD:site` here after committing equals `git -C ../.github-private rev-parse bb36403:site`.
+2. `npm run site:manifest` must produce no change; `npm test` (all pass); `git diff --check`; no CRLF.
+3. Commit SSH-signed (`git commit -S -F temp/commit-msg.txt`) with the same subject `docs(privacy): align the 15.1 retention item and state the removed ad permissions`, ending `Refs: PANDROI-60`.
+
+Final answer (US English): commit SHA, the matching blob and tree IDs from both repositories, and the `npm test` result. Do not delete `temp/run.ps1`.
