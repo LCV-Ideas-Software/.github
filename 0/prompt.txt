@@ -1,0 +1,9 @@
+You are continuing work in C:\Users\lcvle\lcv-workspace\.github on branch `claude/privacy-1-18-firebase-analytics` (privacy policy 1.18). Follow AGENTS.md. Do NOT push or open a PR.
+
+`site/` must be byte-identical between this repository and `.github-private` (site parity gate). In `.github-private`, commit `b62994f2a9e0ddbfeb460d9e1daebabe0c0686aa` (branch `claude/privacy-1-18-firebase-analytics`) states the two-month Google Analytics retention period in `site/privacy/index.html` section 7.3 and regenerated `site/site-manifest.json`. Read that commit (`git -C ../.github-private show b62994f`).
+
+1. Bring exactly those two files into this checkout byte-for-byte: write each with `git -C ../.github-private show b62994f:<path>` redirected as raw bytes (e.g. `git -C ../.github-private cat-file blob b62994f:<path>` piped through cmd's binary-safe redirection, or `git show` into a file using `--output`), then confirm with `git hash-object site/privacy/index.html site/site-manifest.json` that the blob IDs equal `git -C ../.github-private rev-parse b62994f:site/privacy/index.html b62994f:site/site-manifest.json`, and that `git rev-parse HEAD:site` here after committing equals `git -C ../.github-private rev-parse b62994f:site`.
+2. `npm run site:manifest` must produce no change; `npm test` (all pass); `git diff --check`; no CRLF.
+3. Commit SSH-signed (`git commit -S -F temp/commit-msg.txt`) with the same subject `docs(privacy): state the two-month Analytics retention period`, ending `Refs: PANDROI-60`.
+
+Final answer (US English): commit SHA, the matching blob and tree IDs from both repositories, and the `npm test` result. Do not delete `temp/run.ps1`.
