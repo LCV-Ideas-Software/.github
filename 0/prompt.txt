@@ -1,0 +1,5 @@
+Read-only capture probe. Reply with PROBE only.
+
+---
+
+Continue the verified .github worktree session for LCV-693, branch claude/lcv-693-action-pins. Use PowerShell 7 exclusively. Before edits confirm Entire capture of this resumed UUID in the exact worktree, clean checkout, core.autocrlf=false and origin/main b2e006c3f10024f8401874e5fff2cd3c147f7ad0. Follow the workspace master and bump-dependencia-pinada. Replace CodeQL upload-sarif pin with 915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5, Linear release pin with cfd42077dccdc0c26a38589934e2aa11046f57b7 # v0.18.3, update the nearby Linear version statement, README live version and CHANGELOG Unreleased. Keep cli_version v0.18.0. Both official release commits verified, MIT premises unchanged, old and new CodeQL CLI license identical, Linear v0.18.0 checksums retained. Effective allowlist all, SHA pinning required and no open PR. No dependency install or local tests. Create a signed conventional commit with Relates to LCV-693 and temp/pr-body.md, verify SSH and Entire-Checkpoint. Return identifiers and stop before any push or PR for mandatory independent review. Do not change instructions or hooks.
