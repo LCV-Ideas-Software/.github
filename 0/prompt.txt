@@ -1,0 +1,345 @@
+Continue the actual native author session in this worktree. Scope is the prepared final checkout-head correction and exact low-cost local validation only. Your earlier instruction reads, transfer, and first signed commit are already verified. Execute the complete PowerShell below directly in the worktree with a single tool call (allow up to 120 seconds for local signing). Do not run any other revalidation, network call, or file edits except the exact scripted scope. On first failure return the precise failure and state, do not improvise. Copy only the final secret-free JSON receipt into your answer. Do not push or open a pull request.
+
+$ErrorActionPreference = 'Stop'
+$worktree = 'C:/Users/lcvle/lcv-workspace/.worktrees/org-claude-mention-followup'
+$base = 'd338e6f54650ef136b3b76669a4e6d8b294f6702'
+$prior = 'b2d8ec9d0b322b511947633e08c4d528e99b244c'
+$source = '303e328a1021ccbebe39d675effb95cbcaabd7b8'
+$session = '2105aa68-549b-4aa9-83bb-3955410496ae'
+$caller = entire session current --json | ConvertFrom-Json -Depth 60
+if ($LASTEXITCODE -ne 0 -or $caller.resolution -notin @('caller-env','ancestry') -or ($caller.session_id ?? $caller.id) -ne $session) { throw 'Actual native author identity could not be proven' }
+if ((git rev-parse --show-toplevel) -ne $worktree -or (git rev-parse HEAD) -ne $prior -or (git symbolic-ref --short HEAD) -ne 'copilot/claude-mention-followup' -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected working root or revision' }
+$workflows = @('.github/workflows/claude.yml','workflow-templates/claude.yml')
+$anchor = 'act only as a reviewer; do not edit files, commit or push.'
+$guard = ' Before reading the patch or context files, use the existing Read tool to read only the checkout''s .git/HEAD. For a symbolic HEAD under refs/heads/, read only that exact ref file under .git/ to recover the full checkout SHA. For detached HEAD, use the full SHA from HEAD. Stop without filing findings or publishing a completed review receipt unless the full checkout SHA can be verified and equals the full headRefOid captured from the pull request.'
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+$changes = foreach ($relative in $workflows) {
+  $path = Join-Path $worktree $relative
+  $text = [IO.File]::ReadAllText($path, $utf8)
+  if ([regex]::Matches($text,[regex]::Escape($anchor)).Count -ne 1 -or $text.Contains('.git/HEAD') -or $text.Contains([char]13) -or -not $text.Contains('headRefOid') -or -not $text.Contains('commit_id')) { throw 'Expected current workflow anchor unavailable' }
+  [ordered]@{path=$path;newText=$text.Replace($anchor,$anchor + $guard)}
+}
+$starterBegin = [regex]::Match($changes[1].newText,'(?m)^name: ')
+if (-not $starterBegin.Success -or $changes[0].newText -cne $changes[1].newText.Substring($starterBegin.Index)) { throw 'Candidate workflow and starter bodies differ' }
+foreach ($item in $changes) { [IO.File]::WriteAllText($item.path,$item.newText,$utf8) }
+git restore --source=$source -- CHANGELOG.md
+if ($LASTEXITCODE -ne 0) { throw 'The exact source Changelog could not be restored' }
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Git whitespace validation failed' }
+$changed = @(git diff --name-only $prior)
+$expected = @('.github/workflows/claude.yml','CHANGELOG.md','workflow-templates/claude.yml')
+if (@(Compare-Object $expected $changed).Count -ne 0) { throw 'Unexpected final correction path' }
+git diff --exit-code $source -- CHANGELOG.md README.md SECURITY.md
+if ($LASTEXITCODE -ne 0) { throw 'Transferred operations docs diverged' }
+$tests = npm test
+if ($LASTEXITCODE -ne 0) { throw 'Existing repository tests failed; inspect the native failure without committing' }
+$pass = @($tests | Select-String '^# pass \d+' | ForEach-Object { $_.Line.Trim().Split(' ')[-1] })
+if ($pass.Count -ne 1 -or [int]$pass[0] -lt 1) { throw 'Test run did not produce an exact positive pass count' }
+$commit = 'fix(ci): verify the checkout matches the review head' + [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/commit-msg.txt'),$commit,$utf8)
+git add -- .github/workflows/claude.yml CHANGELOG.md workflow-templates/claude.yml
+if ($LASTEXITCODE -ne 0) { throw 'Stage failed' }
+$null = git commit -S -F temp/commit-msg.txt
+if ($LASTEXITCODE -ne 0) { throw 'Native signing/commit failed' }
+$head=git rev-parse HEAD
+$signature=git show -s --format=%G? $head
+$trailer=@((git show -s --format=%B $head)|git interpret-trailers --parse|Where-Object{$_ -match '^Entire-Checkpoint:'})
+$capture=entire checkpoint explain --commit $head --json --no-pager
+$captureExit=$LASTEXITCODE
+if($signature -ne 'G' -or $trailer.Count -ne 1 -or $captureExit -ne 0 -or -not ($capture -join [char]10).Contains($session)) { throw 'New signed native checkpoint proof failed; do not push or retry' }
+$net = @(git diff --name-only $base $head)
+$netExpected = @('.github/workflows/claude.yml','CHANGELOG.md','README.md','SECURITY.md','workflow-templates/claude.yml')
+if (@(Compare-Object $netExpected $net).Count -ne 0 -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected final net diff or worktree state' }
+$body = @(
+  '## Summary',
+  '',
+  '- Remove the unused issue-assignment trigger from the repository Claude workflow and starter.',
+  '- Verify that the checkout matches the pull request head before review, recheck the head during review, and pass the originally reviewed SHA to inline findings.',
+  '- Document the local Claude workflow authentication and distinguish it from the Dependabot auto-merge path.',
+  '',
+  '## Validation',
+  '',
+  ('- Existing repository npm test suite passed all ' + $pass[0] + ' tests.'),
+  '- Active and starter workflow bodies match, and git diff --check passed.',
+  '- An eligible issue-comment review runs the default-branch workflow. Its receipt verifies review of the PR head separately.',
+  '',
+  'Closes #491'
+) -join [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/pr-body.md'),$body + [char]10,$utf8)
+[ordered]@{head=$head;tree=(git rev-parse "$head^{tree}");signature=$signature;checkpoint=$trailer[0];session=$session;resolution=$caller.resolution;testCount=[int]$pass[0];netPaths=$net;prBody='temp/pr-body.md'} | ConvertTo-Json -Compress
+
+---
+
+Continue the actual native author session in this worktree. Scope is the prepared final checkout-head correction and exact low-cost local validation only. Your earlier instruction reads, transfer, and first signed commit are already verified. Execute the complete PowerShell below directly in the worktree with a single tool call (allow up to 120 seconds for local signing). Do not run any other revalidation, network call, or file edits except the exact scripted scope. On first failure return the precise failure and state, do not improvise. Copy only the final secret-free JSON receipt into your answer. Do not push or open a pull request.
+
+$ErrorActionPreference = 'Stop'
+$worktree = 'C:/Users/lcvle/lcv-workspace/.worktrees/org-claude-mention-followup'
+$base = 'd338e6f54650ef136b3b76669a4e6d8b294f6702'
+$prior = 'b2d8ec9d0b322b511947633e08c4d528e99b244c'
+$source = '303e328a1021ccbebe39d675effb95cbcaabd7b8'
+$session = '2105aa68-549b-4aa9-83bb-3955410496ae'
+$caller = entire session current --json | ConvertFrom-Json -Depth 60
+if ($LASTEXITCODE -ne 0 -or $caller.resolution -notin @('caller-env','ancestry') -or ($caller.session_id ?? $caller.id) -ne $session) { throw 'Actual native author identity could not be proven' }
+if ((git rev-parse --show-toplevel) -ne $worktree -or (git rev-parse HEAD) -ne $prior -or (git symbolic-ref --short HEAD) -ne 'copilot/claude-mention-followup' -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected working root or revision' }
+$workflows = @('.github/workflows/claude.yml','workflow-templates/claude.yml')
+$anchor = 'act only as a reviewer; do not edit files, commit or push.'
+$guard = ' Before reading the patch or context files, use the existing Read tool to read only the checkout''s .git/HEAD. For a symbolic HEAD under refs/heads/, read only that exact ref file under .git/ to recover the full checkout SHA. For detached HEAD, use the full SHA from HEAD. Stop without filing findings or publishing a completed review receipt unless the full checkout SHA can be verified and equals the full headRefOid captured from the pull request.'
+$utf8 = [Text.UTF8Encoding]::new($false, $true)
+$changes = foreach ($relative in $workflows) {
+  $path = Join-Path $worktree $relative
+  $text = [IO.File]::ReadAllText($path, $utf8)
+  if ([regex]::Matches($text,[regex]::Escape($anchor)).Count -ne 1 -or $text.Contains('.git/HEAD') -or $text.Contains([char]13) -or -not $text.Contains('headRefOid') -or -not $text.Contains('commit_id')) { throw 'Expected current workflow anchor unavailable' }
+  [ordered]@{path=$path;newText=$text.Replace($anchor,$anchor + $guard)}
+}
+$starterBegin = [regex]::Match($changes[1].newText,'(?m)^name: ')
+if (-not $starterBegin.Success -or $changes[0].newText -cne $changes[1].newText.Substring($starterBegin.Index)) { throw 'Candidate workflow and starter bodies differ' }
+foreach ($item in $changes) { [IO.File]::WriteAllText($item.path,$item.newText,$utf8) }
+git restore --source=$source -- CHANGELOG.md
+if ($LASTEXITCODE -ne 0) { throw 'The exact source Changelog could not be restored' }
+git diff --check
+if ($LASTEXITCODE -ne 0) { throw 'Git whitespace validation failed' }
+$changed = @(git diff --name-only $prior)
+$expected = @('.github/workflows/claude.yml','CHANGELOG.md','workflow-templates/claude.yml')
+if (@(Compare-Object $expected $changed).Count -ne 0) { throw 'Unexpected final correction path' }
+git diff --exit-code $source -- CHANGELOG.md README.md SECURITY.md
+if ($LASTEXITCODE -ne 0) { throw 'Transferred operations docs diverged' }
+$tests = npm test
+if ($LASTEXITCODE -ne 0) { throw 'Existing repository tests failed; inspect the native failure without committing' }
+$pass = @($tests | Select-String '^# pass \d+' | ForEach-Object { $_.Line.Trim().Split(' ')[-1] })
+if ($pass.Count -ne 1 -or [int]$pass[0] -lt 1) { throw 'Test run did not produce an exact positive pass count' }
+$commit = 'fix(ci): verify the checkout matches the review head' + [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/commit-msg.txt'),$commit,$utf8)
+git add -- .github/workflows/claude.yml CHANGELOG.md workflow-templates/claude.yml
+if ($LASTEXITCODE -ne 0) { throw 'Stage failed' }
+$null = git commit -S -F temp/commit-msg.txt
+if ($LASTEXITCODE -ne 0) { throw 'Native signing/commit failed' }
+$head=git rev-parse HEAD
+$signature=git show -s --format=%G? $head
+$trailer=@((git show -s --format=%B $head)|git interpret-trailers --parse|Where-Object{$_ -match '^Entire-Checkpoint:'})
+$capture=entire checkpoint explain --commit $head --json --no-pager
+$captureExit=$LASTEXITCODE
+if($signature -ne 'G' -or $trailer.Count -ne 1 -or $captureExit -ne 0 -or -not ($capture -join [char]10).Contains($session)) { throw 'New signed native checkpoint proof failed; do not push or retry' }
+$net = @(git diff --name-only $base $head)
+$netExpected = @('.github/workflows/claude.yml','CHANGELOG.md','README.md','SECURITY.md','workflow-templates/claude.yml')
+if (@(Compare-Object $netExpected $net).Count -ne 0 -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected final net diff or worktree state' }
+$body = @(
+  '## Summary',
+  '',
+  '- Remove the unused issue-assignment trigger from the repository Claude workflow and starter.',
+  '- Verify that the checkout matches the pull request head before review, recheck the head during review, and pass the originally reviewed SHA to inline findings.',
+  '- Document the local Claude workflow authentication and distinguish it from the Dependabot auto-merge path.',
+  '',
+  '## Validation',
+  '',
+  ('- Existing repository npm test suite passed all ' + $pass[0] + ' tests.'),
+  '- Active and starter workflow bodies match, and git diff --check passed.',
+  '- An eligible issue-comment review runs the default-branch workflow. Its receipt verifies review of the PR head separately.',
+  '',
+  'Closes #491'
+) -join [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/pr-body.md'),$body + [char]10,$utf8)
+[ordered]@{head=$head;tree=(git rev-parse "$head^{tree}");signature=$signature;checkpoint=$trailer[0];session=$session;resolution=$caller.resolution;testCount=[int]$pass[0];netPaths=$net;prBody='temp/pr-body.md'} | ConvertTo-Json -Compress
+
+---
+
+Only finish signing the unchanged already-tested three-file correction in your currently resumed native Copilot session. Native transcript confirmed test exit 0 with 14 passes and zero failures; the previous wrapper's pass-text check was wrong. Do not run tests, re-read documentation, or edit tracked source. Use one PowerShell 7 pwsh.exe tool invocation with the following exact code. No network, no push. Return only its concise receipt or precise first error.
+
+$ErrorActionPreference = 'Stop'
+$worktree = 'C:/Users/lcvle/lcv-workspace/.worktrees/org-claude-mention-followup'
+$base = 'd338e6f54650ef136b3b76669a4e6d8b294f6702'
+$prior = 'b2d8ec9d0b322b511947633e08c4d528e99b244c'
+$source = '303e328a1021ccbebe39d675effb95cbcaabd7b8'
+$session = '2105aa68-549b-4aa9-83bb-3955410496ae'
+$caller = entire session current --json | ConvertFrom-Json -Depth 60
+if ($LASTEXITCODE -ne 0 -or $caller.resolution -notin @('caller-env','ancestry') -or ($caller.session_id ?? $caller.id) -ne $session) { throw 'Actual native author identity could not be proven' }
+if ((git rev-parse --show-toplevel) -ne $worktree -or (git rev-parse HEAD) -ne $prior -or (git symbolic-ref --short HEAD) -ne 'copilot/claude-mention-followup') { throw 'Unexpected working root or revision' }
+$utf8 = [Text.UTF8Encoding]::new($false)
+$pass = @('14')
+$hashes = [ordered]@{'.github/workflows/claude.yml'='45281E8407417C328561B2B23BE637AC775C58CCF82DDF0CF9651DE81CF14A4F';'CHANGELOG.md'='361ABF15DB2299FFDEFFD266106489ACDFEFA7FD34A1707938FA0EE4ABF05238';'workflow-templates/claude.yml'='54775C9EB2D646742C53CE9AEBF57DC64C5C0F8C321FC5A7CC303770ABEBAB0A'}
+if (@(git diff --cached --name-only).Count -or @(Compare-Object @($hashes.Keys) @(git diff --name-only)).Count) { throw 'Exact tested changes or index changed' }
+foreach ($item in $hashes.GetEnumerator()) { if ((Get-FileHash -LiteralPath $item.Key -Algorithm SHA256).Hash -cne $item.Value) { throw 'Worktree bytes differ from exact 14-test snapshot' } }
+$commit = 'fix(ci): verify the checkout matches the review head' + [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/commit-msg.txt'),$commit,$utf8)
+git add -- .github/workflows/claude.yml CHANGELOG.md workflow-templates/claude.yml
+if ($LASTEXITCODE -ne 0) { throw 'Stage failed' }
+$null = git commit -S -F temp/commit-msg.txt
+if ($LASTEXITCODE -ne 0) { throw 'Native signing/commit failed' }
+$head=git rev-parse HEAD
+$signature=git show -s --format=%G? $head
+$trailer=@((git show -s --format=%B $head)|git interpret-trailers --parse|Where-Object{$_ -match '^Entire-Checkpoint:'})
+$capture=entire checkpoint explain --commit $head --json --no-pager
+$captureExit=$LASTEXITCODE
+if($signature -ne 'G' -or $trailer.Count -ne 1 -or $captureExit -ne 0 -or -not ($capture -join [char]10).Contains($session)) { throw 'New signed native checkpoint proof failed; do not push or retry' }
+$net = @(git diff --name-only $base $head)
+$netExpected = @('.github/workflows/claude.yml','CHANGELOG.md','README.md','SECURITY.md','workflow-templates/claude.yml')
+if (@(Compare-Object $netExpected $net).Count -ne 0 -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected final net diff or worktree state' }
+$body = @(
+  '## Summary',
+  '',
+  '- Remove the unused issue-assignment trigger from the repository Claude workflow and starter.',
+  '- Verify that the checkout matches the pull request head before review, recheck the head during review, and pass the originally reviewed SHA to inline findings.',
+  '- Document the local Claude workflow authentication and distinguish it from the Dependabot auto-merge path.',
+  '',
+  '## Validation',
+  '',
+  ('- Existing repository npm test suite passed all ' + $pass[0] + ' tests.'),
+  '- Active and starter workflow bodies match, and git diff --check passed.',
+  '- An eligible issue-comment review runs the default-branch workflow. Its receipt verifies review of the PR head separately.',
+  '',
+  'Closes #491'
+) -join [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/pr-body.md'),$body + [char]10,$utf8)
+[ordered]@{head=$head;tree=(git rev-parse "$head^{tree}");signature=$signature;checkpoint=$trailer[0];session=$session;resolution=$caller.resolution;testCount=[int]$pass[0];netPaths=$net;prBody='temp/pr-body.md'} | ConvertTo-Json -Compress
+
+---
+
+Only finish signing the unchanged already-tested three-file correction in your currently resumed native Copilot session. Native transcript confirmed test exit 0 with 14 passes and zero failures; the previous wrapper's pass-text check was wrong. Do not run tests, re-read documentation, or edit tracked source. Use one PowerShell 7 pwsh.exe tool invocation with the following exact code. No network, no push. Return only its concise receipt or precise first error.
+
+$ErrorActionPreference = 'Stop'
+$worktree = 'C:/Users/lcvle/lcv-workspace/.worktrees/org-claude-mention-followup'
+$base = 'd338e6f54650ef136b3b76669a4e6d8b294f6702'
+$prior = 'b2d8ec9d0b322b511947633e08c4d528e99b244c'
+$source = '303e328a1021ccbebe39d675effb95cbcaabd7b8'
+$session = '2105aa68-549b-4aa9-83bb-3955410496ae'
+$caller = entire session current --json | ConvertFrom-Json -Depth 60
+if ($LASTEXITCODE -ne 0 -or $caller.resolution -notin @('caller-env','ancestry') -or ($caller.session_id ?? $caller.id) -ne $session) { throw 'Actual native author identity could not be proven' }
+if ((git rev-parse --show-toplevel) -ne $worktree -or (git rev-parse HEAD) -ne $prior -or (git symbolic-ref --short HEAD) -ne 'copilot/claude-mention-followup') { throw 'Unexpected working root or revision' }
+$utf8 = [Text.UTF8Encoding]::new($false)
+$pass = @('14')
+$hashes = [ordered]@{'.github/workflows/claude.yml'='45281E8407417C328561B2B23BE637AC775C58CCF82DDF0CF9651DE81CF14A4F';'CHANGELOG.md'='361ABF15DB2299FFDEFFD266106489ACDFEFA7FD34A1707938FA0EE4ABF05238';'workflow-templates/claude.yml'='54775C9EB2D646742C53CE9AEBF57DC64C5C0F8C321FC5A7CC303770ABEBAB0A'}
+if (@(git diff --cached --name-only).Count -or @(Compare-Object @($hashes.Keys) @(git diff --name-only)).Count) { throw 'Exact tested changes or index changed' }
+foreach ($item in $hashes.GetEnumerator()) { if ((Get-FileHash -LiteralPath $item.Key -Algorithm SHA256).Hash -cne $item.Value) { throw 'Worktree bytes differ from exact 14-test snapshot' } }
+$commit = 'fix(ci): verify the checkout matches the review head' + [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/commit-msg.txt'),$commit,$utf8)
+git add -- .github/workflows/claude.yml CHANGELOG.md workflow-templates/claude.yml
+if ($LASTEXITCODE -ne 0) { throw 'Stage failed' }
+$null = git commit -S -F temp/commit-msg.txt
+if ($LASTEXITCODE -ne 0) { throw 'Native signing/commit failed' }
+$head=git rev-parse HEAD
+$signature=git show -s --format=%G? $head
+$trailer=@((git show -s --format=%B $head)|git interpret-trailers --parse|Where-Object{$_ -match '^Entire-Checkpoint:'})
+$capture=entire checkpoint explain --commit $head --json --no-pager
+$captureExit=$LASTEXITCODE
+if($signature -ne 'G' -or $trailer.Count -ne 1 -or $captureExit -ne 0 -or -not ($capture -join [char]10).Contains($session)) { throw 'New signed native checkpoint proof failed; do not push or retry' }
+$net = @(git diff --name-only $base $head)
+$netExpected = @('.github/workflows/claude.yml','CHANGELOG.md','README.md','SECURITY.md','workflow-templates/claude.yml')
+if (@(Compare-Object $netExpected $net).Count -ne 0 -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected final net diff or worktree state' }
+$body = @(
+  '## Summary',
+  '',
+  '- Remove the unused issue-assignment trigger from the repository Claude workflow and starter.',
+  '- Verify that the checkout matches the pull request head before review, recheck the head during review, and pass the originally reviewed SHA to inline findings.',
+  '- Document the local Claude workflow authentication and distinguish it from the Dependabot auto-merge path.',
+  '',
+  '## Validation',
+  '',
+  ('- Existing repository npm test suite passed all ' + $pass[0] + ' tests.'),
+  '- Active and starter workflow bodies match, and git diff --check passed.',
+  '- An eligible issue-comment review runs the default-branch workflow. Its receipt verifies review of the PR head separately.',
+  '',
+  'Closes #491'
+) -join [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/pr-body.md'),$body + [char]10,$utf8)
+[ordered]@{head=$head;tree=(git rev-parse "$head^{tree}");signature=$signature;checkpoint=$trailer[0];session=$session;resolution=$caller.resolution;testCount=[int]$pass[0];netPaths=$net;prBody='temp/pr-body.md'} | ConvertTo-Json -Compress
+
+---
+
+Only finish signing the unchanged already-tested three-file correction in your currently resumed native Copilot session. Native transcript confirmed test exit 0 with 14 passes and zero failures; the previous wrapper's pass-text check was wrong. Do not run tests, re-read documentation, or edit tracked source. Use one PowerShell 7 pwsh.exe tool invocation with the following exact code. No network, no push. Return only its concise receipt or precise first error.
+
+$ErrorActionPreference = 'Stop'
+$worktree = 'C:/Users/lcvle/lcv-workspace/.worktrees/org-claude-mention-followup'
+$base = 'd338e6f54650ef136b3b76669a4e6d8b294f6702'
+$prior = 'b2d8ec9d0b322b511947633e08c4d528e99b244c'
+$source = '303e328a1021ccbebe39d675effb95cbcaabd7b8'
+$session = '2105aa68-549b-4aa9-83bb-3955410496ae'
+$caller = entire session current --json | ConvertFrom-Json -Depth 60
+if ($LASTEXITCODE -ne 0 -or $caller.resolution -notin @('caller-env','ancestry') -or ($caller.session_id ?? $caller.id) -ne $session) { throw 'Actual native author identity could not be proven' }
+if ((git rev-parse --show-toplevel) -ne $worktree -or (git rev-parse HEAD) -ne $prior -or (git symbolic-ref --short HEAD) -ne 'copilot/claude-mention-followup') { throw 'Unexpected working root or revision' }
+$utf8 = [Text.UTF8Encoding]::new($false)
+$pass = @('14')
+$hashes = [ordered]@{'.github/workflows/claude.yml'='45281E8407417C328561B2B23BE637AC775C58CCF82DDF0CF9651DE81CF14A4F';'CHANGELOG.md'='361ABF15DB2299FFDEFFD266106489ACDFEFA7FD34A1707938FA0EE4ABF05238';'workflow-templates/claude.yml'='54775C9EB2D646742C53CE9AEBF57DC64C5C0F8C321FC5A7CC303770ABEBAB0A'}
+if (@(git diff --cached --name-only).Count -or @(Compare-Object @($hashes.Keys) @(git diff --name-only)).Count) { throw 'Exact tested changes or index changed' }
+foreach ($item in $hashes.GetEnumerator()) { if ((Get-FileHash -LiteralPath $item.Key -Algorithm SHA256).Hash -cne $item.Value) { throw 'Worktree bytes differ from exact 14-test snapshot' } }
+$commit = 'fix(ci): verify the checkout matches the review head' + [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/commit-msg.txt'),$commit,$utf8)
+git add -- .github/workflows/claude.yml CHANGELOG.md workflow-templates/claude.yml
+if ($LASTEXITCODE -ne 0) { throw 'Stage failed' }
+$null = git commit -S -F temp/commit-msg.txt
+if ($LASTEXITCODE -ne 0) { throw 'Native signing/commit failed' }
+$head=git rev-parse HEAD
+$signature=git show -s --format=%G? $head
+$trailer=@((git show -s --format=%B $head)|git interpret-trailers --parse|Where-Object{$_ -match '^Entire-Checkpoint:'})
+$capture=entire checkpoint explain --commit $head --json --no-pager
+$captureExit=$LASTEXITCODE
+if($signature -ne 'G' -or $trailer.Count -ne 1 -or $captureExit -ne 0 -or -not ($capture -join [char]10).Contains($session)) { throw 'New signed native checkpoint proof failed; do not push or retry' }
+$net = @(git diff --name-only $base $head)
+$netExpected = @('.github/workflows/claude.yml','CHANGELOG.md','README.md','SECURITY.md','workflow-templates/claude.yml')
+if (@(Compare-Object $netExpected $net).Count -ne 0 -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected final net diff or worktree state' }
+$body = @(
+  '## Summary',
+  '',
+  '- Remove the unused issue-assignment trigger from the repository Claude workflow and starter.',
+  '- Verify that the checkout matches the pull request head before review, recheck the head during review, and pass the originally reviewed SHA to inline findings.',
+  '- Document the local Claude workflow authentication and distinguish it from the Dependabot auto-merge path.',
+  '',
+  '## Validation',
+  '',
+  ('- Existing repository npm test suite passed all ' + $pass[0] + ' tests.'),
+  '- Active and starter workflow bodies match, and git diff --check passed.',
+  '- An eligible issue-comment review runs the default-branch workflow. Its receipt verifies review of the PR head separately.',
+  '',
+  'Closes #491'
+) -join [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/pr-body.md'),$body + [char]10,$utf8)
+[ordered]@{head=$head;tree=(git rev-parse "$head^{tree}");signature=$signature;checkpoint=$trailer[0];session=$session;resolution=$caller.resolution;testCount=[int]$pass[0];netPaths=$net;prBody='temp/pr-body.md'} | ConvertTo-Json -Compress
+
+---
+
+Only finish signing the unchanged already-tested three-file correction in your currently resumed native Copilot session. Native transcript confirmed test exit 0 with 14 passes and zero failures; the previous wrapper's pass-text check was wrong. Do not run tests, re-read documentation, or edit tracked source. Use one PowerShell 7 pwsh.exe tool invocation with the following exact code. No network, no push. Return only its concise receipt or precise first error.
+
+$ErrorActionPreference = 'Stop'
+$worktree = 'C:/Users/lcvle/lcv-workspace/.worktrees/org-claude-mention-followup'
+$base = 'd338e6f54650ef136b3b76669a4e6d8b294f6702'
+$prior = 'b2d8ec9d0b322b511947633e08c4d528e99b244c'
+$source = '303e328a1021ccbebe39d675effb95cbcaabd7b8'
+$session = '2105aa68-549b-4aa9-83bb-3955410496ae'
+$caller = entire session current --json | ConvertFrom-Json -Depth 60
+if ($LASTEXITCODE -ne 0 -or $caller.resolution -notin @('caller-env','ancestry') -or ($caller.session_id ?? $caller.id) -ne $session) { throw 'Actual native author identity could not be proven' }
+if ((git rev-parse --show-toplevel) -ne $worktree -or (git rev-parse HEAD) -ne $prior -or (git symbolic-ref --short HEAD) -ne 'copilot/claude-mention-followup') { throw 'Unexpected working root or revision' }
+$utf8 = [Text.UTF8Encoding]::new($false)
+$pass = @('14')
+$hashes = [ordered]@{'.github/workflows/claude.yml'='45281E8407417C328561B2B23BE637AC775C58CCF82DDF0CF9651DE81CF14A4F';'CHANGELOG.md'='361ABF15DB2299FFDEFFD266106489ACDFEFA7FD34A1707938FA0EE4ABF05238';'workflow-templates/claude.yml'='54775C9EB2D646742C53CE9AEBF57DC64C5C0F8C321FC5A7CC303770ABEBAB0A'}
+if (@(git diff --cached --name-only).Count -or @(Compare-Object @($hashes.Keys) @(git diff --name-only)).Count) { throw 'Exact tested changes or index changed' }
+foreach ($item in $hashes.GetEnumerator()) { if ((Get-FileHash -LiteralPath $item.Key -Algorithm SHA256).Hash -cne $item.Value) { throw 'Worktree bytes differ from exact 14-test snapshot' } }
+$commit = 'fix(ci): verify the checkout matches the review head' + [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/commit-msg.txt'),$commit,$utf8)
+git add -- .github/workflows/claude.yml CHANGELOG.md workflow-templates/claude.yml
+if ($LASTEXITCODE -ne 0) { throw 'Stage failed' }
+$null = git commit -S -F temp/commit-msg.txt
+if ($LASTEXITCODE -ne 0) { throw 'Native signing/commit failed' }
+$head=git rev-parse HEAD
+$signature=git show -s --format=%G? $head
+$trailer=@((git show -s --format=%B $head)|git interpret-trailers --parse|Where-Object{$_ -match '^Entire-Checkpoint:'})
+$capture=entire checkpoint explain --commit $head --json --no-pager
+$captureExit=$LASTEXITCODE
+if($signature -ne 'G' -or $trailer.Count -ne 1 -or $captureExit -ne 0 -or -not ($capture -join [char]10).Contains($session)) { throw 'New signed native checkpoint proof failed; do not push or retry' }
+$net = @(git diff --name-only $base $head)
+$netExpected = @('.github/workflows/claude.yml','CHANGELOG.md','README.md','SECURITY.md','workflow-templates/claude.yml')
+if (@(Compare-Object $netExpected $net).Count -ne 0 -or @(git status --porcelain).Count -ne 0) { throw 'Unexpected final net diff or worktree state' }
+$body = @(
+  '## Summary',
+  '',
+  '- Remove the unused issue-assignment trigger from the repository Claude workflow and starter.',
+  '- Verify that the checkout matches the pull request head before review, recheck the head during review, and pass the originally reviewed SHA to inline findings.',
+  '- Document the local Claude workflow authentication and distinguish it from the Dependabot auto-merge path.',
+  '',
+  '## Validation',
+  '',
+  ('- Existing repository npm test suite passed all ' + $pass[0] + ' tests.'),
+  '- Active and starter workflow bodies match, and git diff --check passed.',
+  '- An eligible issue-comment review runs the default-branch workflow. Its receipt verifies review of the PR head separately.',
+  '',
+  'Closes #491'
+) -join [char]10
+[IO.File]::WriteAllText((Join-Path $worktree 'temp/pr-body.md'),$body + [char]10,$utf8)
+[ordered]@{head=$head;tree=(git rev-parse "$head^{tree}");signature=$signature;checkpoint=$trailer[0];session=$session;resolution=$caller.resolution;testCount=[int]$pass[0];netPaths=$net;prBody='temp/pr-body.md'} | ConvertTo-Json -Compress
