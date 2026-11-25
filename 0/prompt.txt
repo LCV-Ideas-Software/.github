@@ -1,0 +1,1 @@
+Read temp/brief.md completely and execute phase 1 exactly. Work only inside this worktree.
