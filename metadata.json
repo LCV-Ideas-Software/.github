@@ -16,7 +16,7 @@
       "transcript": "/0/full.jsonl",
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
-      "prompt": "/0/prompt.txt"
+      "prompt": ""
     },
     {
       "metadata": "/1/metadata.json",
@@ -27,18 +27,19 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 196,
-    "cache_creation_tokens": 178895,
-    "cache_read_tokens": 1124188,
-    "output_tokens": 12386,
-    "api_call_count": 8,
+    "input_tokens": 194,
+    "cache_creation_tokens": 62668,
+    "cache_read_tokens": 1098274,
+    "output_tokens": 11880,
+    "api_call_count": 7,
     "subagent_tokens": {
       "input_tokens": 28,
       "cache_creation_tokens": 173494,
       "cache_read_tokens": 83717,
       "output_tokens": 20542,
       "api_call_count": 14
-    }
+    },
+    "subagent_tokens_complete": true
   },
   "redaction": {
     "replacements": 9,
