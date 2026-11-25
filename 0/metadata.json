@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M880P7D1KWQFP7C20PGZNWEP",
+  "session_id": "fcc36d5e-e37e-448f-a8d3-8c8e6e475dfd",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-25T00:11:34.7003836Z",
+  "branch": "codex/lcv-693-refresh-starter-actions",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "README.md"
+  ],
+  "agent": "Copilot CLI",
+  "model": "Qwen Code/auto",
+  "turn_id": "445e52d77753",
+  "checkpoint_transcript_start": 1721,
+  "transcript_lines_at_start": 1721,
+  "compact_transcript_start": 150,
+  "token_usage": {
+    "input_tokens": 151173,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3854336,
+    "output_tokens": 19304,
+    "api_call_count": 28
+  },
+  "session_token_usage": {
+    "input_tokens": 405299,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 14812928,
+    "output_tokens": 111430,
+    "api_call_count": 152,
+    "subagent_tokens": {
+      "input_tokens": 52348,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 322560,
+      "output_tokens": 3879,
+      "api_call_count": 8
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 25,
+    "layers": {
+      "betterleaks": 6,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 25,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 6
+  }
+}
