@@ -1,0 +1,46 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8A5SNN6FDYF7ZXSVGBSQGNT",
+  "strategy": "manual-commit",
+  "branch": "copilot/changelog-2026-11-lockfile",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".gitignore",
+    ".prettierignore",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "SECURITY.md",
+    "THIRDPARTY.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 115533,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 4699904,
+    "output_tokens": 45454,
+    "api_call_count": 54
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
