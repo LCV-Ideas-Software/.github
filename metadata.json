@@ -1,0 +1,42 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M888VX17NGVX81MRMD8WGXWT",
+  "strategy": "manual-commit",
+  "branch": "claude/superficies-ia-ios",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "THIRDPARTY.md",
+    "profile/README.md"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": ""
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 22,
+    "cache_creation_tokens": 36288,
+    "cache_read_tokens": 4560070,
+    "output_tokens": 8749,
+    "api_call_count": 11
+  },
+  "redaction": {
+    "replacements": 30,
+    "layers": {
+      "betterleaks": 6,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 146,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
