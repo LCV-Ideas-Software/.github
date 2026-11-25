@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M88E3NKYEEHCDR7BF9S95CZA",
+  "session_id": "ec76dbfc-c04b-4025-8ae0-bc168563c124",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-25T04:06:08.8144799Z",
+  "branch": "claude/superficies-ia-ios",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "THIRDPARTY.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "425e3f5ca22c",
+  "checkpoint_transcript_start": 1775,
+  "transcript_lines_at_start": 1775,
+  "compact_transcript_start": 257,
+  "token_usage": {
+    "input_tokens": 22,
+    "cache_creation_tokens": 12258,
+    "cache_read_tokens": 5563692,
+    "output_tokens": 5860,
+    "api_call_count": 10
+  },
+  "session_token_usage": {
+    "input_tokens": 382,
+    "cache_creation_tokens": 541307,
+    "cache_read_tokens": 72374616,
+    "output_tokens": 124583,
+    "api_call_count": 181
+  },
+  "redaction": {
+    "replacements": 68,
+    "layers": {
+      "betterleaks": 26,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 184,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 10
+  }
+}
