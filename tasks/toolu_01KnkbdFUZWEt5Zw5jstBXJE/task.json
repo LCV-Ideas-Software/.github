@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01KnkbdFUZWEt5Zw5jstBXJE",
+  "agent_id": "af3850531f5975cc0",
+  "subagent_type": "web-fetch",
+  "task_description": "Verify Firebase doc claims",
+  "token_usage": {
+    "input_tokens": 6,
+    "cache_creation_tokens": 67586,
+    "cache_read_tokens": 67082,
+    "output_tokens": 18711,
+    "api_call_count": 2
+  },
+  "started_at": "2026-11-26T17:33:40.3839518-03:00",
+  "completed_at": "2026-11-26T17:41:12.1871804-03:00"
+}

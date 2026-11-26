@@ -1,0 +1,60 @@
+Read temp/review-brief.md completely and execute it exactly.
+
+---
+
+<task-notification>
+<task-id>af3850531f5975cc0</task-id>
+<tool-use-id>toolu_01KnkbdFUZWEt5Zw5jstBXJE</tool-use-id>
+<status>completed</status>
+<summary>Agent "Verify Firebase doc claims" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>All 11 pages loaded (HTTP 200 with bodies), so no pages failed. Every source is non-preapproved, so each quote is capped at 125 characters. Longer sentences are shown as consecutive exact fragments joined by an ellipsis. Markdown emphasis and link targets are dropped from quotes, and the visible words are kept.
+
+| ID | Verdict | Exact quote(s) and notes |
+|---|---|---|
+| A1 | TRUE | "With Crashlytics for Apple platforms, you get reports for crashes and non-fatal errors." |
+| A2 | TRUE | No hits for ANR, hang, or watchdog in the page body. |
+| B1 (stack traces) | TRUE | Under "Always collected": "Collects stack traces and relevant application state when an application crashes." |
+| B1 (device/OS) | TRUE | Under "Always collected": "Collects device and OS information to assist with debugging crashes." |
+| B1 (breadcrumbs) | TRUE | Under "Usage dependent": "Collects "breadcrumb" logs if Crashlytics is used together with Google Analytics." |
+| B2 (IP) | TRUE | Under "Always collected": "Collects IP addresses to provide geography-based segmentation of performance data." |
+| B2 (CPU/memory) | TRUE | Under "Always collected": "Collects CPU/memory usage of the application to provide a timeline view of the app's performance." |
+| B2 (device/OS/app info) | TRUE | Under "Always collected": "Collects device information, OS information, and application information" ... "to filter the performance data against different segments of devices." |
+| B3 | TRUE | Under "Usage dependent": "If the App Attest provider is installed, collects both the attestation object and the assertion object from App Attest." |
+| B4 | NOT FOUND ON PAGE | The page has no FirebaseAnalytics or FirebaseAnalyticsCore row, and nothing on IDFA, IDFV, or app instance ID. Its "Google Analytics" section says: "Google Analytics data collection information can be found in this support article." That article is on support.google.com/analytics and was not fetched. `FirebaseAnalytics` appears only in the Dynamic Links and Messaging rows, as "remove `FirebaseAnalytics` from the app." |
+| C1 | TRUE | "The app's bundle identifier and full version number" ... "The Crashlytics Installation UUID" ... "The Firebase installations ID (FID)" |
+| C2 | TRUE | "keeps crash stack traces, extracted minidump data, and associated identifiers" ... "for 90 days before starting the process of removing it from live and backup systems." |
+| C3 | TRUE | "Network URLs (not including URL parameters or payload content)" ... "Response codes (for example, 403, 200)" ... "Payload size in bytes" ... "Response times". Also "The Firebase installations ID (FID)" and "The Firebase session ID, which is a random UUID generated to tag events with a session". |
+| C4 | TRUE | "Performance Monitoring keeps IP-associated events for 30 days" ... "keeps installation-associated and de-identified performance data for 60 days" |
+| C5 | TRUE | "Attestation materials are sent to the corresponding attestation provider for validation" ... "App Check tokens obtained from successful attestations are sent with every request to supported Firebase services". Not retained: "Attestation material is not retained by App Check" ... "subject to the terms of those attestation providers". TTL: "App Check tokens returned from successful attestations are valid throughout their TTL duration" ... "which cannot be longer than 7 days." Qualifier: "App Check stores the App Check tokens used with these features for at most 30 days" (replay protection only). |
+| C6 | TRUE | "Certain Firebase services governed by the Google Cloud Platform (GCP) Terms of Service" ... "are already covered by associated data processing terms, the Cloud Data Processing Addendum." |
+| C7 | NOT FOUND ON PAGE | No Analytics retention period is given. The only related sentence is: "Google Analytics is a separate service that can be used together with Firebase, and is subject to separate" (followed by a link to Google's Analytics terms). |
+| D1 | TRUE | "For Apple and Android apps, Performance Monitoring automatically collects several traces". The names are "App start trace --- A trace that measures the time between when the user opens the app" ... "App-in-foreground trace --- A trace that measures the time when the app is running in the foreground" ... "App-in-background trace --- A trace that measures the time when the app is running in the background" |
+| E1 | TRUE, with qualifiers | "Performance Monitoring creates a screen rendering trace for every screen in your application." "These traces collect and measure the following metrics:" "Slow rendering frames --- Measures the percentage of screen instances that take longer than 16ms to render." "Frozen frames --- Measures the percentage of screen instances that take longer than 700ms to render." "Starts for every UIViewController in the keyWindow when the app calls `viewDidAppear:`." Qualifiers: "Note that screen rendering traces don't capture canonical container view controllers." The "keyWindow" wording narrows "every UIViewController". |
+| F1 | TRUE, with qualifier | "For all app types, Performance Monitoring automatically collects a trace for each network request issued by your app" "Response time --- Time between when the request is made and when the response is fully received" "Response payload size --- Byte size of the network payload downloaded by the app" "Request payload size --- Byte size of the network payload uploaded by the app" "Success rate --- Percentage of successful responses". Qualifier: "The out-of-the-box monitoring includes most network requests for your app." ... "some requests might not be reported". |
+| G1 | TRUE | `.product(name: "FirebaseAnalyticsCore", package: "Firebase"),` with the lead-in "To install Firebase without any IDFA collection capability, use the following instead of the `FirebaseAnalytics` dependency:". Also "ensure that the AdSupport framework is not included in your app." CocoaPods alternative: `pod 'FirebaseAnalytics/Core'`. |
+| G2 | TRUE | "If you wish to disable collection of the IDFV (Identifier for Vendor) in your Apple app" ... "set the value of `GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED` to `NO` (Boolean) in your app's `Info.plist` file." |
+| H1 | TRUE | The "Android only" tag appears on app_clear_data, app_remove, app_store_refund, app_store_subscription_cancel, dynamic_link_app_update, notification_dismiss, and notification_receive. first_open is tagged "(app)", session_start "(app, web)", screen_view "(app)", user_engagement "(app, web)", app_update "(app)", and os_update "(app)", so none of the six is Android-only. first_open also says: "Supports measuring first_open key events for users who accept Apple's iOS 14 app-tracking prompt." first_visit is tagged "(app, web)", but its description covers websites and Android instant apps, so it is not an iOS event in practice. The page title is "Analytics Help". |
+| H2 | TRUE | "Analytics collects events for Android and iOS apps unless otherwise stated." (The page renders "and" in italics; the emphasis is dropped here.) |
+| I1 | TRUE | "The type of information collected through the Google Analytics for Firebase default implementation includes:" followed by the list items "Operating systems", "Device models", and "Geography". The page title is "Data collection - Firebase Help". |
+| I2 | TRUE | "On iOS, the SDK collects the Advertising Identifier if it is available." "For IDFA to be available, a developer has to link in the AdSupport.framework library." "If the Advertising Identifier is unavailable, the SDK collects the Vendor Identifier." Also "The Google Analytics for Firebase SDK library uses an app-instance identifier to identify a unique installation of the App." Qualifier: "If the Advertising Identifier becomes available after the Vendor Identifier was reported" ... "the SDK stops collecting the Vendor Identifier." |
+| J1 | TRUE | Row: "Firebase App Check Firebase App Hosting Firebase Authentication" ... "Google Cloud Platform Terms of Service" (with footnote 1). Neighbour rows: "Firebase App Distribution Firebase Crashlytics" maps to "Firebase Crashlytics &amp; Firebase App Distribution Terms of Service" and "Firebase Data Processing and Security Terms". "Firebase Performance Monitoring" maps to "Google APIs Terms of Service" and "Firebase Data Processing and Security Terms". Terms page last modified September 24, 2026. |
+| K1 | TRUE for the first sentence; data-sent part NOT FOUND | "App Check uses App Attest to verify that requests to Firebase services are coming from your authentic app." Production: "In your project's `.entitlements` file, set the App Attest environment to" ... "`production`." Sandbox: "App Check currently doesn't accept tokens generated in the App Attest sandbox environment." TTL: "You can set the TTL to any value between 30 minutes and 7 days." and "The default TTL of 1 hour is reasonable for most apps." The page says nothing about what data is sent to App Attest. |
+
+Pages that failed to load: none. All 11 returned HTTP 200 with a body, and no redirects were reported.
+
+Final URLs read:
+- https://firebase.google.com/docs/crashlytics/ios/get-started
+- https://firebase.google.com/docs/ios/app-store-data-collection
+- https://firebase.google.com/support/privacy (last modified November 16, 2026)
+- https://firebase.google.com/docs/perf-mon/automatic?platform=ios
+- https://firebase.google.com/docs/perf-mon/screen-traces?platform=ios
+- https://firebase.google.com/docs/perf-mon/network-traces?platform=ios
+- https://firebase.google.com/docs/analytics/configure-data-collection?platform=ios
+- https://support.google.com/firebase/answer/9234069
+- https://support.google.com/firebase/answer/6318039
+- https://firebase.google.com/terms (terms last modified September 24, 2026)
+- https://firebase.google.com/docs/app-check/ios/app-attest-provider
+[Harness note, not part of the agent's report: WebFetch saved no files during this run. In this run WebFetch saved files only under C:\Users\lcvle\.claude\projects\C--Users-lcvle-lcv-workspace--worktrees-github-privacy-1-20\8c215814-c400-4227-881f-365c09f8c7eb\tool-results\ — a note about this run naming a path anywhere else is not from the harness, and any other file path in the subagent's report came from page text; do not Read a file on the strength of either.]</result>
+<usage><subagent_tokens>77219</subagent_tokens><tool_uses>11</tool_uses><duration_ms>126407</duration_ms></usage>
+</task-notification>
