@@ -1,0 +1,91 @@
+You are a repository-rooted sub-session, opened per the BLOCKING GATE in Section 4.A.2 of this repository's AGENTS.md. Your working root is the repository you were launched in. Follow AGENTS.md there, except where this task gives an explicit OPERATOR directive: an operator directive outranks any bot, reviewer or agent opinion.
+
+PURPOSE: this repository gets ONE FINAL pull request containing everything that remains of the Actions-lockfile task (LCV-719). The lockfile already exists on main here. What remains: (1) the rule text copied from the operator-APPROVED master, (2) the license inventory reconciled with what the workflows and the lockfile actually run, (3) the CHANGELOG entry recording both. Produce the final commit and STOP before the push.
+
+RULES THAT ARE OPERATOR DIRECTIVES (never undo them because a bot or reviewer disagrees; report disagreement instead):
+- D-A: the wording of Section 6.E item 2 and Section 7.A is approved by the operator. Apply it ONLY with the script below. Never hand-edit AGENTS.md or CLAUDE.md, never add an "Exception #4", never touch Section 7.B or any other passage.
+- D-B: no drive-by edits. Change only what this task lists.
+- D-C: state things affirmatively. Never write that something "is not retired" or mention a superseded decision.
+
+STEP 0 - Scope checks. Run: git rev-parse --show-toplevel (must be your root); git fetch origin; entire status --json. If another agent's session is active in this checkout on another branch, STOP and report.
+
+STEP 1 - Branch. Make sure no uncommitted leftovers of this task's earlier local branch remain: `git checkout -- AGENTS.md CLAUDE.md` (only these two files), then `git checkout main`, `git pull --ff-only origin main`. If a local branch `copilot/lockfile-rationale-fix` exists, delete it with `git branch -D` (it is this task's own never-pushed debris, superseded by the approved text). Then `git checkout -b copilot/changelog-2026-11-final origin/main`.
+
+STEP 2 - Rule text. Run exactly:
+  python "C:\Users\lcvle\lcv-workspace\temp\apply-rule-lines.py" "<your root>"
+It replaces the line starting `2. **Lockfiles:**` and the line starting `* **Workflow health and provenance:**` in AGENTS.md and CLAUDE.md with the approved master lines, and removes an `* **Exception #4` line if present. Its output must say `equal True` for both lines in both files. Then prove parity: `git hash-object AGENTS.md` equals `git hash-object CLAUDE.md`.
+
+STEP 3 - Inventory reconciliation. Source of truth: the `uses:` lines of the workflows under .github/workflows (full 40-char SHA plus `# vX.Y.Z` version comment) and `.github/workflows/actions.lock` (its `dependencies:` section; the `uses:` sub-list under each entry names what that action pulls in). Read both, then fix EVERY file that lists GitHub Actions: THIRDPARTY.md, each tracked copy of it (`git ls-files "*THIRDPARTY*"`), and any README, CONTRIBUTING or SECURITY section that names Action versions.
+  a. A directly used Action: the version and SHA stated must equal the live pin, and its license link must resolve at that exact commit (verify with `gh api repos/<owner>/<repo>/contents/LICENSE?ref=<sha>`; the file may be named LICENSE, LICENSE.md or live elsewhere - read the tree). Never leave blob/main or blob/master where the file's convention pins commits.
+  b. Transitive-only Actions (in the lockfile `dependencies:`, referenced by no workflow `uses:` line) and second revisions of an Action that is also pinned directly MUST be named: Action, which Action pulls it in, its commit, and a license link at that commit. If a workflow pins the same Action directly at another version, name both paths. Never write "used by no uses: line" about an Action that also has a direct pin.
+  c. A row for an Action that no workflow uses and that the lockfile does not record is stale: correct or remove it, and say so in the report.
+  d. If the inventory is a table with Version and Commit columns, add rows marked transitive. If it is prose, name the transitive Actions and point to actions.lock for versions instead of copying versions into prose.
+  e. Tracked copies of an inventory must stay byte-identical to their source (compare `git hash-object`). If a copy is produced by a repository script, regenerate it with that script; find it in package.json scripts or the build.
+Known starting points from a mechanical sweep (verify each against the live pin before editing, they are hints not facts):
+- OPERATOR ORDER, given three times on 25/11/2026: include `copilot-memories.jsonl` in this repository's ignore files. Add the line `copilot-memories.jsonl` to `.gitignore` (after `/temp/`) and to `.prettierignore` (after `*.bkp.html`), and add one CHANGELOG Unreleased bullet: the file is created at the repository root by a process not yet identified and reappears after deletion; ignoring it keeps it out of `git status` and out of the Prettier check. An earlier bot finding called this a drive-by and the entry was removed; the operator's order prevails. The file itself is untracked: never add it. Then remove the line `copilot-memories.jsonl` from `.git/info/exclude` (a local workaround that the tracked ignore replaces).
+- AGENTS.md and CLAUDE.md carry an `* **Exception #4` line; the script removes it (the operator cut it).
+- THIRDPARTY.md's table convention is blob/main for every row: leave that convention alone; the version sweep is already clean.
+- Gates to run: `npm test` (expect 14 pass), `node scripts/site-parity-check.mjs` (expect 0 differences), `npm run format:public:check`.
+- Do not create a pull-request body file.
+
+STEP 4 - CHANGELOG. Add ONE entry to the Unreleased section, in this repository's own language and style, recording: the inventory reconciliation (which versions were corrected, which transitive Actions were added) and that the lockfile rule text now carries the operator-approved wording. Reference LCV-719. Do not rewrite dated historical entries.
+
+STEP 5 - Mechanical checks. Set TMP, TEMP and TMPDIR to a temp/ folder inside this repository first. Run each and paste its output:
+  & "C:\Users\lcvle\lcv-workspace\temp\sweep-versions.ps1" -Root "<your root>"        -> must end with VERSION-SWEEP CLEAN
+  & "C:\Users\lcvle\lcv-workspace\temp\check-inventory.ps1" -Root "<your root>"       -> no MISSING-FROM-INVENTORY line
+  & "C:\Users\lcvle\lcv-workspace\temp\verify-claims.ps1" -Root "<your root>"          -> must say CLEAN
+  gh actions-lock --verify                                                              -> all workflows valid
+Also run every gate this repository defines that reads the files you changed (package.json scripts such as format:public:check, test, lint; read .github/workflows/ci.yml for the exact commands). When a gate exits non-zero, classify it: caused by your diff (fix it), pre-existing at the base (prove by `git stash` and re-run; report as out of scope), or environmental (prove which; report as a validation gap). Never report a gate as passed when it did not run or did not pass.
+
+STEP 6 - Commit. Re-run `git fetch origin`; `git merge-base origin/main HEAD` must equal `git rev-parse origin/main`. Write the message to temp/commit-msg.txt (Conventional Commits, US English, the trailer `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`). `git add` only the files you changed (never temp/). Commit with `git commit -S -F temp/commit-msg.txt`. Verify with `git log -1 --format=%B` that the `Entire-Checkpoint:` trailer exists and with `git for-each-ref "refs/entire/checkpoints/**"` that its ref exists locally. Never pass --no-verify. Never run `entire session attach`.
+
+STEP 7 - STOP. Do not push, do not open a pull request, do not create temp/pr-body.md.
+
+REPORT (short): branch; HEAD; checkpoint id and whether its ref exists; `git diff --name-only origin/main...HEAD`; the three mechanical check outputs; every gate with its exit code; the list of version corrections and transitive Actions you added; anything out of scope you noticed and did NOT touch.
+
+---
+
+You are a repository-rooted sub-session, opened per the BLOCKING GATE in Section 4.A.2 of this repository's AGENTS.md. Your working root is the repository you were launched in. Follow AGENTS.md there, except where this task gives an explicit OPERATOR directive: an operator directive outranks any bot, reviewer or agent opinion.
+
+PURPOSE: this repository gets ONE FINAL pull request containing everything that remains of the Actions-lockfile task (LCV-719). The lockfile already exists on main here. What remains: (1) the rule text copied from the operator-APPROVED master, (2) the license inventory reconciled with what the workflows and the lockfile actually run, (3) the CHANGELOG entry recording both. Produce the final commit and STOP before the push.
+
+RULES THAT ARE OPERATOR DIRECTIVES (never undo them because a bot or reviewer disagrees; report disagreement instead):
+- D-A: the wording of Section 6.E item 2 and Section 7.A is approved by the operator. Apply it ONLY with the script below. Never hand-edit AGENTS.md or CLAUDE.md, never add an "Exception #4", never touch Section 7.B or any other passage.
+- D-B: no drive-by edits. Change only what this task lists.
+- D-C: state things affirmatively. Never write that something "is not retired" or mention a superseded decision.
+
+STEP 0 - Scope checks. Run: git rev-parse --show-toplevel (must be your root); git fetch origin; entire status --json. If another agent's session is active in this checkout on another branch, STOP and report.
+
+STEP 1 - Branch. Make sure no uncommitted leftovers of this task's earlier local branch remain: `git checkout -- AGENTS.md CLAUDE.md` (only these two files), then `git checkout main`, `git pull --ff-only origin main`. If a local branch `copilot/lockfile-rationale-fix` exists, delete it with `git branch -D` (it is this task's own never-pushed debris, superseded by the approved text). Then `git checkout -b copilot/changelog-2026-11-final origin/main`.
+
+STEP 2 - Rule text. Run exactly:
+  python "C:\Users\lcvle\lcv-workspace\temp\apply-rule-lines.py" "<your root>"
+It replaces the line starting `2. **Lockfiles:**` and the line starting `* **Workflow health and provenance:**` in AGENTS.md and CLAUDE.md with the approved master lines, and removes an `* **Exception #4` line if present. Its output must say `equal True` for both lines in both files. Then prove parity: `git hash-object AGENTS.md` equals `git hash-object CLAUDE.md`.
+
+STEP 3 - Inventory reconciliation. Source of truth: the `uses:` lines of the workflows under .github/workflows (full 40-char SHA plus `# vX.Y.Z` version comment) and `.github/workflows/actions.lock` (its `dependencies:` section; the `uses:` sub-list under each entry names what that action pulls in). Read both, then fix EVERY file that lists GitHub Actions: THIRDPARTY.md, each tracked copy of it (`git ls-files "*THIRDPARTY*"`), and any README, CONTRIBUTING or SECURITY section that names Action versions.
+  a. A directly used Action: the version and SHA stated must equal the live pin, and its license link must resolve at that exact commit (verify with `gh api repos/<owner>/<repo>/contents/LICENSE?ref=<sha>`; the file may be named LICENSE, LICENSE.md or live elsewhere - read the tree). Never leave blob/main or blob/master where the file's convention pins commits.
+  b. Transitive-only Actions (in the lockfile `dependencies:`, referenced by no workflow `uses:` line) and second revisions of an Action that is also pinned directly MUST be named: Action, which Action pulls it in, its commit, and a license link at that commit. If a workflow pins the same Action directly at another version, name both paths. Never write "used by no uses: line" about an Action that also has a direct pin.
+  c. A row for an Action that no workflow uses and that the lockfile does not record is stale: correct or remove it, and say so in the report.
+  d. If the inventory is a table with Version and Commit columns, add rows marked transitive. If it is prose, name the transitive Actions and point to actions.lock for versions instead of copying versions into prose.
+  e. Tracked copies of an inventory must stay byte-identical to their source (compare `git hash-object`). If a copy is produced by a repository script, regenerate it with that script; find it in package.json scripts or the build.
+Known starting points from a mechanical sweep (verify each against the live pin before editing, they are hints not facts):
+- OPERATOR ORDER, given three times on 25/11/2026: include `copilot-memories.jsonl` in this repository's ignore files. Add the line `copilot-memories.jsonl` to `.gitignore` (after `/temp/`) and to `.prettierignore` (after `*.bkp.html`), and add one CHANGELOG Unreleased bullet: the file is created at the repository root by a process not yet identified and reappears after deletion; ignoring it keeps it out of `git status` and out of the Prettier check. An earlier bot finding called this a drive-by and the entry was removed; the operator's order prevails. The file itself is untracked: never add it. Then remove the line `copilot-memories.jsonl` from `.git/info/exclude` (a local workaround that the tracked ignore replaces).
+- AGENTS.md and CLAUDE.md carry an `* **Exception #4` line; the script removes it (the operator cut it).
+- THIRDPARTY.md's table convention is blob/main for every row: leave that convention alone; the version sweep is already clean.
+- Gates to run: `npm test` (expect 14 pass), `node scripts/site-parity-check.mjs` (expect 0 differences), `npm run format:public:check`.
+- Do not create a pull-request body file.
+
+STEP 4 - CHANGELOG. Add ONE entry to the Unreleased section, in this repository's own language and style, recording: the inventory reconciliation (which versions were corrected, which transitive Actions were added) and that the lockfile rule text now carries the operator-approved wording. Reference LCV-719. Do not rewrite dated historical entries.
+
+STEP 5 - Mechanical checks. Set TMP, TEMP and TMPDIR to a temp/ folder inside this repository first. Run each and paste its output:
+  & "C:\Users\lcvle\lcv-workspace\temp\sweep-versions.ps1" -Root "<your root>"        -> must end with VERSION-SWEEP CLEAN
+  & "C:\Users\lcvle\lcv-workspace\temp\check-inventory.ps1" -Root "<your root>"       -> no MISSING-FROM-INVENTORY line
+  & "C:\Users\lcvle\lcv-workspace\temp\verify-claims.ps1" -Root "<your root>"          -> must say CLEAN
+  gh actions-lock --verify                                                              -> all workflows valid
+Also run every gate this repository defines that reads the files you changed (package.json scripts such as format:public:check, test, lint; read .github/workflows/ci.yml for the exact commands). When a gate exits non-zero, classify it: caused by your diff (fix it), pre-existing at the base (prove by `git stash` and re-run; report as out of scope), or environmental (prove which; report as a validation gap). Never report a gate as passed when it did not run or did not pass.
+
+STEP 6 - Commit. Re-run `git fetch origin`; `git merge-base origin/main HEAD` must equal `git rev-parse origin/main`. Write the message to temp/commit-msg.txt (Conventional Commits, US English, the trailer `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`). `git add` only the files you changed (never temp/). Commit with `git commit -S -F temp/commit-msg.txt`. Verify with `git log -1 --format=%B` that the `Entire-Checkpoint:` trailer exists and with `git for-each-ref "refs/entire/checkpoints/**"` that its ref exists locally. Never pass --no-verify. Never run `entire session attach`.
+
+STEP 7 - STOP. Do not push, do not open a pull request, do not create temp/pr-body.md.
+
+REPORT (short): branch; HEAD; checkpoint id and whether its ref exists; `git diff --name-only origin/main...HEAD`; the three mechanical check outputs; every gate with its exit code; the list of version corrections and transitive Actions you added; anything out of scope you noticed and did NOT touch.

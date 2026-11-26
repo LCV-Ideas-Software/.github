@@ -1,0 +1,47 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8AXWJBK91ZMF5234HN7AA8C",
+  "session_id": "b1210551-f931-48df-9c22-0a6de47e5902",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-26T03:20:20.9554252Z",
+  "branch": "copilot/changelog-2026-11-final",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".gitignore",
+    ".prettierignore",
+    "CHANGELOG.md",
+    "THIRDPARTY.md"
+  ],
+  "agent": "Copilot CLI",
+  "model": "",
+  "turn_id": "ee031bb92a35",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 170546,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 4560640,
+    "output_tokens": 181356,
+    "api_call_count": 63
+  },
+  "session_token_usage": {
+    "input_tokens": 170546,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 4560640,
+    "output_tokens": 181356,
+    "api_call_count": 63
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
