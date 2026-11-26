@@ -1,0 +1,81 @@
+You are a repository-rooted sub-session, opened per the BLOCKING GATE in Section 4.A.2 of this repository's AGENTS.md. Your working root is the checkout you were launched in. Follow AGENTS.md there. This task is narrow: apply exactly the correction below, commit once, and stop.
+
+CONTEXT. The branch checked out here holds this repository's final pull request for the Actions-lockfile task (LCV-719 and LCV-738), not yet pushed. One CHANGELOG bullet needs a precise rewrite.
+
+RULES. Change only `CHANGELOG.md`, and only the bullet named below. Never switch branches, rebase, amend, reset, stash or rewrite existing commits. Never pass --no-verify. Never run `entire session attach`. Never push. Keep the file's line endings and encoding exactly as they are (edit bytes, not re-serialized text). Do not touch `site/` (a parity gate keeps it byte-identical to the `site/` of `.github-private`), `test/institutional-boundary.test.mjs`, `workflow-templates/` or `profile/`.
+
+ITEM. `CHANGELOG.md`, Unreleased section, the bullet that starts with ``- Ignore `copilot-memories.jsonl` in `.gitignore` `` has, after its first sentence, two sentences that state things nobody verified and omit the reason of the change:
+
+  The file is created at the repository root by a process not yet identified and reappears after deletion; ignoring it keeps it out of `git status` and out of the Prettier check. The file itself stays untracked, and the local workaround line in `.git/info/exclude` was removed because the tracked ignore replaces it.
+
+Replace the WHOLE bullet with exactly this text, in the same position and with the file's indentation style:
+
+- Ignore `copilot-memories.jsonl` in `.gitignore` (after `/temp/`) and `.prettierignore` (after `*.bkp.html`), by operator order (LCV-719). The file stays untracked.
+
+Proof: `git diff --stat` lists only `CHANGELOG.md` with one bullet changed; `git grep -n "process not yet identified"` prints nothing.
+
+FINAL PROOF. Set TMP, TEMP and TMPDIR to a temp/ folder inside this checkout first. Paste each output:
+  git status --porcelain                       -> only ` M CHANGELOG.md` (and nothing else outside temp/)
+  git diff --stat                              -> only CHANGELOG.md, a few lines
+  git diff --check                             -> empty
+  python "C:\Users\lcvle\lcv-workspace\temp\sync-master-text.py" --check "C:\Users\lcvle\lcv-workspace\.github"   -> both files already in sync
+  & "C:\Users\lcvle\lcv-workspace\temp\sweep-versions.ps1" -Root "C:\Users\lcvle\lcv-workspace\.github"         -> VERSION-SWEEP CLEAN
+  & "C:\Users\lcvle\lcv-workspace\temp\check-inventory.ps1" -Root "C:\Users\lcvle\lcv-workspace\.github"        -> no MISSING-FROM-INVENTORY line
+  & "C:\Users\lcvle\lcv-workspace\temp\verify-claims.ps1" -Root "C:\Users\lcvle\lcv-workspace\.github"          -> CLEAN
+
+COMMIT. Write the message to temp/commit-msg.txt with exactly this text:
+
+docs(changelog): record the copilot-memories ignore entry by operator order
+
+The entry stated how the ignored file behaves without a verified source and
+omitted the reason of the change. It now records the operator order only.
+
+Refs: LCV-719
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+`git add CHANGELOG.md`, then `git commit -S -F temp/commit-msg.txt`. Verify the `Entire-Checkpoint:` trailer in `git log -1 --format=%B` and its ref under refs/entire/checkpoints/.
+
+STOP. No push, no pull request.
+REPORT (short): the bullet before and after; the FINAL PROOF outputs; the new commit sha and checkpoint id.
+
+---
+
+You are a repository-rooted sub-session, opened per the BLOCKING GATE in Section 4.A.2 of this repository's AGENTS.md. Your working root is the checkout you were launched in. Follow AGENTS.md there. This task is narrow: apply exactly the correction below, commit once, and stop.
+
+CONTEXT. The branch checked out here holds this repository's final pull request for the Actions-lockfile task (LCV-719 and LCV-738), not yet pushed. One CHANGELOG bullet needs a precise rewrite.
+
+RULES. Change only `CHANGELOG.md`, and only the bullet named below. Never switch branches, rebase, amend, reset, stash or rewrite existing commits. Never pass --no-verify. Never run `entire session attach`. Never push. Keep the file's line endings and encoding exactly as they are (edit bytes, not re-serialized text). Do not touch `site/` (a parity gate keeps it byte-identical to the `site/` of `.github-private`), `test/institutional-boundary.test.mjs`, `workflow-templates/` or `profile/`.
+
+ITEM. `CHANGELOG.md`, Unreleased section, the bullet that starts with ``- Ignore `copilot-memories.jsonl` in `.gitignore` `` has, after its first sentence, two sentences that state things nobody verified and omit the reason of the change:
+
+  The file is created at the repository root by a process not yet identified and reappears after deletion; ignoring it keeps it out of `git status` and out of the Prettier check. The file itself stays untracked, and the local workaround line in `.git/info/exclude` was removed because the tracked ignore replaces it.
+
+Replace the WHOLE bullet with exactly this text, in the same position and with the file's indentation style:
+
+- Ignore `copilot-memories.jsonl` in `.gitignore` (after `/temp/`) and `.prettierignore` (after `*.bkp.html`), by operator order (LCV-719). The file stays untracked.
+
+Proof: `git diff --stat` lists only `CHANGELOG.md` with one bullet changed; `git grep -n "process not yet identified"` prints nothing.
+
+FINAL PROOF. Set TMP, TEMP and TMPDIR to a temp/ folder inside this checkout first. Paste each output:
+  git status --porcelain                       -> only ` M CHANGELOG.md` (and nothing else outside temp/)
+  git diff --stat                              -> only CHANGELOG.md, a few lines
+  git diff --check                             -> empty
+  python "C:\Users\lcvle\lcv-workspace\temp\sync-master-text.py" --check "C:\Users\lcvle\lcv-workspace\.github"   -> both files already in sync
+  & "C:\Users\lcvle\lcv-workspace\temp\sweep-versions.ps1" -Root "C:\Users\lcvle\lcv-workspace\.github"         -> VERSION-SWEEP CLEAN
+  & "C:\Users\lcvle\lcv-workspace\temp\check-inventory.ps1" -Root "C:\Users\lcvle\lcv-workspace\.github"        -> no MISSING-FROM-INVENTORY line
+  & "C:\Users\lcvle\lcv-workspace\temp\verify-claims.ps1" -Root "C:\Users\lcvle\lcv-workspace\.github"          -> CLEAN
+
+COMMIT. Write the message to temp/commit-msg.txt with exactly this text:
+
+docs(changelog): record the copilot-memories ignore entry by operator order
+
+The entry stated how the ignored file behaves without a verified source and
+omitted the reason of the change. It now records the operator order only.
+
+Refs: LCV-719
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+`git add CHANGELOG.md`, then `git commit -S -F temp/commit-msg.txt`. Verify the `Entire-Checkpoint:` trailer in `git log -1 --format=%B` and its ref under refs/entire/checkpoints/.
+
+STOP. No push, no pull request.
+REPORT (short): the bullet before and after; the FINAL PROOF outputs; the new commit sha and checkpoint id.
