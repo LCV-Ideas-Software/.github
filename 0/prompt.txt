@@ -1,0 +1,1 @@
+Read temp/brief-policy.md completely and execute it exactly.
