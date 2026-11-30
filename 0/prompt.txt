@@ -1,0 +1,10 @@
+# Task: fix one wording finding in a new signed commit — no push
+
+You run in `C:\Users\lcvle\lcv-workspace\.github`, branch `claude/app-store-badge`. Follow AGENTS.md. Do not push or open anything.
+
+Finding from the pre-push review: the English trademark credit line says "Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries." Apple's App Store Marketing Guidelines page (https://developer.apple.com/app-store/marketing/guidelines/, fetched 30/11/2026) says "The service mark App Store always appears in English." and "App Store is a service mark of Apple Inc."
+
+1. In exactly these files: `profile/README.md`, `README.md`, `THIRDPARTY.md` — replace every occurrence of the English credit line so it reads: "Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC." Where THIRDPARTY.md quotes or describes the credit line (including any compliance-table row about credit lines), update it consistently and cite the two Apple sentences above. Do NOT touch `site/` (its Portuguese line "são marcas" covers both kinds of mark) or any other file.
+2. `git diff` must show only those files; run `npm test`, the format check and `git diff --check`.
+3. Commit: `git add` those files only; message file `temp\commit-msg-credit.txt`: subject `docs: credit App Store as a service mark of Apple Inc.`, a one-sentence body citing the Apple guideline sentences, `Refs LCV-796`, `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. `git commit -S -F temp\commit-msg-credit.txt` (never --no-verify). Verify the SSH signature and Entire-Checkpoint trailer.
+4. Report in English: commit SHA, the diff, check outputs.
