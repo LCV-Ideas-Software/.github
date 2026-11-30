@@ -20,7 +20,7 @@
     [[P, "  - "], [T, "Ultrabrain MCP"], [P, " "], [A, "→"], [S, " raciocínio estruturado "], [P, "["], [T, "npm"], [P, "]"]],
     [[P, "  - "], [T, "Maestro"], [P, " "], [A, "→"], [S, " bancada editorial "], [P, "["], [T, "Shipping"], [P, "]"]],
     [[P, "  - "], [T, "Apps Android"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "Google Play"], [P, "]"]],
-    [[P, "  - "], [T, "Apps iOS"], [P, " "], [A, "→"], [S, " Calculadora primeiro, um app por vez "], [P, "["], [T, "em desenvolvimento"], [P, "]"]],
+    [[P, "  - "], [T, "Apps iOS"], [P, " "], [A, "→"], [S, " Calculadora; Maestro e Oráculo a seguir "], [P, "["], [T, "App Store"], [P, "]"]],
     [[K, "plataforma"], [P, ":"]],
     [[P, "  "], [K, "edge"], [P, ":  ["], [S, "CF Pages, Workers, D1, R2, Access"], [P, "]"]],
     [[P, "  "], [K, "front"], [P, ": ["], [S, "React 19, Vite 8, TypeScript"], [P, "]"]],
