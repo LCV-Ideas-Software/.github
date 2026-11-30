@@ -414,7 +414,7 @@ No sponsorship, endorsement, partnership, or affiliation is implied or claimed.
 | Minimum height 40 px onscreen                                                                                              | Marketing Guidelines, badges             | 43 × 128.6 px on the site; 42.8 × 128 px on the organization profile and this README                                                                                                                                              |
 | Minimum clear space of one quarter of the badge height (10.75 px), with nothing inside it                                  | Marketing Guidelines, badges             | at least 16 px on every side measured, on each of the three footer layouts below                                                                                                                                                  |
 | Never modify, angle, or animate the badge                                                                                  | Marketing Guidelines, badges             | file byte-identical; scaling is uniform: on the site, `width: auto` against the fixed height, and on the Markdown surfaces only `width` is set, so the height follows the artwork's ratio; on the site, no `transform`, `filter`, `opacity`, `animation`, or `transition` applies to it or its ancestors, and hovering its link repaints no pixel of it |
-| Credit Apple and the Apple logo, once, where legal notification is given; the notice may be translated, the trademarks not | Marketing Guidelines, Legal Requirements | each site page carries the credit line in Portuguese, with _Apple_ and _App Store_ in English, in its legal footer directly below the badges; the organization profile and this README carry it in English after their badges   |
+| Credit Apple and the Apple logo as trademarks and App Store as a service mark ("App Store is a service mark of Apple Inc."), once, where legal notification is given; the notice may be translated, the marks not ("The service mark App Store always appears in English.") | Marketing Guidelines, Legal Requirements; the two quoted sentences as published at `https://developer.apple.com/app-store/marketing/guidelines/`, fetched 30 November 2026 | each site page carries the credit line in Portuguese, with _Apple_ and _App Store_ in English, in its legal footer directly below the badges, where _são marcas_ covers trademarks and service marks alike; the organization profile and this README carry it in English after their badges, crediting Apple and the Apple logo as trademarks and App Store as a service mark of Apple Inc. |
 
 Byte identity settles the stored artwork, not what the browser paints. The rows on position, size,
 clear space, and effects are therefore evidenced from the pages' own rules and from rendering:
@@ -458,9 +458,9 @@ The Marketing Agreement takes effect when the Developer Program account holder a
 guidelines page. That acceptance is recorded by Apple, not in this repository, and it was not
 verified by this change.
 
-Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other
-countries. The marks belong to their owner; nothing in this repository transfers, licenses, or
-sublicenses them.
+Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.
+App Store is a service mark of Apple Inc. The marks belong to their owner; nothing in this
+repository transfers, licenses, or sublicenses them.
 
 ## This repository
 

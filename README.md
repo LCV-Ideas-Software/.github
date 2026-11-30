@@ -128,7 +128,7 @@ public license. See the
 
 <p align="center"><a href="https://apps.apple.com/br/developer/leonardo-cardozo-vargas-tecnologia-da-informacao-ltda/id6838468283"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/app-store-oficial.svg" alt="Baixar na App Store" width="128" hspace="8" align="middle"></a><a href="https://play.google.com/store/apps/dev?id=8615566246127797211"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/google-play-oficial.png" alt="Disponível no Google Play" height="56" hspace="8" align="middle"></a></p>
 
-<p align="center"><sub>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</sub></p>
+<p align="center"><sub>Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</sub></p>
 
 ## Entire
 
