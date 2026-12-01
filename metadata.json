@@ -1,0 +1,54 @@
+{
+  "cli_version": "0.13.5",
+  "checkpoint_id": "01M8RV5VX8TW1YBK483K1286E1",
+  "strategy": "manual-commit",
+  "branch": "claude/privacy-1-21",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "THIRDPARTY.md",
+    "site/privacy/1.20/index.html",
+    "site/privacy/index.html",
+    "site/site-manifest.json",
+    "site/sitemap.xml",
+    "test/institutional-boundary.test.mjs"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 138,
+    "cache_creation_tokens": 322239,
+    "cache_read_tokens": 18375082,
+    "output_tokens": 68036,
+    "api_call_count": 67,
+    "subagent_tokens": {
+      "input_tokens": 4,
+      "cache_creation_tokens": 36881,
+      "cache_read_tokens": 6008,
+      "output_tokens": 9264,
+      "api_call_count": 2
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 30,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 119,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_013JVh5k4Y7t9pRXSeeUQVCH",
+  "agent_id": "afb2a3a79f90af7fa",
+  "subagent_type": "web-fetch",
+  "task_description": "Fetch Firebase official pages",
+  "token_usage": {
+    "input_tokens": 4,
+    "cache_creation_tokens": 36881,
+    "cache_read_tokens": 6008,
+    "output_tokens": 9264,
+    "api_call_count": 2
+  },
+  "started_at": "2026-12-01T09:47:26.8123559-03:00",
+  "completed_at": "2026-12-01T09:59:59.6642812-03:00"
+}

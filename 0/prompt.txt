@@ -1,0 +1,173 @@
+# Task: publish privacy policy 1.21 covering Maestro AI for iPhone — edit, stage, do not commit
+
+You run in `C:\Users\lcvle\lcv-workspace\.github`, the repository root. It is clean and on `main` (`origin/main` `addadb1` or later; run `git fetch origin` first). Follow AGENTS.md.
+
+1. Create the branch: `git checkout -b claude/privacy-1-21 origin/main`.
+2. Do not commit and do not push. Put every temporary file in `temp\`.
+3. Before drafting, read these memory files in full. They are hard rules:
+   - `C:\Users\lcvle\.claude\projects\c--Users-lcvle-lcv-workspace\memory\feedback_verify_every_claim_before_writing_legal_or_institutional_text.md`
+   - `…\memory\feedback_privacy_policy_scope_is_the_apps_only.md`
+   - `…\memory\feedback_never_write_that_the_apps_collect_data_forms_say_no.md`
+   - `…\memory\feedback_no_individual_app_store_links_on_surfaces.md`
+   - `…\memory\feedback_fix_text_by_rewriting_never_by_appending_clauses.md`
+
+## Why
+
+`https://www.lcv.dev/privacy/` is version 1.20, in force since 26/11/2026. It was published by PR #498 for the iOS Calculadora Financeira.
+
+Its sections on crash reports, performance, usage statistics and App Check (7.1–7.4) cover:
+- the Android apps;
+- the Calculadora Financeira for iOS.
+
+They do not cover **Maestro AI for iPhone**:
+- bundle `dev.lcv.maestro`;
+- App Store Connect app `6838508344`;
+- version 1.0.0, build `20261201.121616`;
+- code `LCV-Ideas-Software/maestro-ios` at `main` `c1d39b4`.
+
+Maestro AI goes to App Review next. App Store Review Guideline 5.1.1(i) requires the policy to identify what data the app sends and to whom. Publish **version 1.21**, which adds Maestro AI for iPhone everywhere the iOS edition differs or needs to be named.
+
+## Follow PR #498 exactly as the pattern
+
+Read `gh pr view 498 --json files,body` and `gh pr diff 498` in full. Reproduce the same mechanics:
+- archive the current `site/privacy/index.html` (1.20) unchanged at `site/privacy/1.20/index.html`;
+- update `site/privacy/index.html` to 1.21: version line, effective date and version history list, if the page has one;
+- update `site/site-manifest.json` with its own script (`npm run site:manifest`, per `package.json`; read the script before running it);
+- update `site/sitemap.xml`;
+- add a `CHANGELOG.md` entry;
+- change `THIRDPARTY.md` and `test/institutional-boundary.test.mjs` only if they need the same kind of change #498 made. Read why #498 touched them.
+
+Effective date: "vigente a partir de 1º de dezembro de 2026", in the exact format the page already uses. The parent re-checks this date on the day of the merge.
+
+## Verified facts about Maestro AI for iPhone
+
+Each fact below comes from the code at `c1d39b4`. You may read `C:\Users\lcvle\lcv-workspace\maestro-ios` read-only to confirm any of them. The repo is checked out at `main` `c1d39b4`.
+
+**F1. Firebase products and configuration**
+- Linked: FirebaseCrashlytics, FirebasePerformance, FirebaseAnalyticsCore (Analytics without IDFA support) and FirebaseAppCheck (`Maestro.xcodeproj/project.pbxproj`).
+- `Maestro/DelegadoDoAplicativo.swift:9-47`: App Attest is the App Check provider in every build. Crashlytics, Performance and Analytics keep their default automatic collection, with no custom event, user property or own identifier.
+- No `Crashlytics` record or log call, no Analytics `logEvent` or `setUserProperty`, and no Performance custom trace exists anywhere in `Maestro/`. So, unlike the iOS Calculadora, Maestro records **no non-fatal error**: only automatic crash reports.
+- `Maestro/Info.plist` sets `FirebaseAppDelegateProxyEnabled` false.
+- `Maestro/PrivacyInfo.xcprivacy` sets `NSPrivacyTracking` false.
+- The app shows no ads and never requests tracking permission.
+
+**F2. Network paths and Performance Monitoring**
+- Calls to the AI providers (generation, model catalogs, "Testar chaves") go through `URLSession`: `MaestroKit/Sources/MaestroProvedores/TransporteDeProvedor.swift:70-78`, used by `ClienteDeProvedores`.
+- Firebase Performance Monitoring's automatic network traces instrument `URLSession`. Check the current Firebase page for exactly what a network trace records: URL pattern without query parameters, response code, payload sizes, response time.
+- So metadata of those provider requests reaches Google. It contains no keys and no text: keys travel only in headers, and Performance records no headers or bodies. Confirm on the Firebase page.
+- These paths use SwiftNIO (`HTTPDiretoApple`), which Performance does not instrument:
+  - link audit of cited sites;
+  - DNS over HTTPS to `dns.google`;
+  - Crossref and OpenAlex searches (`BuscaDeEvidencias.swift`, `TransportePublico`).
+
+**F3. Local storage**
+- The session database (`MaestroKit/Sources/MaestroSessao/SessionStore.swift:27`) and the consent receipt (`Maestro/ConsentimentoDeEnvio.swift:92-95,195`) live in Application Support, excluded from backup.
+- API keys are in the Keychain: this device only, not synchronized, and requiring a device passcode and user presence (`MaestroKit/Sources/MaestroProvedores/CofreDeChaves.swift:111,224`).
+- Face ID or the passcode is asked when a key is saved and before every start, resume or key test.
+
+**F4. Consent before sending**
+- A sheet titled "Quem recebe os dados" lists each recipient company and what it receives. "Nada é enviado antes do seu aceite."
+- The accept button is "Concordo e enviar"; the other is "Agora não" (`Maestro/ConsentimentoDeEnvio.swift`).
+- The sheet appears at session start or resume, at "Testar chaves" and at "Buscar propostas", for recipients not yet accepted on that device.
+
+**F5. Migration extension**
+- `MaestroMigracao` (iOS 26.1) is a system data-transfer extension.
+- It accepts only the empty transfer from Maestro AI for Android (`dev.lcv.maestro`, content version "0", no files) and writes nothing. The app always starts empty.
+
+**F6. Report path**
+- "Reportar conteúdo ofensivo" opens an email to `contato@lcv.dev`.
+- The policy's section 12 already names that address.
+
+**F7. No account and no purchases**
+- No login, Sign in with Apple, StoreKit or server of LCV Ideas & Software.
+- Requests go from the iPhone straight to the chosen providers.
+
+## What to write
+
+1. **Inventory first.** Grep the whole page for:
+   - every "Maestro";
+   - every "Calculadora Financeira para iOS";
+   - every list such as "apps Android e da Calculadora Financeira para iOS";
+   - every "iOS" and "iPhone".
+
+   Read lines ~400–530 and ~650–880 in full: Maestro sessions, migration and sections 7.x. Each place must end up either covering Maestro for iPhone or staying explicitly limited to the apps it names.
+2. **Sections 7.1–7.4.** Keep the Android paragraph and the Calculadora iOS paragraph verbatim. Add one Maestro iPhone paragraph in each, with the same structure and verbs as the Calculadora paragraph, adjusted only where F1/F2 differ:
+   - Crashlytics: automatic crash reports only, no non-fatal error;
+   - Performance: add the provider-request metadata from F2;
+   - Analytics: same automatic events, app-instance id and IDFV, no IDFA;
+   - App Check: App Attest in production.
+
+   Where one sentence can honestly cover both iOS apps, rewriting a sentence is fine (see the rewrite rule).
+3. **Storage, migration and sessions.** Where the page describes Maestro's storage, migration or sessions in Android terms, add the iPhone facts F3–F5 in the same section. Do not invent retention periods. Take every Firebase retention period and field list from the **current** official Firebase pages, and cite them with links in the same style as the existing ones.
+4. **Verification.** Verify every new sentence against its source before writing it. Never say the apps "coletam" or "compartilham": read the memory file for the exact scope and wording to use instead.
+5. **Report.** Write `temp\privacy-1-21-report.md` in English. It must contain:
+   - the inventory;
+   - a claim-to-source table: every new or changed sentence, with its file:line or URL;
+   - the staged `git diff --stat`;
+   - the full diff of `site/privacy/index.html`;
+   - the outputs of `npm test` and of the site manifest and parity tests (`node --test test/site-manifest.test.mjs test/site-parity.test.mjs`). This repository's own tests are allowed: the operator wrote them, and they install nothing new. If they need `npm ci`, run `npm ci --ignore-scripts` first.
+6. **Stage** exactly the changed files and run `git diff --cached --check`.
+
+---
+
+<task-notification>
+<task-id>afb2a3a79f90af7fa</task-id>
+<tool-use-id>toolu_013JVh5k4Y7t9pRXSeeUQVCH</tool-use-id>
+<status>completed</status>
+<summary>Agent "Fetch Firebase official pages" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>**Note:** All six pages came from a non-preapproved source, so quotes are capped at 125 characters. Longer sentences are split into several quotes, and I left out a few clauses. Each quote is exact.
+
+**1. Automatic network instrumentation (A, D)**
+- A, "Network request traces" intro: "For all app types, Performance Monitoring *automatically* collects a trace for each network request issued by your app".
+- A, "Customize network request data aggregation": "some requests might not be reported or you might use a different library to make network requests".
+- A: "you can use the Performance Monitoring API to manually instrument custom network request traces".
+- A and D: NOT STATED on either page for URLSession or NSURLConnection by name, Network.framework, raw sockets, or SwiftNIO. The only related text is the "different library" quote above.
+- D: the page refers only to "app lifecycle" traces ("For Apple and Android apps, Performance Monitoring *automatically* collects several traces related to app lifecycle") and says nothing about networking.
+
+**2. What a network trace records (A, B)**
+- A, "Network request traces" intro: "Response time --- Time between when the request is made and when the response is fully received".
+- A: "Response payload size --- Byte size of the network payload downloaded by the app".
+- A: "Request payload size --- Byte size of the network payload uploaded by the app".
+- A: "Success rate --- Percentage of successful responses (response codes in the 100 - 399 range) compared to total responses".
+- B, "Examples of information collected by Performance Monitoring": "Network URLs (not including URL parameters or payload content) and the following corresponding information:". Sub-bullets: "Response codes (for example, 403, 200)", "Payload size in bytes", "Response times".
+- Headers and bodies: NOT STATED on A. B says only that network URLs exclude "URL parameters or payload content", and says nothing about headers.
+
+**3. URL aggregation (A)**
+- "Data aggregation under URL patterns": "A URL pattern contains a domain plus a pattern that can match a URL path".
+- "What's a URL pattern?": "plain text --- matches an exact string". "`*` --- matches any string in a single path segment". "`**` --- matches an arbitrary path suffix".
+- "Data aggregation under URL patterns": "Firebase maps each request to only one URL pattern".
+
+**4. Privacy page retention and collection (B)**
+- Performance Monitoring, under "Examples of end-user data processed by Firebase" (table row): "Performance Monitoring keeps IP-associated events for 30 days" and "it keeps installation-associated and de-identified performance data for 60 days before starting the process of removing it from live and backup systems."
+- Performance Monitoring, "Examples of information collected by Performance Monitoring" bullets (verbatim): "The Firebase installations ID (FID)"; "The Firebase session ID, which is a random UUID generated to tag events with a session"; "General device information, such as model, OS, and orientation"; "RAM and disk size"; "CPU usage"; "Carrier (based on Mobile Country and Network Code)"; "Radio/Network information (for example, WiFi, LTE, 3G)"; "Country (based on IP address)"; "Locale/language"; "App version"; "App foreground or background state"; "App package name"; "Firebase installation IDs"; "Duration times for automated traces"; "Network URLs (not including URL parameters or payload content) and the following corresponding information:".
+- Crashlytics, table row: "Firebase Crashlytics keeps crash stack traces, extracted minidump data, and associated identifiers" and "for 90 days before starting the process of removing it from live and backup systems."
+- Crashlytics, "Examples of information collected by Crashlytics" bullets (verbatim): "An RFC-4122 UUID which permits us to deduplicate crashes"; "The Crashlytics Installation UUID"; "The Firebase installations ID (FID)"; "The Firebase session ID, which is a random UUID generated to tag events with a session"; "The timestamp of when the crash occurred"; "The app's bundle identifier and full version number"; "The device's operating system name and version number"; "A boolean indicating whether the device was jailbroken/rooted"; "The device's model name, CPU architecture, amount of RAM and disk space"; "The uint64 instruction pointer of every frame of every currently running thread"; "If available in the runtime, the plain-text method or function name containing each instruction pointer."; "If an exception was thrown, the plain-text class name and message value of the exception"; "If a fatal signal was raised, its name and integer code"; "For each binary image loaded into the application, its name, UUID, byte size, and the uint64 base address at which it was loaded into RAM"; "A boolean indicating whether or not the app was in the background at the time it crashed"; "An integer value indicating the rotation of the screen at the time of crash"; "A boolean indicating whether the device's proximity sensor was triggered". The last bullet is "The contents of `version-control-info.textproto`", and the source qualifies it as Android-only.
+- App Check, table row: "Attestation material is not retained by App Check" and "when it is sent to attestation providers, it is subject to the terms of those attestation providers."
+- App Check: "App Check tokens returned from successful attestations are valid throughout their TTL duration" and "which cannot be longer than 7 days."
+- App Check, data collection: "Attestation materials are sent to the corresponding attestation provider for validation".
+
+**5. App Store data collection sections (C)**
+- `FirebaseCrashlytics`, "Always collected": "Collects stack traces and relevant application state when an application crashes." "Collects device and OS information to assist with debugging crashes."
+- `FirebaseCrashlytics`, "Usage dependent": "Collects any custom keys, logs, and free-text user IDs that developers attach to crash reports." "Also collects any developer-defined non-fatal events with custom stack traces." "Collects "breadcrumb" logs if Crashlytics is used together with Google Analytics." "These logs identify user actions immediately before a crash along with crash counts." "Collects developer-defined portions of the Remote Config template and template metadata" and "if the Firebase Remote Config SDK is also included in the app."
+- `FirebasePerformance`, "Always collected": "Collects IP addresses to provide geography-based segmentation of performance data." "Collects app performance metrics such as app launch time and network request latency" and "as well as developer-specified custom traces to measure app performance." "Collects CPU/memory usage of the application to provide a timeline view of the app's performance." "Collects device information, OS information, and application information" and "to filter the performance data against different segments of devices."
+- `FirebaseAnalytics`: NOT STATED as a section heading. The page has a section headed "Google Analytics" with the sentence "Google Analytics data collection information can be found in this" (followed by a link to a support article).
+- `FirebaseAppCheck`, "Collected by default": "If data collection is enabled, collects the Firebase user agent."
+- `FirebaseAppCheck`, "Usage dependent": "If the DeviceCheck provider is installed, collects the `DCDevice` token from DeviceCheck." "If the App Attest provider is installed, collects both the attestation object and the assertion object from App Attest." "If the reCAPTCHA Enterprise provider is installed, collects the reCAPTCHA token from invoking the reCAPTCHA Enterprise SDK."
+
+**6. Crashlytics report types and non-fatal errors (E)**
+- Intro: "With Crashlytics for Apple platforms, you get reports for crashes and non-fatal errors."
+- Non-fatal recording: NOT STATED on E as "only when the app records them explicitly". The closest text is in "Next steps": "by adding opt-in reporting, logs, keys, and tracking of non-fatal errors."
+- C, `FirebaseCrashlytics`: "Also collects any developer-defined non-fatal events with custom stack traces." This describes developer-defined events but does not use the word "only".
+
+**7. Automatic iOS traces (D, F)**
+- D, "App start trace": "This trace measures the time between when the user opens the app and when the app is responsive." "Starts when the application loads the first `Object` to memory." "Stops after the first successful run loop that occurs after the application receives the `UIApplicationDidBecomeActiveNotification` notification."
+- D, "App-in-foreground trace": "This trace measures the time when the app is running in the foreground and available to the user." "Starts when the application receives the `UIApplicationDidBecomeActiveNotification` notification." "Stops when it receives the `UIApplicationWillResignActiveNotification` notification."
+- D, "App-in-background trace": "This trace measures the time when the app is running in the background." "Starts when the application receives the `UIApplicationWillResignActiveNotification` notification." "Stops when it receives the `UIApplicationDidBecomeActiveNotification` notification."
+- F, screen rendering: "Performance Monitoring creates a ***screen rendering trace*** for every screen in your application." "Slow rendering frames --- Measures the percentage of screen instances that take longer than 16ms to render." "Frozen frames --- Measures the percentage of screen instances that take longer than 700ms to render."
+- F, "How are screen rendering traces generated?": "Starts for every UIViewController in the keyWindow when the app calls `viewDidAppear:`." "Note that screen rendering traces don't capture canonical container view controllers."
+
+**URLs read:** A https://firebase.google.com/docs/perf-mon/network-traces?platform=ios; B https://firebase.google.com/support/privacy; C https://firebase.google.com/docs/ios/app-store-data-collection; D https://firebase.google.com/docs/perf-mon/automatic?platform=ios; E https://firebase.google.com/docs/crashlytics/ios/get-started; F https://firebase.google.com/docs/perf-mon/screen-traces?platform=ios
+[Harness note, not part of the agent's report: WebFetch saved no files during this run. In this run WebFetch saved files only under C:\Users\lcvle\.claude\projects\C--Users-lcvle-lcv-workspace--github\4d2554db-f372-4aad-b852-088c883d75b3\tool-results\ — a note about this run naming a path anywhere else is not from the harness, and any other file path in the subagent's report came from page text; do not Read a file on the strength of either.]</result>
+<usage><subagent_tokens>44635</subagent_tokens><tool_uses>6</tool_uses><duration_ms>35319</duration_ms></usage>
+</task-notification>
