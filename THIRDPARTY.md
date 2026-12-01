@@ -280,7 +280,7 @@ governed by the mark owner's own brand terms, recorded below.
 
 | Component         | Variant                       | Terms                                       | Scope                                                                            | Immutable source                                                                           |
 | ----------------- | ----------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Google Play badge | `pt-br_badge_web_generic.png` | Proprietary — Google Play badge guidelines | published in the organization profile, this repository's README, and the store footer of every page of the shared `site/` | https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png |
+| Google Play badge | `pt-br_badge_web_generic.png` | Proprietary — Google Play badge guidelines | published in the organization profile, this repository's README, and the store footer of every page of the shared `site/`, each time after the App Store badge | https://play.google.com/intl/pt-BR/badges/static/images/badges/pt-br_badge_web_generic.png |
 
 ### Provenance is proven, not asserted
 
@@ -307,31 +307,45 @@ partnership, or affiliation is implied or claimed.
 | Digital badge height must be at least 28 px                     | Partner Marketing Hub | rendered at `height="56"` on every surface that carries it                            |
 | Do not change the badge colour                                  | Partner Marketing Hub | file byte-identical; no `filter`, `opacity`, or colour rule applies to it             |
 | Do not remove, rearrange, or otherwise adjust the badge         | Partner Marketing Hub | file byte-identical; scaling is uniform, `width: auto` against the fixed height       |
-| Clear space of at least one quarter of the badge height (14 px) | Partner Marketing Hub | measured on each of the three footer layouts below: after the contact row, 25.6 px above and 46.6–47.6 px below; after the legal block, 22.4 px above and 46.9–47.6 px below; on `/sponsor/`, 22.4 px above and 85.5–85.9 px below |
+| Clear space of at least one quarter of the badge height (14 px) | Partner Marketing Hub | measured on each of the three footer layouts below, at 1250, 504 and 320 px: 16 px beside the App Store badge, 22.4–25.6 px above, or 21.4–23.1 px above to the App Store badge when the row wraps, and 21.4–23.1 px to the credit line below |
 | Always use current artwork from Partner Marketing Hub           | Partner Marketing Hub | downloaded 16 September 2026; digest recorded above                                   |
 
 Byte identity settles the stored artwork, not what the browser paints. The colour and clear-space
 rows are therefore evidenced from the pages' own rules: `.footer__store` and `.footer-store` carry
-only margin and sizing, and each badge is the sole element of a centred block, so the horizontal
-clear space is the remaining width of a footer far wider than the rendered 145 px. The vertical
-clear space was measured in headless Edge on 25 November 2026, at 1250 and 504 px wide, from the
-rendered boxes: above, from the bottom of the content just before the badge's block to the top of
-the badge; below, from the bottom of the badge to the end of the page. On every page the badge is
-the last element of the footer, and nothing rendered follows it. The 30 site pages fall into three
-footer layouts:
+only margin, flex layout and sizing. They lay the two store badges out as one centred row that
+wraps on narrow screens, with a 16 px gap and the App Store badge first, and the trademark credit
+line follows the row. The clear space was measured in headless Edge 158 on 30 November 2026, at
+1250, 504 and 320 px wide, from the rendered 144.7 × 56 px box, whose opaque badge is the middle
+43.0 px with 6.5 px of transparent padding above and below and none at the sides: above, from the
+bottom of the content just before the store row to the top of the box; beside, from the App Store
+badge; below, from the bottom of the box to the top of the credit line. At 1250 and 504 px the two
+badges share one 289.3 px row, centred, and the rest of the footer width lies outside them. At
+320 px the row wraps, the App Store badge above and the Play badge below, with no horizontal
+overflow. Those measurements were taken on the `.github-private` copy of `site/` for LCV-796,
+whose 44 files are byte-identical to this repository's `site/`: the SHA-256 of every file matches,
+and both repositories commit the same `site/site-manifest.json` (SHA-256
+`3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`), so they hold here unchanged.
+The 30 site pages fall into three footer layouts:
 
-- **Contact row, then badge** — 21 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
+- **Contact row, then badges** — 21 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
   `/privacy/1.8/` to `/privacy/1.19/`, `/security/`, `/security/1.0/`, `/tos/`, `/tos/1.0/` and
-  `/tos/1.1/`. Measured on `/`, `/404.html`, `/privacy/`, `/tos/` and `/account-deletion/`: 25.6 px
-  above and 46.6 to 47.6 px below.
-- **Legal block, then badge, with no contact row** — 8 pages: `/privacy/1.0/` to `/privacy/1.7/`.
-  Measured on `/privacy/1.0/` and `/privacy/1.4/`: 22.4 px above and 46.9 to 47.6 px below.
-- **Address text, then `.footer-store`** — 1 page: `/sponsor/`. Measured: 22.4 px above and 85.5
-  to 85.9 px below.
+  `/tos/1.1/`. Measured on `/`, `/404.html`, `/privacy/`, `/tos/` and `/account-deletion/`: at 1250
+  and 504 px, 25.6 px above and 16 px beside; at 320 px, 23.1 px below the App Store badge; at
+  every width, 23.1 px to the credit line.
+- **Legal block, then badges, with no contact row** — 8 pages: `/privacy/1.0/` to
+  `/privacy/1.7/`. Measured on `/privacy/1.0/` and `/privacy/1.4/`: at 1250 and 504 px, 22.4 px
+  above and 16 px beside; at 320 px, 23.1 px below the App Store badge; at every width, 23.1 px to
+  the credit line.
+- **Address text, then `.footer-store`** — 1 page: `/sponsor/`. Measured: at 1250 and 504 px,
+  22.4 px above and 16 px beside; at 320 px, 21.4 px below the App Store badge; at every width,
+  21.4 px to the credit line.
 
-Every measurement exceeds the 14 px minimum. On the two Markdown surfaces (`profile/README.md`
-and `README.md`) the badge occupies its own centred paragraph and receives GitHub's default
-paragraph spacing, which exceeds the 14 px minimum.
+Every measurement exceeds the 14 px minimum. Measured from the opaque badge instead of the box,
+each vertical figure grows by 6.5 px. On the two Markdown surfaces (`profile/README.md` and
+`README.md`) the badge shares a centred paragraph with the App Store badge. Each image carries
+`hspace="8"`, so 16 px separate the two, `align="middle"` centres them on one line, and GitHub's
+default paragraph spacing separates the row from the content around it, which exceeds the 14 px
+minimum.
 
 ### The badge leads to published apps
 
@@ -342,6 +356,111 @@ while the page listed no application, is now met.
 
 Google Play and the Google Play logo are trademarks of Google LLC. The mark belongs to its owner;
 nothing in this repository transfers, licenses, or sublicenses it.
+
+## Vendored brand asset — `profile/assets/app-store-oficial.svg` and `site/assets/app-store-oficial.svg`
+
+This is a trademark surface, not a software-license surface. The file carries no open-source
+license, and the absence of one is not a defect to be repaired by attaching a license: its use is
+governed by the mark owner's own terms, recorded below.
+
+| Component       | Variant                                   | Terms                                                                       | Scope                                                                                                                                                         | Immutable source                                                                                     |
+| --------------- | ----------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| App Store badge | `black.svg`, _Baixar na App Store_, pt-BR | Proprietary — Apple App Store Marketing Guidelines and Marketing Agreement | published in the organization profile, this repository's README, and the store footer of every page of the shared `site/`, each time before the Google Play badge | https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/pt-br/download |
+
+### Provenance is proven, not asserted
+
+- committed file: SHA-256 `0e9291a9c654e479762b75b51dd94a150af6fab76390a79cb2218cdc8f6cc893`,
+  9,892 bytes, `width="119.66407" height="40" viewBox="0 0 119.66407 40"`; the badge outline
+  starts at the origin, so the artwork carries no padding
+- official package: `download-on-the-app-store-pt-br.zip`, SHA-256
+  `7759e163a1a8ac63f69bd7549adce135f1311876e52e31190b7797b8605355db`, 19,546 bytes, retrieved
+  30 November 2026 from the download endpoint above, which answered HTTP 200; the committed file
+  is byte-identical to its member `black.svg`
+- the generator's display endpoint,
+  `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/pt-br?releaseDate=1795996800`,
+  served the same 9,892 bytes on the same day
+- the two committed copies are byte-identical to that download and to each other
+- the file contains only `svg`, `title`, `g` and `path` elements: no script, link, or embedded
+  image
+
+Both endpoints belong to Apple's badge generator at `https://toolbox.marketingtools.apple.com/`,
+which the App Store Marketing Guidelines
+(`https://developer.apple.com/app-store/marketing/guidelines/`) link as the source of the badge
+artwork. The `profile/assets/` copy is the one that the organization profile, the member profile
+of `.github-private`, and this repository's README load through
+`raw.githubusercontent.com`; the `site/assets/` copy belongs to the shared `site/`.
+
+### Basis for use
+
+Use here is descriptive. The badge identifies the store that distributes the organization's iOS
+editions and links to the organization's own developer page,
+`https://apps.apple.com/br/developer/leonardo-cardozo-vargas-tecnologia-da-informacao-ltda/id6838468283`,
+never to an individual app. The Marketing Agreement licenses the artwork only in connection with
+apps available for download on the App Store, and only while the licensee is a member of the Apple
+Developer Program. On 30 November 2026 that page answered HTTP 200 with the title
+_LEONARDO CARDOZO VARGAS TECNOLOGIA DA INFORMACAO LTDA – App Store_ and listed _Calculadora
+Financeira_ (app `6838507942`), whose version 1.0.0 is available on the App Store since that day.
+No sponsorship, endorsement, partnership, or affiliation is implied or claimed.
+
+### Compliance with the published rules, verified at this SHA
+
+| Rule                                                                                                                       | Source                                   | State at this SHA                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Artwork only for apps available on the App Store, while a member of the Apple Developer Program                            | Marketing Agreement                      | the linked developer page lists _Calculadora Financeira_, on sale since 30 November 2026                                                                                                                                          |
+| Use the Apple-provided artwork; never create a localized badge or translate App Store                                      | Marketing Guidelines, badges             | both files byte-identical to the generator's output; digest recorded above                                                                                                                                                        |
+| Select the localized layer for the region where the communication appears                                                  | Marketing Guidelines, badges             | pt-BR, for Brazil: the company's region, the language of the site, and the Brazilian storefront of the linked page; the Google Play badge beside it on the English Markdown surfaces is likewise pt-BR                          |
+| With badges of other app platforms, use the preferred black badge                                                          | Marketing Guidelines, badges             | black variant on every surface                                                                                                                                                                                                    |
+| Place the App Store badge first in the lineup                                                                              | Marketing Guidelines, badges             | first in source order on every surface; rendered left of the Google Play badge, or above it when the row wraps, on every page and width measured                                                                                  |
+| Minimum height 40 px onscreen                                                                                              | Marketing Guidelines, badges             | 43 × 128.6 px on the site; 42.8 × 128 px on the organization profile and this README                                                                                                                                              |
+| Minimum clear space of one quarter of the badge height (10.75 px), with nothing inside it                                  | Marketing Guidelines, badges             | at least 16 px on every side measured, on each of the three footer layouts below                                                                                                                                                  |
+| Never modify, angle, or animate the badge                                                                                  | Marketing Guidelines, badges             | file byte-identical; scaling is uniform: on the site, `width: auto` against the fixed height, and on the Markdown surfaces only `width` is set, so the height follows the artwork's ratio; on the site, no `transform`, `filter`, `opacity`, `animation`, or `transition` applies to it or its ancestors, and hovering its link repaints no pixel of it |
+| Credit Apple and the Apple logo as trademarks and App Store as a service mark ("App Store is a service mark of Apple Inc."), once, where legal notification is given; the notice may be translated, the marks not ("The service mark App Store always appears in English.") | Marketing Guidelines, Legal Requirements; the two quoted sentences as published at `https://developer.apple.com/app-store/marketing/guidelines/`, fetched 30 November 2026 | each site page carries the credit line in Portuguese, with _Apple_ and _App Store_ in English, in its legal footer directly below the badges, where _são marcas_ covers trademarks and service marks alike; the organization profile and this README carry it in English after their badges, crediting Apple and the Apple logo as trademarks and App Store as a service mark of Apple Inc. |
+
+Byte identity settles the stored artwork, not what the browser paints. The rows on position, size,
+clear space, and effects are therefore evidenced from the pages' own rules and from rendering:
+`.footer__store img[src$="app-store-oficial.svg"]` and its `/sponsor/` counterpart set only
+`height: 43px`, against `height: 56px` for the Google Play badge, so the two opaque badges have the
+same height (43 px and 43.0 px) and the flex row centres them on the same line. The clear space was
+measured in headless Edge 158 on 30 November 2026, at 1250, 504 and 320 px wide, from the rendered
+43 × 128.6 px badge, on the same sample pages as the Google Play badge. As for the Google Play
+badge, those measurements were taken on the `.github-private` copy of `site/` for LCV-796,
+byte-identical to this repository's `site/` (same `site/site-manifest.json`, SHA-256
+`3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`):
+
+- **Contact row, then badges** (21 pages): at 1250 and 504 px, 32.1 px above, 16 px to the
+  Google Play badge on its right, and 29.6 px to the credit line below; at 320 px the row wraps,
+  with 25.6 px above and 23.1 px to the Google Play badge below it.
+- **Legal block, then badges** (8 pages): at 1250 and 504 px, 28.9 px above, 16 px beside, and
+  29.6 px to the credit line; at 320 px, 22.4 px above and 23.1 px to the Google Play badge below.
+- **Address text, then `.footer-store`** (`/sponsor/`): at 1250 and 504 px, 28.9 px above, 16 px
+  beside, and 27.9 px to the credit line; at 320 px, 22.4 px above and 21.4 px to the Google Play
+  badge below.
+
+On the left, the badge is bounded only by the remaining width of the footer. The credit line ends
+39.6 to 40.5 px before the end of the page on the first two layouts and 79.8 to 80.1 px before it on
+`/sponsor/`.
+
+The two Markdown surfaces (`profile/README.md` and `README.md`) carry the same markup. The image
+carries `width="128"` without a height. GitHub's Markdown API (`POST /markdown`, `gfm` mode, called
+on 30 November 2026 for the `.github-private` member profile, which uses the identical tag) showed
+why: a `height` alone is replaced by `height: auto`, which restores the intrinsic 40 px height, and
+`width` together with `height` paints a placeholder background behind the badge's transparent
+corners. Each image carries `hspace="8"` and `align="middle"`: rendered in Edge from the HTML that
+the API returned, the two badges are 16 px apart, with their centres on the same line.
+
+The site has no single legal-notice page that every page links to: each page states its legal
+notice — the company's name, address, and registration numbers — in its own footer. The credit
+line therefore appears once per page, in that footer, and nowhere else on the page.
+
+### One condition could not be checked here
+
+The Marketing Agreement takes effect when the Developer Program account holder accepts it on the
+guidelines page. That acceptance is recorded by Apple, not in this repository, and it was not
+verified by this change.
+
+Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.
+App Store is a service mark of Apple Inc. The marks belong to their owner; nothing in this
+repository transfers, licenses, or sublicenses them.
 
 ## This repository
 

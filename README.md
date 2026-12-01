@@ -126,7 +126,9 @@ public license. See the
 
 <p align="center"><strong>Copyright © 2026 LCV Ideas &amp; Software</strong><br><sub>LEONARDO CARDOZO VARGAS TECNOLOGIA DA INFORMACAO LTDA<br>Rua Pais Leme, 215 Conj 1713 - Pinheiros<br>São Paulo - SP - CEP 05424-150<br>CNPJ: 66.584.678/0001-77 - IM: 3039854 - Número D‑U‑N‑S® 583149431</sub></p>
 
-<p align="center"><a href="https://play.google.com/store/apps/dev?id=8615566246127797211"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/google-play-oficial.png" alt="Disponível no Google Play" height="56"></a></p>
+<p align="center"><a href="https://apps.apple.com/br/developer/leonardo-cardozo-vargas-tecnologia-da-informacao-ltda/id6838468283"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/app-store-oficial.svg" alt="Baixar na App Store" width="128" hspace="8" align="middle"></a><a href="https://play.google.com/store/apps/dev?id=8615566246127797211"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/google-play-oficial.png" alt="Disponível no Google Play" height="56" hspace="8" align="middle"></a></p>
+
+<p align="center"><sub>Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</sub></p>
 
 ## Entire
 

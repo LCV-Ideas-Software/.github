@@ -14,6 +14,22 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Publish the official App Store badge next to the Google Play badge on every institutional
+  surface, now that Calculadora Financeira 1.0.0 for iPhone is on the App Store (since 30/11/2026)
+  (LCV-796). Apple's preferred black pt-BR badge, byte-identical to its badge generator's output,
+  is vendored twice, as `profile/assets/app-store-oficial.svg` and
+  `site/assets/app-store-oficial.svg`, and links to the company's App Store developer page, never
+  to an individual app. The footer of all 30 site pages places it first, at 43 px, with the Google
+  Play badge at 56 px (the same 43 px visible height), in one centred row with a 16 px gap that
+  wraps on narrow screens, followed by the Apple and Google trademark credit line; archived policy
+  pages change only in their footer. The home page and the terminal animation no longer say that
+  no app is on the App Store. The public profile and this README show the same pair, App Store
+  first, with the credit line in English, and the profile now records Calculadora Financeira 1.0.0
+  on the App Store, with Maestro AI and Oráculo Celestial following one at a time and no GitHub
+  release in any iOS repository. `THIRDPARTY.md` adds the App Store badge's provenance, basis for
+  use and rule-by-rule compliance, and re-measures the Google Play section for the shared row.
+  `site/` stays byte-identical with `.github-private`, verified by the SHA-256 of every file and by
+  the site manifest.
 - Synchronize `AGENTS.md` and `CLAUDE.md` to the operator's current workspace master text, applied
   verbatim and byte-identical by the authorized Copilot CLI sync helper, with no repository-specific
   suffix to preserve. The master now records the lockfile handling of Section 6.E (Dependabot

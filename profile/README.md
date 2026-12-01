@@ -29,7 +29,7 @@
   <a href="https://www.lcv.dev/sponsor/"><img src="https://img.shields.io/badge/sponsor-%E2%9D%A4-ff69b4.svg?style=flat-square" alt="Sponsor LCV Ideas &amp; Software"></a>
 </p>
 
-LCV Ideas &amp; Software is an independent vibe-coding studio. It builds AI-assisted public-facing web applications, editorial tooling, infrastructure services, sponsor infrastructure, and developer utilities — primarily on a Cloudflare edge stack (Pages + Workers + D1) integrated with leading AI providers (OpenAI, Anthropic (Claude), Google (Gemini), DeepSeek, xAI (Grok), Perplexity, Moonshot (Kimi), Z.ai (GLM) and Alibaba Cloud (Qwen)), with native Android apps in Google Play production and native iOS development under way. Public homepage: **[www.lcv.dev](https://www.lcv.dev)**.
+LCV Ideas &amp; Software is an independent vibe-coding studio. It builds AI-assisted public-facing web applications, editorial tooling, infrastructure services, sponsor infrastructure, and developer utilities — primarily on a Cloudflare edge stack (Pages + Workers + D1) integrated with leading AI providers (OpenAI, Anthropic (Claude), Google (Gemini), DeepSeek, xAI (Grok), Perplexity, Moonshot (Kimi), Z.ai (GLM) and Alibaba Cloud (Qwen)), with native Android apps in Google Play production and native iOS editions following one at a time, the first, _Calculadora Financeira_, published on the App Store. Public homepage: **[www.lcv.dev](https://www.lcv.dev)**.
 
 <img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/section-divider.svg" alt="" width="100%" />
 
@@ -42,9 +42,9 @@ location: Brazil
 model: single-operator studio, multi-agent engineering
 surface:
   public_repositories: 1
-  live_products: 4 web apps + 3 Android apps in production + 3 operator services + 3 developer tools
+  live_products: 4 web apps + 3 Android apps in production + 1 iOS app on the App Store + 3 operator services + 3 developer tools
   android_portfolio: 3 apps published in Google Play production
-  ios_portfolio: 3 native editions, one at a time; Calculadora in active development, none on the App Store yet
+  ios_portfolio: 3 native editions, one at a time; Calculadora on the App Store since 30 November 2026, Maestro AI and Oráculo Celestial next
 stack:
   languages: [TypeScript, JavaScript, Kotlin, Swift, Rust, Python, SQL]
   frontend: [React 19, Vite 8, TipTap, PWA/Workbox, DOMPurify]
@@ -74,7 +74,7 @@ A small, opinionated portfolio organized in four layers, with its web services c
 1. **Public products** — consumer-facing web apps with AI assistance, deployed on Cloudflare Pages with Worker backends.
 2. **Operator infrastructure** — the single-tenant control plane and supporting services that govern the public products.
 3. **Developer tooling** — open-source MCP servers and editorial workbenches built around multi-agent AI convergence.
-4. **Mobile portfolio** — native editions of the products, not web wrappers. On Android, written in Kotlin with Jetpack Compose: as of 24 November 2026, _Calculadora Financeira_ **v1.0.18**, _Maestro AI_ **v1.2.1** and _Oráculo Celestial_ **v1.0.6** are published in Google Play production. On iOS, written in Swift with SwiftUI: development started after Apple confirmed the Apple Developer Program enrollment on 23 November 2026, one app at a time — _Calculadora Financeira_ first, then _Maestro AI_, then _Oráculo Celestial_. No app is on the App Store yet.
+4. **Mobile portfolio** — native editions of the products, not web wrappers. On Android, written in Kotlin with Jetpack Compose: as of 24 November 2026, _Calculadora Financeira_ **v1.0.18**, _Maestro AI_ **v1.2.1** and _Oráculo Celestial_ **v1.0.6** are published in Google Play production. On iOS, written in Swift with SwiftUI: development started after Apple confirmed the Apple Developer Program enrollment on 23 November 2026, one app at a time — _Calculadora Financeira_ first, then _Maestro AI_, then _Oráculo Celestial_. _Calculadora Financeira_ **v1.0.0** has been published on the App Store since 30 November 2026.
 
 The organization maintains **1 active public repository**, including its institutional `.github` repository. Product and tooling repositories expose public project surfaces or operational endpoints over HTTPS on custom domains. Engineering work follows an **independent review discipline**: every change the studio and its agents write gets a separate reviewer session for defects, security and agent-generated slop before it is pushed, and a Codex review of each pull-request head; caller self-review is prohibited. It also relies on version-pinned baselines, CodeQL on every repository, Secret Scanning push protection, and SHA-pinned external GitHub Actions.
 
@@ -253,8 +253,8 @@ The organization maintains **1 active public repository**, including its institu
 By the operator decision of 11/10/2026 (11 October 2026), only `.github` is public;
 `.github-private` and `github-operations` are internal. All other organization
 repositories are private and require authorized access. Web applications,
-store distribution (Google Play now; the App Store once an iOS app is
-published), published packages and license obligations are separate.
+store distribution (Google Play and the App Store), published packages and
+license obligations are separate.
 
 | Repository                                                                         | Product / project page                                                  | What it does                                                                                                                                                                                                                                                                                                                                                        |
 | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -294,12 +294,12 @@ Native Android editions of the products — Kotlin and Jetpack Compose, not web 
 
 ### 📱 iOS Portfolio
 
-Native iOS editions of the products, written in Swift. Apple confirmed the Apple Developer Program enrollment on 23 November 2026, and iOS development started then, one app at a time and in the same order as on Android: _Calculadora Financeira_ first, then _Maestro AI_, then _Oráculo Celestial_. No iOS app is published on the App Store yet, and none has a release. All four repositories carry a proprietary `LICENSE`, and all four project pages are live.
+Native iOS editions of the products, written in Swift. Apple confirmed the Apple Developer Program enrollment on 23 November 2026, and iOS development started then, one app at a time and in the same order as on Android: _Calculadora Financeira_ first, then _Maestro AI_, then _Oráculo Celestial_. _Calculadora Financeira_ **v1.0.0** has been published on the App Store since 30 November 2026; no iOS repository has a GitHub release. All four repositories carry a proprietary `LICENSE`, and all four project pages are live.
 
 | Repository | Project Page | Current Scope |
 | --- | --- | --- |
 | **programa-ios** (private repository) | [programa-ios.lcv.dev](https://programa-ios.lcv.dev/) | Coordination and planning of the iOS portfolio, including the App Store Connect preparation. Contains no iOS application. |
-| **calculadora-ios** (private repository) | [calculadora-ios.lcv.dev](https://calculadora-ios.lcv.dev/) | Native iOS edition of _Calculadora Financeira_ — **in active development**. The `main` branch holds the SwiftUI app in an Xcode project, the `CalculadoraKit` Swift package with the calculation engine, the data and presentation logic and the local SQLite persistence ported from Android, a data-transfer extension for moving from an Android phone to an iPhone, and unit and UI tests, built on GitHub-hosted macOS runners. Not yet on the App Store. |
+| **calculadora-ios** (private repository) | [calculadora-ios.lcv.dev](https://calculadora-ios.lcv.dev/) | Native iOS edition of _Calculadora Financeira_ — **v1.0.0 published on the App Store** since 30 November 2026. The `main` branch holds the SwiftUI app in an Xcode project, the `CalculadoraKit` Swift package with the calculation engine, the data and presentation logic and the local SQLite persistence ported from Android, a data-transfer extension for moving from an Android phone to an iPhone, and unit and UI tests, built on GitHub-hosted macOS runners. |
 | **maestro-ios** (private repository) | [maestro-ios.lcv.dev](https://maestro-ios.lcv.dev/) | Native iOS edition of _Maestro AI_ — next in the sequence, after _Calculadora Financeira_. The repository holds governance, workflows and its project page; no application code yet. |
 | **astrologo-ios** (private repository) | [astrologo-ios.lcv.dev](https://astrologo-ios.lcv.dev/) | Native iOS edition of _Oráculo Celestial_ — last in the sequence, after _Maestro AI_. The repository holds governance, workflows and its project page; no application code yet. |
 
@@ -398,4 +398,6 @@ Copyright © 2026 LCV Ideas &amp; Software. The original content of this reposit
 
 <p align="center"><strong>Copyright © 2026 LCV Ideas &amp; Software</strong><br><sub>LEONARDO CARDOZO VARGAS TECNOLOGIA DA INFORMACAO LTDA<br>Rua Pais Leme, 215 Conj 1713 - Pinheiros<br>São Paulo - SP - CEP 05424-150<br>CNPJ: 66.584.678/0001-77 - IM: 3039854 - Número D‑U‑N‑S® 583149431</sub></p>
 
-<p align="center"><a href="https://play.google.com/store/apps/dev?id=8615566246127797211"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/google-play-oficial.png" alt="Disponível no Google Play" height="56"></a></p>
+<p align="center"><a href="https://apps.apple.com/br/developer/leonardo-cardozo-vargas-tecnologia-da-informacao-ltda/id6838468283"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/app-store-oficial.svg" alt="Baixar na App Store" width="128" hspace="8" align="middle"></a><a href="https://play.google.com/store/apps/dev?id=8615566246127797211"><img src="https://raw.githubusercontent.com/LCV-Ideas-Software/.github/main/profile/assets/google-play-oficial.png" alt="Disponível no Google Play" height="56" hspace="8" align="middle"></a></p>
+
+<p align="center"><sub>Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</sub></p>
