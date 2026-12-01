@@ -1,0 +1,19 @@
+# Task: punctuation fix in privacy 1.21, then commit — no push
+
+You run in `C:\Users\lcvle\lcv-workspace\.github`, on branch `claude/privacy-1-21` at `e174d7c`, with a clean tree. Follow AGENTS.md. Do not push.
+
+1. In `site/privacy/index.html`, section 8, the sentence currently reads:
+   "…o aplicativo pede a biometria ou o código do aparelho antes de gravar ou usar uma chave, uma confirmação vale por até cinco horas enquanto o aplicativo continuar aberto, e para remover uma chave ele só pede quando o sistema exigir."
+
+   Replace the part from "antes de gravar" to "quando o sistema exigir." with:
+   "antes de gravar ou usar uma chave; cada confirmação vale por até cinco horas enquanto o aplicativo continuar aberto; para remover uma chave, ele só a pede quando o sistema exigir."
+
+   Keep the line wrapping style of the neighbouring lines. Change nothing else.
+2. Regenerate `site/site-manifest.json` with the repository's script. Run `npm test` and `node --test test/site-manifest.test.mjs test/site-parity.test.mjs`, then `git diff --check`.
+3. Stage everything and commit:
+   - message `docs(site): punctuate the key confirmation sentence in privacy 1.21`;
+   - body line `Refs MAEIOS-9`;
+   - trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`;
+   - command `git commit -S -F` with a message file in `temp\`. Never use --no-verify.
+4. Verify the SSH signature and the Entire-Checkpoint trailer.
+5. Report in English: the SHA, the diff of the sentence and the test outputs.
