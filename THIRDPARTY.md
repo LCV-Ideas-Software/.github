@@ -322,13 +322,15 @@ badge; below, from the bottom of the box to the top of the credit line. At 1250 
 badges share one 289.3 px row, centred, and the rest of the footer width lies outside them. At
 320 px the row wraps, the App Store badge above and the Play badge below, with no horizontal
 overflow. Those measurements were taken on the `.github-private` copy of `site/` for LCV-796,
-whose 44 files are byte-identical to this repository's `site/`: the SHA-256 of every file matches,
-and both repositories commit the same `site/site-manifest.json` (SHA-256
-`3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`), so they hold here unchanged.
-The 30 site pages fall into three footer layouts:
+whose 44 files were then byte-identical to this repository's `site/`: the SHA-256 of every file
+matched, and both repositories committed the same `site/site-manifest.json` (SHA-256
+`3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`). They hold here unchanged: since
+then, `/privacy/` changed only above its footer, and the one page added, the `/privacy/1.20/`
+archive, carries the same footer markup as the `/privacy/1.19/` archive. The 31 site pages fall
+into three footer layouts:
 
-- **Contact row, then badges** — 21 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
-  `/privacy/1.8/` to `/privacy/1.19/`, `/security/`, `/security/1.0/`, `/tos/`, `/tos/1.0/` and
+- **Contact row, then badges** — 22 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
+  `/privacy/1.8/` to `/privacy/1.20/`, `/security/`, `/security/1.0/`, `/tos/`, `/tos/1.0/` and
   `/tos/1.1/`. Measured on `/`, `/404.html`, `/privacy/`, `/tos/` and `/account-deletion/`: at 1250
   and 504 px, 25.6 px above and 16 px beside; at 320 px, 23.1 px below the App Store badge; at
   every width, 23.1 px to the credit line.
@@ -423,11 +425,13 @@ clear space, and effects are therefore evidenced from the pages' own rules and f
 same height (43 px and 43.0 px) and the flex row centres them on the same line. The clear space was
 measured in headless Edge 158 on 30 November 2026, at 1250, 504 and 320 px wide, from the rendered
 43 × 128.6 px badge, on the same sample pages as the Google Play badge. As for the Google Play
-badge, those measurements were taken on the `.github-private` copy of `site/` for LCV-796,
+badge, those measurements were taken on the `.github-private` copy of `site/` for LCV-796, then
 byte-identical to this repository's `site/` (same `site/site-manifest.json`, SHA-256
-`3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`):
+`3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`). They hold here for the same
+reason: `/privacy/` changed only above its footer, and the `/privacy/1.20/` archive added since
+carries the same footer markup:
 
-- **Contact row, then badges** (21 pages): at 1250 and 504 px, 32.1 px above, 16 px to the
+- **Contact row, then badges** (22 pages): at 1250 and 504 px, 32.1 px above, 16 px to the
   Google Play badge on its right, and 29.6 px to the credit line below; at 320 px the row wraps,
   with 25.6 px above and 23.1 px to the Google Play badge below it.
 - **Legal block, then badges** (8 pages): at 1250 and 504 px, 28.9 px above, 16 px beside, and
