@@ -14,6 +14,27 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Publish privacy policy 1.21, in force from 01/12/2026, and retain 1.20 at its archive URL, which
+  the institutional boundary test retains (MAEIOS-9). The policy now covers Maestro AI for iPhone
+  (bundle `dev.lcv.maestro`, App Store Connect app `6838508344`, code `maestro-ios@c1d39b4`).
+  Sections 7.1 to 7.4 keep their text on the other apps unchanged and each add a paragraph on what
+  Maestro AI for iPhone sends to Google: through Firebase Crashlytics, crash reports only, since the
+  app records no non-fatal error; through Firebase Performance Monitoring, app start, foreground and
+  background, screen rendering and network traces, including the requests to the AI providers,
+  without URL parameters or payloads; through Google Analytics for Firebase installed as
+  `FirebaseAnalyticsCore`, the automatic events, the app-instance identifier and the iOS vendor
+  identifier, with no advertising identifier; and through Firebase App Check with Apple's App Attest
+  provider in production. Section 3 names the app in the diagnostics and usage rows; section 4
+  states that its session database and consent receipt are excluded from backups and that the OS
+  data-transfer extension imports no file; section 8 describes the device-only Keychain storage of
+  the keys and the "Quem recebe os dados" consent sheet, and its list of data sent to the AI
+  providers now names the session identifier and the number of citations and sources in the
+  manifest, as both Maestro AI apps, Android and iPhone, declare; section 15.1 extends the Firebase
+  transfers and the integrity verification to the app. The `THIRDPARTY.md` badge clear-space
+  inventory now counts 31 site pages, 22 of them in the "contact row, then badges" footer layout,
+  with the archive range `/privacy/1.8/` to `/privacy/1.20/`; the measurements are unchanged because
+  the new archive carries the same footer markup. `site/` is byte-identical with `.github-private`
+  once its twin pull request copies these files.
 - Update the official `anthropics/claude-code-action` in this repository's own
   `.github/workflows/claude.yml` from v1.0.290 (commit
   `4411a9e9b0283becf4b924f7bce360fd7756c78c`) to v1.0.291 (commit
