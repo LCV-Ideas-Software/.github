@@ -14,6 +14,20 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Update the official `anthropics/claude-code-action` in this repository's own
+  `.github/workflows/claude.yml` from v1.0.290 (commit
+  `4411a9e9b0283becf4b924f7bce360fd7756c78c`) to v1.0.291 (commit
+  `b316733c35db57a22f891345e735bf74e2ed4ac8`), refresh
+  `.github/workflows/actions.lock` with `gh actions-lock --no-narrow`, and point the
+  `THIRDPARTY.md` license link to the new pin (LCV-789). The upstream change is only the
+  bundled Claude Code 2.1.332 to 2.1.333 and Agent SDK 0.3.332 to 0.3.333 declarations and
+  lockfiles: the Action's `LICENSE` and `README.md` blobs are byte-identical at both commits,
+  the SDK's npm license entry is unchanged, and no new charge, restriction, or default change
+  was observed. The repository Actions allowlist selects `all` actions with SHA pinning
+  required, so no exact-SHA admission was needed. The `claude` starter workflow keeps its
+  manually reviewed pin `eb56b6666facdbd501035f4a0269d8caee2e7a8b` (v1.0.289), outside
+  Dependabot's configured directory, as recorded below. Dependency version changes are
+  validated only by CI: no install, build, lint, or test ran locally on the bumped checkout.
 - Publish the official App Store badge next to the Google Play badge on every institutional
   surface, now that Calculadora Financeira 1.0.0 for iPhone is on the App Store (since 30/11/2026)
   (LCV-796). Apple's preferred black pt-BR badge, byte-identical to its badge generator's output,
