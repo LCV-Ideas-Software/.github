@@ -1,0 +1,23 @@
+# Task: scope the network-trace sentence of privacy 1.21, then commit — no push
+
+You run in `C:\Users\lcvle\lcv-workspace\.github`, on branch `claude/privacy-1-21` at `76af78f`, with a clean tree. Follow AGENTS.md and the rewrite rule (`C:\Users\lcvle\.claude\projects\c--Users-lcvle-lcv-workspace\memory\feedback_fix_text_by_rewriting_never_by_appending_clauses.md`). Do not push.
+
+**IMPORTANT: when you finish, do not delete or clean the `temp\` folder or any file in it. The parent session still needs those files.**
+
+1. In `site/privacy/index.html`, find the Maestro AI for iPhone paragraph of section 7.2 (around lines 795-805). It says "…e as requisições de rede do aplicativo, como os pedidos aos provedores de inteligência artificial que você ativou, a consulta das listas de modelos e o teste das chaves, com o endereço…". The word "como" implies every request of the app is traced.
+
+   In fact, Firebase Performance Monitoring traces automatically only the requests made through `URLSession`:
+   - Firebase documents this on https://firebase.google.com/docs/perf-mon/network-traces?platform=ios. Fetch the page and quote the exact supporting sentence in your report.
+   - In Maestro AI for iPhone those requests are the AI-provider requests, the model lists and the key tests (`maestro-ios` `MaestroKit/Sources/MaestroProvedores/TransporteDeProvedor.swift:70-78`).
+   - The link audit, DNS over HTTPS and the Crossref/OpenAlex searches go through SwiftNIO (`HTTPDiretoApple.swift`).
+
+   Rewrite only that part so it says the traced requests are the ones the app makes through the standard iOS connection interface (URLSession), and that those are the requests to the AI providers you enabled, the model lists and the key tests. Do not add a negative claim about other requests. Keep the rest of the sentence ("com o endereço da requisição sem seus parâmetros…") and the wrapping style.
+2. If the 1.21 `CHANGELOG.md` entry or the "O que mudou na versão 1.21" note describes these traces in a way the new wording contradicts, align it.
+3. Regenerate `site/site-manifest.json`. Run `npm test` and `node --test test/site-manifest.test.mjs test/site-parity.test.mjs`, then `git diff --check`.
+4. Stage everything and commit with `git commit -S -F <message file in temp\>`; never use --no-verify. The message has:
+   - subject: `docs(site): limit the iPhone network traces to URLSession requests in privacy 1.21`;
+   - body: `Refs MAEIOS-9`;
+   - trailer: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+
+   Verify the signature and the checkpoint trailer.
+5. Report in English: the SHA, the quoted Firebase sentence and its URL, the diff of the paragraph, and the test outputs.
