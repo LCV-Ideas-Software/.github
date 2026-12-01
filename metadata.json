@@ -5,6 +5,7 @@
   "branch": "copilot/claude-action-1-0-291",
   "checkpoints_count": 1,
   "files_touched": [
+    ".github/workflows/actions.lock",
     ".github/workflows/claude.yml",
     "CHANGELOG.md",
     "THIRDPARTY.md"
@@ -15,25 +16,25 @@
       "transcript": "/0/full.jsonl",
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
-      "prompt": "/0/prompt.txt"
+      "prompt": ""
     }
   ],
   "token_usage": {
-    "input_tokens": 82366,
+    "input_tokens": 29744,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 2033152,
-    "output_tokens": 15157,
-    "api_call_count": 28
+    "cache_read_tokens": 2910720,
+    "output_tokens": 14286,
+    "api_call_count": 30
   },
   "redaction": {
-    "replacements": 2,
+    "replacements": 3,
     "layers": {
-      "betterleaks": 0,
+      "betterleaks": 1,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 2,
+      "entropy": 3,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0

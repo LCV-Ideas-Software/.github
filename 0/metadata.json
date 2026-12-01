@@ -3,10 +3,11 @@
   "checkpoint_id": "01M8QPCZ1M0PD470TY2R7V5BH5",
   "session_id": "2b3494a0-e896-4b47-aaa4-08076324788d",
   "strategy": "manual-commit",
-  "created_at": "2026-12-01T02:19:36.6960135Z",
+  "created_at": "2026-12-01T02:32:36.2376607Z",
   "branch": "copilot/claude-action-1-0-291",
   "checkpoints_count": 1,
   "files_touched": [
+    ".github/workflows/actions.lock",
     ".github/workflows/claude.yml",
     "CHANGELOG.md",
     "THIRDPARTY.md"
@@ -14,30 +15,32 @@
   "agent": "Copilot CLI",
   "model": "",
   "turn_id": "df4e4887db9a",
-  "compact_transcript_start": 0,
+  "checkpoint_transcript_start": 378,
+  "transcript_lines_at_start": 378,
+  "compact_transcript_start": 29,
   "token_usage": {
-    "input_tokens": 82366,
+    "input_tokens": 29744,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 2033152,
-    "output_tokens": 15157,
-    "api_call_count": 28
+    "cache_read_tokens": 2910720,
+    "output_tokens": 14286,
+    "api_call_count": 30
   },
   "session_token_usage": {
-    "input_tokens": 82366,
+    "input_tokens": 112110,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 2033152,
-    "output_tokens": 15157,
-    "api_call_count": 28
+    "cache_read_tokens": 4943872,
+    "output_tokens": 29443,
+    "api_call_count": 58
   },
   "redaction": {
-    "replacements": 2,
+    "replacements": 3,
     "layers": {
-      "betterleaks": 0,
+      "betterleaks": 1,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 2,
+      "entropy": 3,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
