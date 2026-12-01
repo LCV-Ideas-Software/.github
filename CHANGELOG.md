@@ -15,13 +15,13 @@ presentation rule this organization applies to text meant for people
 ## Unreleased
 
 - Publish privacy policy 1.21, in force from 01/12/2026, and retain 1.20 at its archive URL, which
-  the institutional boundary test retains. The policy now covers Maestro AI for iPhone (bundle
-  `dev.lcv.maestro`, App Store Connect app `6838508344`, code `maestro-ios@c1d39b4`). Sections 7.1
-  to 7.4 keep their text on the other apps unchanged and each add a paragraph on what Maestro AI for
-  iPhone sends to Google: through Firebase Crashlytics, crash reports only, since the app records no
-  non-fatal error; through Firebase Performance Monitoring, app start, foreground and background,
-  screen rendering and network traces, including the requests to the AI providers, without URL
-  parameters or payloads; through Google Analytics for Firebase installed as
+  the institutional boundary test retains (MAEIOS-9). The policy now covers Maestro AI for iPhone
+  (bundle `dev.lcv.maestro`, App Store Connect app `6838508344`, code `maestro-ios@c1d39b4`).
+  Sections 7.1 to 7.4 keep their text on the other apps unchanged and each add a paragraph on what
+  Maestro AI for iPhone sends to Google: through Firebase Crashlytics, crash reports only, since the
+  app records no non-fatal error; through Firebase Performance Monitoring, app start, foreground and
+  background, screen rendering and network traces, including the requests to the AI providers,
+  without URL parameters or payloads; through Google Analytics for Firebase installed as
   `FirebaseAnalyticsCore`, the automatic events, the app-instance identifier and the iOS vendor
   identifier, with no advertising identifier; and through Firebase App Check with Apple's App Attest
   provider in production. Section 3 names the app in the diagnostics and usage rows; section 4
