@@ -1,0 +1,22 @@
+# Task: apply two review findings to privacy 1.21, then commit — no push
+
+You run in `C:\Users\lcvle\lcv-workspace\.github`, on branch `claude/privacy-1-21` at `e70bbc1`, with a clean tree. Follow AGENTS.md and the rewrite rule in `C:\Users\lcvle\.claude\projects\c--Users-lcvle-lcv-workspace\memory\feedback_fix_text_by_rewriting_never_by_appending_clauses.md`. Do not push.
+
+1. **Biometric prompt sentence.** In `site/privacy/index.html`, section 8, the clause reads: "o aplicativo pede a biometria ou o código do aparelho para gravar ou usar uma chave e, quando o sistema exigir, para removê-la."
+   - It implies a prompt on every use. That is wrong: one confirmation opens a window of up to five hours while the app stays open (`maestro-ios` `MaestroKit/Sources/MaestroProvedores/CofreDeChaves.swift:28,61-62,79-86,182-193`; read them to confirm).
+   - Rewrite the clause to say all three things:
+     - the app asks for biometrics or the device code before saving or using a key;
+     - one confirmation is valid for up to five hours while the app stays open;
+     - for removal, it asks only when the system requires it.
+   - Keep one plain sentence in pt-BR, in the style of the page.
+2. **CHANGELOG citation.** In the 1.21 `CHANGELOG.md` entry, cite `MAEIOS-9` the same way the 1.20 entry cites `CALIOS-4` (see `CHANGELOG.md` around the 1.20 entry).
+3. **Delete the stale evidence file.** Delete `temp\privacy-1-21-report.md`. It is out of date and is not evidence of the head.
+4. **Validate.** Regenerate `site/site-manifest.json` with the repository's script. Run `npm test` and `node --test test/site-manifest.test.mjs test/site-parity.test.mjs`, then `git diff --check`.
+5. **Commit.** Write `temp\commit-msg-privacy-2.txt` with:
+   - subject: `docs(site): state the key confirmation window in privacy 1.21`;
+   - a short body;
+   - `Refs MAEIOS-9`;
+   - the `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` trailer.
+
+   Stage everything, then run `git commit -S -F temp\commit-msg-privacy-2.txt`. Never use --no-verify. Verify the signature and the Entire-Checkpoint trailer.
+6. **Report** in English: the full SHA, the test outputs and the exact diff of the two edits.
