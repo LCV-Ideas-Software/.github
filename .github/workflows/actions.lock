@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/claude.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df'
+        - 'anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19'
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/dependency-review.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -76,9 +76,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df':
-        ref: 'v1.0.294'
-        commit: 'sha1-8691f69327002595490e21392d8cf8d0308763df'
+    'anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19':
+        ref: 'v1.0.295'
+        commit: 'sha1-55f40d5a5f8e26ab89392273c9ba4aa91db07a19'
         owner_id: 76263028
         repo_id: 986421638
         uses:
