@@ -12,7 +12,7 @@ workflows:
         - 'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec'
     '.github/workflows/linear-release.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'linear/linear-release-action@cfd42077dccdc0c26a38589934e2aa11046f57b7'
+        - 'linear/linear-release-action@7c338db3f9f3930c39ad7931e80ff25d4271ba92'
     '.github/workflows/pages.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d'
@@ -98,9 +98,9 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
-    'linear/linear-release-action@cfd42077dccdc0c26a38589934e2aa11046f57b7':
-        ref: 'v0.18.3'
-        commit: 'sha1-cfd42077dccdc0c26a38589934e2aa11046f57b7'
+    'linear/linear-release-action@7c338db3f9f3930c39ad7931e80ff25d4271ba92':
+        ref: 'v0.18.4'
+        commit: 'sha1-7c338db3f9f3930c39ad7931e80ff25d4271ba92'
         owner_id: 46686594
         repo_id: 1150447766
     'ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5':

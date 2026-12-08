@@ -35,7 +35,7 @@ jobs:
       # downloaded CLI against a published SHA-256 checksum before executing it.
       - name: Create Linear release with the official action
         id: linear_release
-        uses: linear/linear-release-action@cfd42077dccdc0c26a38589934e2aa11046f57b7 # v0.18.3
+        uses: linear/linear-release-action@7c338db3f9f3930c39ad7931e80ff25d4271ba92 # v0.18.4
         with:
           access_key: ${{ secrets.LINEAR_ACCESS_KEY }}
           cli_version: v0.18.0
