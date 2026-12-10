@@ -1,0 +1,1 @@
+Read temp/claude-scorecard/task-finish.md in this repository and follow it exactly. Report in plain text.
