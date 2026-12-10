@@ -37,7 +37,8 @@ presentation rule this organization applies to text meant for people
   any conclusion, or when the head has no CodeQL check run, and it fails the job with an error
   annotation when a head is still in progress after its limit. Dependabot pull requests merge before
   the CodeQL analysis of their head finishes, so Scorecard read 29 of 30 commits as analysed and
-  opened `SASTID` alerts.
+  opened `SASTID` alerts. The starter workflow reads the default branch through `$default-branch`,
+  substituted when a workflow is created from the template, instead of `main`.
 - Publish privacy policy 1.21, in force from 01/12/2026, and retain 1.20 at its archive URL, which
   the institutional boundary test retains (MAEIOS-9). The policy now covers Maestro AI for iPhone
   (bundle `dev.lcv.maestro`, App Store Connect app `6838508344`, code `maestro-ios@c1d39b4`).

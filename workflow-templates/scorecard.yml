@@ -43,12 +43,13 @@ jobs:
       # than 62 s. A head with no CodeQL check run has none to wait for.
       - name: Wait for code scanning of the merged pull requests
         env:
+          DEFAULT_BRANCH: $default-branch
           GH_TOKEN: ${{ github.token }}
           WAIT_SECONDS: "300"
         run: |-
           set -euo pipefail
           heads="$(
-            gh api "repos/${GITHUB_REPOSITORY}/commits?sha=main&per_page=30" --jq '.[].sha' \
+            gh api "repos/${GITHUB_REPOSITORY}/commits?sha=${DEFAULT_BRANCH}&per_page=30" --jq '.[].sha' \
             | while read -r sha; do
                 gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}/pulls" --jq '.[] | select(.merged_at != null) | .head.sha'
               done | sort -u
