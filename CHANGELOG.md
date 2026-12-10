@@ -14,6 +14,12 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Record in `THIRDPARTY.md` the direct pins that the Dependabot updates moved:
+  `github/codeql-action` v4.39.6 (commit `819595899d1cfe1cc8699600736abce75d59edb3`) and
+  `anthropics/claude-code-action` v1.0.296 (commit `d305b0f28abc435c6c13fb5a49abec683fbfc74f`), each
+  with the license link verified at that exact commit (MIT, unchanged), and correct the version
+  comment of `linear/linear-release-action` in `.github/workflows/linear-release.yml` to v0.18.4
+  (commit `7c338db3f9f3930c39ad7931e80ff25d4271ba92`, MIT, unchanged).
 - Wait in `.github/workflows/scorecard.yml` and in the starter workflow
   `workflow-templates/scorecard.yml`, before the analysis, for code scanning of the merged pull
   requests among the last 30 commits of `main`, the set Scorecard reads: for each of their heads,
