@@ -14,6 +14,31 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Record in `THIRDPARTY.md` the direct pins that the Dependabot updates moved:
+  `github/codeql-action` v4.39.6 (commit `819595899d1cfe1cc8699600736abce75d59edb3`) and
+  `anthropics/claude-code-action` v1.0.296 (commit `d305b0f28abc435c6c13fb5a49abec683fbfc74f`), each
+  with the license link verified at that exact commit (MIT, unchanged), and correct the version
+  comment of `linear/linear-release-action` in `.github/workflows/linear-release.yml` to v0.18.4
+  (commit `7c338db3f9f3930c39ad7931e80ff25d4271ba92`, MIT, unchanged).
+- Bring the remaining Action version statements to the live pins: in the starter workflows,
+  `github/codeql-action/upload-sarif` v4.39.6 in `workflow-templates/scorecard.yml`,
+  `anthropics/claude-code-action` v1.0.296 in `workflow-templates/claude.yml`, and
+  `linear/linear-release-action` v0.18.4 (pin, version comment and the comment above the step) in
+  `workflow-templates/linear-release.yml` and `workflow-templates/linear-release-after-deploy.yml`;
+  the Linear Release paragraph of `README.md` (v0.18.4); and the `THIRDPARTY.md` license link of
+  `linear/linear-release-action`, now pinned to commit `7c338db3f9f3930c39ad7931e80ff25d4271ba92`
+  (MIT, unchanged). Correct `README.md` to state that the enterprise Require lockfile policy is in
+  Active mode since 27/11/2026 19:45 (Brasília time, LCV-776), not Evaluate.
+- Wait in `.github/workflows/scorecard.yml` and in the starter workflow
+  `workflow-templates/scorecard.yml`, before the analysis, for code scanning of the merged pull
+  requests among the last 30 commits of `main`, the set Scorecard reads: for each of their heads,
+  the step polls every 15 s while the CodeQL check run of code scanning is in progress, with its own
+  limit of `WAIT_SECONDS` (300 s) per head. It does not wait when the analysis has finished, with
+  any conclusion, or when the head has no CodeQL check run, and it fails the job with an error
+  annotation when a head is still in progress after its limit. Dependabot pull requests merge before
+  the CodeQL analysis of their head finishes, so Scorecard read 29 of 30 commits as analysed and
+  opened `SASTID` alerts. The starter workflow reads the default branch through `$default-branch`,
+  substituted when a workflow is created from the template, instead of `main`.
 - Publish privacy policy 1.21, in force from 01/12/2026, and retain 1.20 at its archive URL, which
   the institutional boundary test retains (MAEIOS-9). The policy now covers Maestro AI for iPhone
   (bundle `dev.lcv.maestro`, App Store Connect app `6838508344`, code `maestro-ios@c1d39b4`).

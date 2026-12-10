@@ -25,16 +25,53 @@ jobs:
     timeout-minutes: 20
     permissions:
       actions: read # Required by Scorecard's workflow supply-chain checks.
-      checks: read # Required by Scorecard to inspect configured status checks.
+      checks: read # Wait for code scanning of the merged pull requests.
       contents: read # Required to analyze repository history and configuration.
       issues: read # Required by Scorecard's maintenance checks.
-      pull-requests: read # Required by Scorecard's code-review checks.
+      pull-requests: read # Find the merged pull requests of recent commits.
       security-events: write # Required to upload the Scorecard SARIF result.
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      # Scorecard counts a merged pull request as analysed only when its head already has a
+      # completed CodeQL check run. Dependabot pull requests merge without waiting for that
+      # analysis, so this step waits while it is in progress on the head of a merged pull
+      # request of the last 30 commits, the set Scorecard reads; the check run never took more
+      # than 62 s. A head with no CodeQL check run has none to wait for.
+      - name: Wait for code scanning of the merged pull requests
+        env:
+          DEFAULT_BRANCH: $default-branch
+          GH_TOKEN: ${{ github.token }}
+          WAIT_SECONDS: "300"
+        run: |-
+          set -euo pipefail
+          heads="$(
+            gh api "repos/${GITHUB_REPOSITORY}/commits?sha=${DEFAULT_BRANCH}&per_page=30" --jq '.[].sha' \
+            | while read -r sha; do
+                gh api "repos/${GITHUB_REPOSITORY}/commits/${sha}/pulls" --jq '.[] | select(.merged_at != null) | .head.sha'
+              done | sort -u
+          )"
+          for head in ${heads}; do
+            deadline=$(( $(date +%s) + WAIT_SECONDS ))
+            while true; do
+              state="$(
+                gh api "repos/${GITHUB_REPOSITORY}/commits/${head}/check-runs?per_page=100" \
+                  --jq '[.check_runs[] | select(.app.slug == "github-advanced-security" or .app.slug == "github-code-scanning") | select(.name == "CodeQL")][0] | if . == null then "none" else "\(.status)/\(.conclusion)" end'
+              )"
+              case "${state}" in
+                completed/*|none) break ;;
+              esac
+              if [ "$(date +%s)" -ge "${deadline}" ]; then
+                echo "::error title=Scorecard not run::code scanning of pull request head ${head:0:10} is ${state} after ${WAIT_SECONDS} s"
+                exit 1
+              fi
+              echo "head ${head:0:10}: CodeQL ${state}, waiting"
+              sleep 15
+            done
+          done
 
       - name: Run OpenSSF Scorecard
         uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
@@ -55,6 +92,6 @@ jobs:
           retention-days: 5
 
       - name: Upload Scorecard results to code scanning
-        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with:
           sarif_file: results.sarif
