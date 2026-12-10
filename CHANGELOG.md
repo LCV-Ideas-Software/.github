@@ -14,6 +14,15 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Wait in `.github/workflows/scorecard.yml` and in the starter workflow
+  `workflow-templates/scorecard.yml`, before the analysis, for code scanning of the merged pull
+  requests among the last 30 commits of `main`, the set Scorecard reads: for each of their heads,
+  the step polls every 15 s while the CodeQL check run of code scanning is in progress, with its own
+  limit of `WAIT_SECONDS` (300 s) per head. It does not wait when the analysis has finished, with
+  any conclusion, or when the head has no CodeQL check run, and it fails the job with an error
+  annotation when a head is still in progress after its limit. Dependabot pull requests merge before
+  the CodeQL analysis of their head finishes, so Scorecard read 29 of 30 commits as analysed and
+  opened `SASTID` alerts.
 - Publish privacy policy 1.21, in force from 01/12/2026, and retain 1.20 at its archive URL, which
   the institutional boundary test retains (MAEIOS-9). The policy now covers Maestro AI for iPhone
   (bundle `dev.lcv.maestro`, App Store Connect app `6838508344`, code `maestro-ios@c1d39b4`).
