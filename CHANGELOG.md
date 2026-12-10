@@ -20,6 +20,15 @@ presentation rule this organization applies to text meant for people
   with the license link verified at that exact commit (MIT, unchanged), and correct the version
   comment of `linear/linear-release-action` in `.github/workflows/linear-release.yml` to v0.18.4
   (commit `7c338db3f9f3930c39ad7931e80ff25d4271ba92`, MIT, unchanged).
+- Bring the remaining Action version statements to the live pins: in the starter workflows,
+  `github/codeql-action/upload-sarif` v4.39.6 in `workflow-templates/scorecard.yml`,
+  `anthropics/claude-code-action` v1.0.296 in `workflow-templates/claude.yml`, and
+  `linear/linear-release-action` v0.18.4 (pin, version comment and the comment above the step) in
+  `workflow-templates/linear-release.yml` and `workflow-templates/linear-release-after-deploy.yml`;
+  the Linear Release paragraph of `README.md` (v0.18.4); and the `THIRDPARTY.md` license link of
+  `linear/linear-release-action`, now pinned to commit `7c338db3f9f3930c39ad7931e80ff25d4271ba92`
+  (MIT, unchanged). Correct `README.md` to state that the enterprise Require lockfile policy is in
+  Active mode since 27/11/2026 19:45 (Brasília time, LCV-776), not Evaluate.
 - Wait in `.github/workflows/scorecard.yml` and in the starter workflow
   `workflow-templates/scorecard.yml`, before the analysis, for code scanning of the merged pull
   requests among the last 30 commits of `main`, the set Scorecard reads: for each of their heads,
