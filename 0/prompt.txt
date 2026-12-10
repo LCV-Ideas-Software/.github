@@ -1,0 +1,1 @@
+Read temp/claude-scorecard/task-fix-review.md in this repository and follow it exactly. Report in plain text.
