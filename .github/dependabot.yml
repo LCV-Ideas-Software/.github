@@ -1,51 +1,44 @@
 version: 2
-updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+multi-ecosystem-groups:
+  weekly-dependencies:
     schedule:
-      interval: "cron"
-      cronjob: "0 5 * * *"
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
       timezone: "Etc/GMT+3"
-    cooldown:
-      default-days: 7
-      exclude:
-        - "*"
-    rebase-strategy: auto
-    labels:
-      - "dependencies"
     commit-message:
       prefix: "deps"
       include: "scope"
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    multi-ecosystem-group: "weekly-dependencies"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+      exclude:
+        - "actions/*"
+        - "github/*"
+    rebase-strategy: auto
+    labels:
+      - "dependencies"
     open-pull-requests-limit: 10
     groups:
       security-updates:
         applies-to: security-updates
         patterns:
           - "*"
-      minor-e-patch:
-        applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
 
   - package-ecosystem: "npm"
     directory: "/"
-    schedule:
-      interval: "cron"
-      cronjob: "0 5 * * *"
-      timezone: "Etc/GMT+3"
+    multi-ecosystem-group: "weekly-dependencies"
+    patterns: ["*"]
     cooldown:
-      exclude:
-        - "*"
       default-days: 7
     rebase-strategy: auto
     labels:
       - "dependencies"
-    commit-message:
-      prefix: "deps"
-      include: "scope"
     versioning-strategy: increase
     open-pull-requests-limit: 10
     groups:
@@ -53,10 +46,3 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
-      minor-e-patch:
-        applies-to: version-updates
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"

@@ -66,7 +66,7 @@ This repository follows the LCV Ideas & Software single-operator security baseli
 
 ## Automation policy
 
-Dependabot checks every supported ecosystem every day at 05h (UTC−03:00), including weekends, groups minor and patch version updates and security updates separately per ecosystem, automatically rebases its pull requests, and relies on GitHub's post-merge branch deletion. A `cooldown` stays configured in `.github/dependabot.yml`, but every dependency is excluded from it (`*` inside each `package-ecosystem` block), so version updates are proposed immediately; re-enabling a delay is a deliberate `exclude` edit (LCV-596). Dependabot security updates are exempt from any delay. Required security and quality checks are never bypassed.
+Dependabot groups eligible GitHub Actions and npm version updates on Mondays at 05:00 Brasília time (UTC−03:00). In `.github/dependabot.yml`, both ecosystems have a seven-day cooldown for version updates, and GitHub-owned Actions in the `actions/*` and `github/*` namespaces are exempt. Dependabot security updates are triggered by vulnerabilities and are exempt from cooldown. Dependabot automatically rebases its pull requests and relies on GitHub's post-merge branch deletion. Required security and quality checks are never bypassed.
 
 Dependabot pull requests are the only automatically admitted change. The repository-local workflow `.github/workflows/dependabot-auto-merge.yml` runs on Dependabot's own `pull_request` events with no `GITHUB_TOKEN` permission, no Action, and no checkout, and enables GitHub's native auto-merge (squash) on the pull request with a fine-grained personal access token stored as the Dependabot secret `DEPENDABOT_AUTOMERGE_TOKEN`. GitHub performs the merge only after every rule of the effective rulesets and every required check is satisfied; the workflow cannot bypass rules, merge directly, update branches, repair lockfiles, or process forks or any other author. That auto-merge path has no GitHub App, merge queue, organization-wide controller, or scheduler.
 
@@ -74,6 +74,7 @@ Repository-local workflows may secure and publish only this repository's own ins
 
 Dependabot security fixes are grouped separately per supported ecosystem. A failing
 member can delay its group, so grouped pull requests require the same security,
-quality and compatibility checks as individual updates. The native schedule uses
-`cronjob: "0 5 * * *"` with `timezone: "Etc/GMT+3"`; GitHub may start queued work later.
+quality and compatibility checks as individual updates. Version updates use
+`interval: "weekly"`, `day: "monday"`, `time: "05:00"` and `timezone: "Etc/GMT+3"`.
+GitHub may start queued work later.
 See the [official Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
