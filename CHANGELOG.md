@@ -14,6 +14,11 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Group eligible GitHub Actions and npm version updates, including major releases, in one weekly
+  Dependabot pull request on Mondays at 05:00 Brasília time. Restore a seven-day cooldown with
+  exemptions for GitHub-owned Actions and keep vulnerability-triggered security updates grouped
+  per ecosystem. The existing branch rules and required checks continue to govern native auto-merge
+  (LCV-878).
 - Record in `THIRDPARTY.md` the direct pins that the Dependabot updates moved:
   `github/codeql-action` v4.39.6 (commit `819595899d1cfe1cc8699600736abce75d59edb3`) and
   `anthropics/claude-code-action` v1.0.296 (commit `d305b0f28abc435c6c13fb5a49abec683fbfc74f`), each

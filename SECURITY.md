@@ -74,6 +74,7 @@ Repository-local workflows may secure and publish only this repository's own ins
 
 Dependabot security fixes are grouped separately per supported ecosystem. A failing
 member can delay its group, so grouped pull requests require the same security,
-quality and compatibility checks as individual updates. The native schedule uses
-`cronjob: "0 5 * * *"` with `timezone: "Etc/GMT+3"`; GitHub may start queued work later.
+quality and compatibility checks as individual updates. Version updates use
+`interval: "weekly"`, `day: "monday"`, `time: "05:00"` and `timezone: "Etc/GMT+3"`.
+GitHub may start queued work later.
 See the [official Dependabot options](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference).
