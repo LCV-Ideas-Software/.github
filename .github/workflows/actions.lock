@@ -5,14 +5,14 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/claude.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f'
+        - 'anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23'
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/dependency-review.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec'
     '.github/workflows/linear-release.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
-        - 'linear/linear-release-action@7c338db3f9f3930c39ad7931e80ff25d4271ba92'
+        - 'linear/linear-release-action@48a14a588ae0eb6ac3703d3fce6ef25abb1ca48d'
     '.github/workflows/pages.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d'
@@ -76,9 +76,9 @@ dependencies:
         repo_id: 496012378
         uses:
             - 'actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f'
-    'anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f':
-        ref: 'v1.0.296'
-        commit: 'sha1-d305b0f28abc435c6c13fb5a49abec683fbfc74f'
+    'anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23':
+        ref: 'v1.0.298'
+        commit: 'sha1-bbf0250c9672175517039bce8e01e0ec1dfc7b23'
         owner_id: 76263028
         repo_id: 986421638
         uses:
@@ -98,9 +98,9 @@ dependencies:
         commit: 'sha1-5fa07d19c267d19e29f4341f10fdf7f516375038'
         owner_id: 9919
         repo_id: 1217640442
-    'linear/linear-release-action@7c338db3f9f3930c39ad7931e80ff25d4271ba92':
-        ref: 'v0.18.4'
-        commit: 'sha1-7c338db3f9f3930c39ad7931e80ff25d4271ba92'
+    'linear/linear-release-action@48a14a588ae0eb6ac3703d3fce6ef25abb1ca48d':
+        ref: 'v0.18.5'
+        commit: 'sha1-48a14a588ae0eb6ac3703d3fce6ef25abb1ca48d'
         owner_id: 46686594
         repo_id: 1150447766
     'ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5':
