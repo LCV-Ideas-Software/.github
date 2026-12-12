@@ -1,0 +1,105 @@
+Complete only the already authorized change in LCV-Ideas-Software/.github, native Codex repository-rooted session required by AGENTS.md Section 4.A.2. The base checkout was clean on main and had no active session during fleet preflight. LCV-878. The parent verified this exact YAML model against all immutable default-branch inputs; do not run broad searches or rebuild it. Execute the following agent-authored PowerShell script once via exec_command in your current root to check capture/base and apply the exact validated policy and config. Then update only current documentation contradicting the new schedule, grouping or cooldown, if any. Preserve other content and historical changelogs. Review your diff and git diff --check. Write conventional "chore(deps): group weekly Dependabot updates and restore selective cooldown" commit message and a suggested PR body referencing LCV-878 under temp/dependabot-weekly-20261212/. Commit only explicit changed files using git commit -S -F. Verify SSH, Entire checkpoint and clean status. The independent pre-push reviewer is a separate task. Do not push. Report root, exact commit, checkpoint, changed paths, and tests only. 
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+$expectedRoot = 'C:/Users/lcvle/lcv-workspace/.github'
+$expectedBranch = 'codex/lcv-878-dependabot-weekly'
+$expectedBase = '6a71571a8f362a2b3aad91d1435bbe596f04325e'
+$root = git rev-parse --show-toplevel
+if ($root -cne $expectedRoot) { throw 'Unexpected checkout root' }
+if (@(git status --porcelain).Count -ne 0) { throw 'Checkout has existing changes' }
+$entire = entire status --json | ConvertFrom-Json
+if (-not $entire.enabled) { throw "Entire unavailable: $($entire.error)" }
+entire agent list
+$session = entire session current --json | ConvertFrom-Json
+if ($session.resolution -notin @('caller-env','ancestry')) { throw "Unverified Entire session resolution: $($session.resolution)" }
+$branch = git branch --show-current
+if ($branch -cnotin @('main',$expectedBranch)) { throw "Unexpected branch: $branch" }
+$foreign = @($entire.active_sessions | Where-Object { $_.worktree_path.Replace('\','/') -ceq $root -and $_.session_id -ne $session.session_id })
+if ($foreign.Count) { throw 'Another active Entire session uses this checkout' }
+git fetch origin
+if ((git rev-parse origin/main) -cne $expectedBase) { throw 'The verified origin/main moved' }
+if ($branch -ceq 'main') { git checkout -b $expectedBranch origin/main }
+if ((git rev-parse HEAD) -cne $expectedBase) { throw 'Unexpected branch base' }
+$yamlPath = '.github/dependabot.yml'
+if ((git rev-parse "HEAD:$yamlPath") -cne 'f900e5c167e4c8d2049cc913aed00ff9e9bfb811') { throw 'Unexpected Dependabot configuration identity' }
+$utf8 = [Text.UTF8Encoding]::new($false,$true)
+$source = $utf8.GetString([IO.File]::ReadAllBytes((Join-Path $root $yamlPath)))
+$yaml = @'
+version: 2
+multi-ecosystem-groups:
+  weekly-dependencies:
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Etc/GMT+3"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    multi-ecosystem-group: "weekly-dependencies"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+      exclude:
+        - "actions/*"
+        - "github/*"
+    rebase-strategy: auto
+    labels:
+      - "dependencies"
+    open-pull-requests-limit: 10
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/"
+    multi-ecosystem-group: "weekly-dependencies"
+    patterns: ["*"]
+    cooldown:
+      default-days: 7
+    rebase-strategy: auto
+    labels:
+      - "dependencies"
+    versioning-strategy: increase
+    open-pull-requests-limit: 10
+    groups:
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "*"
+'@
+$crlf = [string][char]13 + [char]10
+$lf = [string][char]10
+$eol = if ($source.Contains($crlf)) { $crlf } else { $lf }
+$yaml = $yaml.Replace($crlf,$lf).Replace($lf,$eol)
+if ($source.EndsWith($eol) -and -not $yaml.EndsWith($eol)) { $yaml += $eol }
+if ($source.StartsWith([char]0xFEFF) -and -not $yaml.StartsWith([char]0xFEFF)) { $yaml = [char]0xFEFF + $yaml }
+$originalBullet = @'
+* **External Actions updates:** keep every external Action at its current official stable version, full-SHA pinned with a version comment, through the sweep of Section 6.E and the flow of Section 4.C; each `dependabot.yml` keeps a `cooldown` configured but excludes every dependency from it (`*` inside each `package-ecosystem` block), so updates are proposed immediately; re-enabling a delay per pattern is a deliberate `exclude` edit ([Dependabot cooldown](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#cooldown-)); updates go in SSH-signed PRs on `<agent>/...` branches unless a canonical Dependabot PR exists.
+'@
+$newBullets = @'
+* **External Actions updates:** keep every external Action at its current official stable version, full-SHA pinned with a version comment, through the sweep of Section 6.E and the flow of Section 4.C. Updates go in SSH-signed PRs on `<agent>/...` branches unless a canonical Dependabot PR exists.
+* **Dependabot version updates (operator decision, 12/12/2026):** in each repository’s default-branch `.github/dependabot.yml`, schedule version updates once per week, on Monday at 05:00 Brasília (`Etc/GMT+3`), and configure `cooldown.default-days: 7` in every update entry. Exempt only official GitHub components using dependency names or publisher namespaces verified for the relevant ecosystem. GitHub documents `actions` and `github` as GitHub-owned Action namespaces. Include other first-party components, such as official Octokit packages, when the repository consumes them. Check new dependency names against the publisher’s official sources when adding them to the exclusion list. Use the widest supported native version grouping that preserves dependency eligibility and separate security-update groups. Use a single `multi-ecosystem-groups` entry wherever the repository’s version updates can share one group. Security updates follow GitHub’s vulnerability-triggered process. [Dependabot cooldown and schedule](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) · [GitHub-owned Actions](https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization#allowing-select-actions-and-reusable-workflows-to-run) · [Official Octokit libraries](https://docs.github.com/en/rest/using-the-rest-api/libraries-for-the-rest-api) · [Multi-ecosystem updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/multi-ecosystem-updates)
+'@
+$policyValues = @{}
+foreach ($file in @('AGENTS.md','CLAUDE.md')) {
+  $old = $utf8.GetString([IO.File]::ReadAllBytes((Join-Path $root $file)))
+  $index = $old.IndexOf($originalBullet,[StringComparison]::Ordinal)
+  if ($index -lt 0 -or $old.IndexOf($originalBullet,$index + 1,[StringComparison]::Ordinal) -ge 0) { throw "Expected exactly one previous Dependabot policy in $file" }
+  $lineEnd = if ($old[$index + $originalBullet.Length] -eq [char]13) { $crlf } else { $lf }
+  $patch = $newBullets.Replace($crlf,$lf).Replace($lf,$lineEnd)
+  $policyValues[$file] = $old.Replace($originalBullet,$patch)
+}
+if ($policyValues['AGENTS.md'] -cne $policyValues['CLAUDE.md']) { throw 'Repository instruction copies would diverge' }
+$yamlModel = $yaml | yq -o=json '.' - | ConvertFrom-Json -AsHashtable
+if ($yamlModel.version -ne 2 -or @($yamlModel.updates).Count -ne 2) { throw 'Unexpected loaded YAML model' }
+[IO.File]::WriteAllText((Join-Path $root $yamlPath),$yaml,$utf8)
+foreach ($path in $policyValues.Keys) { [IO.File]::WriteAllText((Join-Path $root $path),$policyValues[$path],$utf8) }
+git diff --check
+[pscustomobject]@{repo='LCV-Ideas-Software/.github'; head=git rev-parse HEAD; branch=git branch --show-current; session=$session.session_id; resolution=$session.resolution; changed=@(git diff --name-only)} | ConvertTo-Json -Depth 10 -Compress
