@@ -6,6 +6,7 @@ multi-ecosystem-groups:
       day: "monday"
       time: "05:00"
       timezone: "Etc/GMT+3"
+    open-pull-requests-limit: 10
     commit-message:
       prefix: "deps"
       include: "scope"
@@ -23,7 +24,6 @@ updates:
     rebase-strategy: auto
     labels:
       - "dependencies"
-    open-pull-requests-limit: 10
     groups:
       security-updates:
         applies-to: security-updates
@@ -40,7 +40,6 @@ updates:
     labels:
       - "dependencies"
     versioning-strategy: increase
-    open-pull-requests-limit: 10
     groups:
       security-updates:
         applies-to: security-updates
