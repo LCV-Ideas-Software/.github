@@ -1,0 +1,21 @@
+Repository-rooted author task for LCV-Ideas-Software/.github on clean main 2ffce29e112408f777304255f71bd181bd985a78. Implement LCV-881 through AGENTS.md 4.C Step 2.3, then write the planned PR body. Use branch codex/fix-weekly-dependabot from origin/main in this clean available root. Verify Entire capture, project hooks and signed commit. Operator authorized this corrective change, and parent performed the GitHub and Linear checks, Ultrabrain and official documentation research. Use PowerShell and temp/dependabot-weekly-repair for all temporary files. Do not edit any instructions or unrelated files. The parent coordinates the independent pre-push review and publication. Stop after signed commit, signature and checkpoint verification and PR body. Do not push or make external writes.
+
+GitHub's Dependabot app rejected https://github.com/LCV-Ideas-Software/.github/runs/150812510151 because the shared open-pull-requests-limit belongs to the associated multi-ecosystem group. Edit only .github/dependabot.yml. Move the 2 identical update-level open-pull-requests-limit: 10 lines to a single four-space line before commit-message under multi-ecosystem-groups.weekly-dependencies. Preserve every other byte. Verify with git diff --check and Python -B PyYAML against the base with just that transfer. Validate weekly Monday 05:00 Etc/GMT+3, patterns, group membership and 7-day cooldowns without wildcard exclusions. No package installation or builds.
+
+Use git commit -S -F temp/dependabot-weekly-repair/commit-msg.txt with the subject fix(dependabot): set the pull request limit on the weekly group. Verify signature and Entire-Checkpoint. Keep the following exact PR body in temp/dependabot-weekly-repair/pr-body.md with final LF, UTF-8 without BOM. Return concise commit, checkpoint, session id and verification status, or the specific failure. PR body follows.
+
+## Summary
+
+Move the shared limit of 10 open version-update pull requests to the weekly multi-ecosystem group. GitHub rejected the per-ecosystem limits in the [Dependabot configuration check](https://github.com/LCV-Ideas-Software/.github/runs/150812510151). The group schedules version updates for Mondays at 05:00 Brasília time.
+
+## Validation
+
+- Compare the parsed configuration with the previous file, allowing only the limit to move to the group.
+- Check each ecosystem's seven-day cooldown, exclusions and membership in the weekly group.
+- Verify the native Dependabot configuration check on the default branch after merge.
+
+## Security Notes
+
+Security updates retain their separate grouping and vulnerability-driven handling.
+
+Refs LCV-881
