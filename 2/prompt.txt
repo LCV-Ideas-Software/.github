@@ -1,0 +1,14 @@
+# Task: re-sync the mirror after the latest canonical corrections, fix the CHANGELOG, resolve the mirror findings — PR #518
+
+You run inside C:\Users\lcvle\lcv-workspace\.worktrees\github-termos-1-3 (repository LCV-Ideas-Software/.github, PUBLIC, branch claude/termos-1-3-espelho, PR #518). Canonical checkout (read only): C:\Users\lcvle\lcv-workspace\.worktrees\github-private-termos-1-3 — use its current HEAD. Follow AGENTS.md/CLAUDE.md. Do NOT open a new PR. Never use --no-verify, never force-push, never edit the PR title or body, never merge. Temporary files only in temp/. Do not delegate. Public repo: no links, names or numbers of private repositories, private PRs or Linear issues.
+
+1. Copy byte-for-byte every file under `site/` that differs from the canonical checkout; prove `site/` is identical in both.
+2. Finding 01MA9YT15RY88YBTBT7SVXWNSA (approved by the operator): in CHANGELOG.md Unreleased, merge the Terms 1.3 and Privacy/Security mirror entries so the THIRDPARTY.md inventory statement appears once, and remove any branch-history narration ("ship on the same branch" and similar). Describe only the released change.
+3. `npm test`, `npm run format:public:check` pass.
+4. Commit SSH-signed (`docs(site): mirror the completed Terms 1.3 change note and tidy the CHANGELOG`, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`); confirm signature and Entire-Checkpoint; `git push origin claude/termos-1-3-espelho`.
+5. Resolve findings with `entire trail finding resolve <id> -m "fixed in <sha>"` (read `entire agent-help trail finding resolve` first): 01MA9YT15RY88YBTBT7SVXWNSA and 01MA9YT155Z09369ZEQ2Q4040F (the change note now lists the remaining removals; site/ mirrored from the canonical commit). Then list `entire trail finding list .github/79 --freshness any --json` and report any open finding verbatim.
+
+Final answer: files copied, parity proof, checks, pushed head SHA, finding statuses.
+
+
+Do not delete temp/run-claude.ps1, temp/mcp.json or any temp/brief-*.md file.
