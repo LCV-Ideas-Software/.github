@@ -14,6 +14,20 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Publish privacy policy 1.22 and security page 1.2, in force from 20/12/2026, and retain 1.21 at
+  `/privacy/1.21/` and 1.1 at `/security/1.1/`, which the institutional boundary test retains and
+  the sitemap lists. This copy of `site/` mirrors, byte for byte, the privacy and security release
+  of the canonical copy published at www.lcv.dev. Both pages stop naming specific apps and speak of
+  "produtos e serviços da LCV Ideas & Software"; what applies only to some of them is stated as
+  valid "em alguns produtos e serviços", without changing the providers, regions, retention
+  periods and legal bases already described. Both pages drop the export feature removed on
+  31/10/2026. Privacy sections 11.1 and 13 name the two account-deletion channels, privacy@lcv.dev
+  and the account-deletion form at www.lcv.dev, and section 13 states that this deletion does not
+  undo the link made with "Iniciar sessão com a Apple". The `THIRDPARTY.md` badge clear-space
+  inventories now count 34 site pages, 25 of them in the "contact row, then badges" footer layout,
+  with `/privacy/1.21/` and `/security/1.1/` added; the measurements are unchanged because
+  `/privacy/` and `/security/` changed only above their footers and the new archives carry the same
+  footer markup as `/privacy/1.20/` and `/security/1.0/`.
 - Publish terms of service 1.3, in force from 19/12/2026, and retain 1.2 at its archive URL
   `/tos/1.2/`, which the institutional boundary test retains and the sitemap lists. This copy of
   `site/` mirrors, byte for byte, the terms of service 1.3 release of the canonical copy published
