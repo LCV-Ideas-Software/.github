@@ -32,21 +32,29 @@ presentation rule this organization applies to text meant for people
   `/tos/1.2/`, which the institutional boundary test retains and the sitemap lists. This copy of
   `site/` mirrors, byte for byte, the terms of service 1.3 release of the canonical copy published
   at www.lcv.dev. The terms stop naming specific products and cover the products and services of
-  LCV Ideas & Software in general terms. Section 3 states that the products and services are not
-  meant for children or adolescents; section 4 states that the apps are free to acquire, that
-  one-time in-app purchases and subscriptions are separate paid services, that a delivered
-  analysis is deleted immediately when it expires, and drops the export removed on 31/10/2026.
-  Section 5 states that the only automatic refund is the one for an analysis that our server
-  cannot build or deliver, through Mercado Pago on the web and Google Play on Android, and that on
-  iPhone the refund decision belongs to Apple alone. Section 7 names the account-deletion channels
-  and states that deleting the account does not remove "Iniciar sessão com a Apple"; section 8
-  adds complaints and refund requests at any time through suporte@lcv.dev and a new section 8.1 on
-  withdrawing from a purchase within seven calendar days counted from delivery; a new section 12
-  covers limitation of liability, and the former section 12 becomes section 13. The
-  `THIRDPARTY.md` badge clear-space inventories now count 32 site pages, 23 of them in the "contact
-  row, then badges" footer layout, with `/tos/1.2/` added; the measurements are unchanged because
-  `/tos/` changed only above its footer and the new archive carries the same footer markup as
-  `/tos/1.1/`.
+  LCV Ideas & Software in general terms. Section 1 lists withdrawal among the support topics.
+  Section 3 states that the products and services are not meant for children or adolescents.
+  Section 4 states that acquiring the apps is free and that one-time in-app purchases and/or
+  subscriptions, when they exist, are separate paid services, drops the export removed on
+  31/10/2026, and states that an expired analysis is deleted immediately, leaving only the PDF the
+  user saved. Section 5 states that the only automatic refund is the one for an analysis that our
+  server cannot build or deliver, through Mercado Pago on the web and Google Play on Android, and
+  that on iPhone the refund decision belongs to Apple alone: the app shows "Pedir reembolso à
+  Apple" and, with the buyer's consent, we inform Apple that the purchase was not delivered because
+  of a server failure. Section 7 names the two account-deletion channels and states that deleting
+  the account does not undo the link made with "Iniciar sessão com a Apple". Section 8 adds
+  complaints and refund requests at any time through suporte@lcv.dev, reviewed manually outside
+  the automatic case, and points withdrawal to that address; the new section 8.1 states, in bold,
+  the seven-day withdrawal counted from delivery (CDC art. 49), Apple-billed refunds requested
+  through Apple and decided by Apple, no obligation to refund a withdrawal without reason after
+  seven days, and the defect (CDC arts. 20 and 26) and unfulfilled-offer (art. 35) claims that
+  remain. The new section 12 limits liability within the limits the law allows, and the former
+  section 12 becomes section 13 unchanged. The change note also records the sentences sections 6,
+  8 and 9 no longer carry. The privacy policy 1.22 and security page 1.2 revisions in the entry
+  above ship on the same branch. The `THIRDPARTY.md` badge clear-space inventories count the 34
+  site pages, 25 of them in the "contact row, then badges" footer layout, with `/tos/1.2/` added;
+  the measurements are unchanged because `/tos/` changed only above its footer and the new archive
+  carries the same footer markup as `/tos/1.1/`.
 - Group eligible GitHub Actions and npm version updates, including major releases, in one weekly
   Dependabot pull request on Mondays at 05:00 Brasília time. Restore a seven-day cooldown with
   exemptions for GitHub-owned Actions and keep vulnerability-triggered security updates grouped
