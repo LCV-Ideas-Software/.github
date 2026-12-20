@@ -291,7 +291,7 @@
       </h1>
       <p class="publication-date">
         <strong
-          >Versão 1.22 — vigente a partir de 20 de dezembro de 2026.</strong
+          >Versão 1.23 — vigente a partir de 20 de dezembro de 2026.</strong
         >
       </p>
       <hr />
@@ -1383,8 +1383,8 @@
         com chave gerenciada pela LCV Ideas &amp; Software, associado ao mesmo
         resumo criptográfico do identificador da conta. O aplicativo não acessa
         esse arquivo diretamente: todo acesso passa pelo servidor, autenticado.
-        A guarda dura seis meses a contar do primeiro envio, sem renovação por
-        reabertura.
+        A guarda dura seis meses a contar da primeira entrega da análise, sem
+        renovação por reabertura.
       </p>
       <p>
         <strong>Transferência e divulgação.</strong> Os dados de usuário do
@@ -1443,6 +1443,93 @@
           href="https://developers.google.com/terms/api-services-user-data-policy"
           >Política de Dados do Usuário dos Serviços de API do Google</a
         >, incluindo os requisitos de Uso Limitado.
+      </p>
+      <h3 id="analise-paga-ios">
+        11.2 Análise paga nos produtos e serviços para iOS
+      </h3>
+      <p>
+        Nos produtos e serviços para iOS, a análise paga usa “Iniciar sessão com
+        a Apple” para identificar a conta que compra a análise. Com a sua
+        autorização, a Apple informa ao aplicativo o identificador da conta
+        Apple e o nome e o e-mail apresentados na tela da Apple; esses dados
+        ficam na conta de acesso do Firebase Authentication, segundo as regras
+        descritas na seção 11. A senha da conta Apple não é solicitada nem
+        recebida pela LCV Ideas &amp; Software.
+      </p>
+      <p>
+        A compra é feita pela App Store e faturada pela Apple, que trata os
+        dados do pagamento segundo as próprias regras. O aplicativo envia ao
+        nosso servidor a transação assinada pela Apple para essa compra, e o
+        servidor confere, com a biblioteca oficial da Apple, a assinatura e a
+        validade da transação e o seu vínculo com o pedido. Os registros do
+        pedido guardam identificadores da transação e do pedido, valor, moeda,
+        datas e estado, vinculados ao resumo criptográfico do identificador da
+        conta e separados do conteúdo da análise. O serviço de processamento é o
+        mesmo descrito na seção 11, no Google Cloud, nos Estados Unidos (região
+        us-central1).
+      </p>
+      <p>
+        A análise completa entregue fica na biblioteca da sua conta, no
+        servidor, pelo prazo e com as regras da seção 11.1. O aplicativo guarda
+        uma cópia dela no iPhone, em uma pasta própria do aplicativo marcada,
+        pelo recurso do sistema para isso, como excluída dos backups, para
+        abri-la no aparelho. A cópia só abre dentro desse prazo; quando o
+        servidor deixa de mostrar a análise à conta, a cópia do aparelho é
+        apagada.
+      </p>
+      <p>
+        Quando a análise não pode ser construída ou entregue por falha do nosso
+        servidor, o aplicativo mostra o botão “Pedir reembolso à Apple”, que
+        abre o pedido de reembolso da própria Apple para essa compra; a decisão
+        sobre o reembolso é da Apple.
+      </p>
+      <p>
+        <strong>Conta Google e vínculo de contas.</strong> Nos produtos e
+        serviços para iOS, também é possível entrar com uma conta Google e
+        vincular à conta em uso uma conta Google ou uma conta Apple, para que as
+        duas acessem a mesma biblioteca. O vínculo só é feito depois da sua
+        autorização no aplicativo e na tela do Google ou da Apple; nenhuma conta
+        é vinculada apenas por ter o mesmo e-mail. Ao entrar com uma conta
+        Google ou vinculá-la, com a sua autorização, o Google informa ao
+        aplicativo as informações básicas da conta: identificador da conta
+        Google, endereço de e-mail, nome e foto de perfil. Esses dados ficam na
+        conta de acesso do Firebase Authentication, segundo as regras descritas
+        na seção 11. O aplicativo não pede acesso a outros dados da conta Google
+        e não recebe a senha.
+      </p>
+      <p>
+        <strong>Junção de bibliotecas.</strong> Nos produtos e serviços para
+        iOS, se a conta escolhida para o vínculo já for usada em outra conta de
+        acesso, o aplicativo oferece primeiro entrar com ela e usar a biblioteca
+        que ela já tem. Você também pode juntar as bibliotecas das duas contas,
+        depois de aceitar no aplicativo o texto da junção e de entrar há pouco
+        tempo com cada uma das duas contas. A junção não pode ser desfeita pelo
+        aplicativo; depois dela, entrar com qualquer uma das duas contas mostra
+        a mesma biblioteca, e um pedido de exclusão dos seus dados apaga as
+        bibliotecas de todas as contas juntadas. O servidor registra a junção
+        com os resumos criptográficos dos identificadores das duas contas, o
+        provedor e o horário da entrada de cada uma, a versão do texto aceito, o
+        identificador do aplicativo verificado pelo Firebase App Check e a data
+        da junção, sem e-mail ou nome. Esses registros são excluídos com a
+        exclusão da conta.
+      </p>
+      <p>
+        <strong>Verificação da integridade do aplicativo.</strong> Nos produtos
+        e serviços para iOS, antes de atender um pedido da análise paga, o
+        servidor verifica, pelo Firebase App Check com o provedor App Attest, da
+        Apple, no ambiente de produção, que a chamada vem de uma instalação
+        legítima do aplicativo. O material de atestado e os tokens seguem o
+        funcionamento descrito na seção 7.4.
+      </p>
+      <p>
+        <strong>Notificações.</strong> Nos produtos e serviços para iOS, para
+        avisar que a análise está sendo preparada ou ficou pronta, ou que há uma
+        atualização no pedido, o aplicativo registra no nosso servidor um
+        identificador de instalação do Firebase Cloud Messaging, vinculado ao
+        resumo do identificador da conta. As notificações chegam ao iPhone pelo
+        serviço de notificações da Apple e trazem apenas um texto genérico, sem
+        o conteúdo da análise. Esse identificador é removido quando a instalação
+        deixa de existir, após 30 dias sem renovação ou com a exclusão da conta.
       </p>
       <h2 id="atendimento-e-relatos-de-conteudo">
         12. Atendimento e relatos de conteúdo
@@ -1523,13 +1610,15 @@
         <strong>privacy@lcv.dev</strong> e o
         <a href="https://www.lcv.dev/account-deletion/"
           >formulário de exclusão de conta em www.lcv.dev</a
-        >; a exclusão é concluída por nós, a pedido. A exclusão da conta
-        utilizada nos produtos e serviços da LCV Ideas &amp; Software que nós
-        realizamos não desfaz a ligação feita com “Iniciar sessão com a Apple”,
-        que fica fora da nossa alçada. Para desfazê-la, siga os passos indicados
-        pela Apple em sua
+        >; a exclusão é concluída por nós, a pedido. Uma compra feita enquanto
+        houver um pedido de exclusão da conta pendente cancela esse pedido. A
+        exclusão da conta utilizada nos produtos e serviços da LCV Ideas &amp;
+        Software que nós realizamos não desfaz a ligação feita com “Iniciar
+        sessão com a Apple”, que fica fora da nossa alçada. Para desfazê-la,
+        siga os passos indicados pela Apple em sua
         <a href="https://support.apple.com/pt-br/102571">página de suporte</a>.
-        Consulte a
+        Quando o pedido é feito pelo aplicativo para iOS, o próprio aplicativo
+        desfaz essa ligação antes de abrir o formulário. Consulte a
         <a
           href="https://support.google.com/googleplay/android-developer/answer/10144311?hl=en"
           >política de dados e exclusão do Google Play</a
@@ -1708,11 +1797,12 @@
         Fornecedores de infraestrutura, autenticação, verificação de compras,
         diagnóstico, medição de uso, verificação da integridade do aplicativo,
         atendimento, envio de e-mail e IA tratam dados em outros países. Em
-        alguns produtos e serviços para Android, os dados recebidos pelo serviço
-        de processamento das compras únicas que geram análises e os registros de
-        pedidos são tratados no Google Cloud, nos Estados Unidos, conforme a
-        seção 11. As transferências internacionais, seus fundamentos e suas
-        garantias estão descritos na
+        alguns produtos e serviços para Android e nos produtos e serviços para
+        iOS, os dados recebidos pelo serviço de processamento das compras únicas
+        que geram análises e os registros de pedidos são tratados no Google
+        Cloud, nos Estados Unidos, conforme as seções 11 e 11.2. As
+        transferências internacionais, seus fundamentos e suas garantias estão
+        descritos na
         <a href="#transferencias-internacionais">seção 15.1</a>.
       </p>
       <h3 id="transferencias-internacionais">
@@ -1742,7 +1832,7 @@
         <li>
           <strong
             >Compras únicas que geram análises, em alguns produtos e serviços
-            para Android.</strong
+            para Android e nos produtos e serviços para iOS.</strong
           >
           O serviço de processamento da LCV Ideas &amp; Software funciona no
           Google Cloud, nos Estados Unidos (região us-central1). Ele recebe o
@@ -1750,24 +1840,32 @@
           compra para executar a análise, verificar a compra e entregar o
           resultado. O serviço guarda a análise completa entregue na biblioteca
           da sua conta, em armazenamento privado no Google Cloud, pelo prazo de
-          seis meses contado do primeiro envio ao servidor, para que você a abra
-          em qualquer aparelho em que entre com a mesma conta. Mapas, instruções
-          e dados intermediários passam pelo serviço apenas durante a execução.
-          Ao fim do prazo, ou quando você pede a exclusão pelo canal de
-          privacidade (seção 11.1), a análise é removida da biblioteca; a cópia
-          em PDF que você salvar permanece com você. Os registros de pedido
-          ficam no Cloud Firestore, na mesma região, com um resumo criptográfico
-          do identificador da conta e sem e-mail, nome ou foto, pelo tempo
-          necessário para vincular a compra, impedir uso duplicado e tratar sua
-          entrega; depois, apenas os registros financeiros mínimos exigidos por
-          obrigações legais são mantidos, conforme as seções 11.1 e 13.
+          seis meses contado da primeira entrega da análise, para que você a
+          abra em qualquer aparelho em que entre com a mesma conta. Mapas,
+          instruções e dados intermediários passam pelo serviço apenas durante a
+          execução. Ao fim do prazo, ou quando você pede a exclusão pelo canal
+          de privacidade (seção 11.1), a análise é removida da biblioteca; a
+          cópia em PDF que você salvar permanece com você. Os registros de
+          pedido ficam no Cloud Firestore, na mesma região, com um resumo
+          criptográfico do identificador da conta e sem e-mail, nome ou foto,
+          pelo tempo necessário para vincular a compra, impedir uso duplicado e
+          tratar sua entrega; depois, apenas os registros financeiros mínimos
+          exigidos por obrigações legais são mantidos, conforme as seções 11.1 e
+          13. Nos produtos e serviços para iOS, a comprovação de login vem de
+          “Iniciar sessão com a Apple” ou do login Google, e os dados da compra
+          são a transação assinada pela Apple, que o servidor confere com a
+          biblioteca oficial da Apple, conforme a seção 11.2.
         </li>
         <li>
-          <strong>Login Google.</strong> O identificador da conta Google, o
-          e-mail, o nome e a foto de perfil ficam na conta de acesso do Firebase
-          Authentication, com processamento de autenticação nos Estados Unidos,
-          para identificar a conta que comprou a análise e permitir verificar e
-          recuperar a compra, pelos prazos descritos nas seções 11 e 11.1.
+          <strong>Login Google e “Iniciar sessão com a Apple”.</strong> O
+          identificador da conta Google, o e-mail, o nome e a foto de perfil
+          ficam na conta de acesso do Firebase Authentication, com processamento
+          de autenticação nos Estados Unidos, para identificar a conta que
+          comprou a análise e permitir verificar e recuperar a compra, pelos
+          prazos descritos nas seções 11 e 11.1. Nos produtos e serviços para
+          iOS, o identificador da conta Apple e o nome e o e-mail apresentados
+          na tela da Apple ficam da mesma forma na conta de acesso do Firebase
+          Authentication, conforme a seção 11.2.
         </li>
         <li>
           <strong>Produção da análise por inteligência artificial.</strong> O
@@ -1817,12 +1915,12 @@
         </li>
         <li>
           <strong>Verificação da integridade do aplicativo.</strong> Nos
-          produtos e serviços para iOS descritos na seção 7.4, o material de
-          atestado dessa seção vai para o Google Firebase App Check, que o envia
-          à Apple para validação, para comprovar que os pedidos vêm de uma
-          instalação legítima do aplicativo. O Google informa que não o
-          conserva; a Apple o trata segundo as suas próprias regras. Os tokens
-          resultantes valem por até sete dias.
+          produtos e serviços para iOS descritos nas seções 7.4 e 11.2, o
+          material de atestado dessas seções vai para o Google Firebase App
+          Check, que o envia à Apple para validação, para comprovar que os
+          pedidos vêm de uma instalação legítima do aplicativo. O Google informa
+          que não o conserva; a Apple o trata segundo as suas próprias regras.
+          Os tokens resultantes valem por até sete dias.
         </li>
         <li>
           <strong>Atendimento.</strong> As mensagens enviadas aos endereços de
@@ -1972,21 +2070,29 @@
     </main>
     <aside class="publication-note" aria-label="Publicação e histórico">
       <p>
-        <strong>O que mudou na versão 1.22.</strong> A política deixa de citar
-        produtos específicos e passa a tratar, de forma geral, dos produtos e
-        serviços da LCV Ideas &amp; Software; o que vale apenas para parte deles
-        passa a ser indicado como válido em alguns produtos e serviços, sem
-        mudança nos fornecedores, regiões, prazos e fundamentos já descritos.
-        Essa mudança alcança as seções 2, 3, 4, 7.1, 7.2, 7.3, 7.4, 8, 10, 11,
-        11.1, 15 e 15.1. As seções 4, 5, 11.1 e 13 deixam de mencionar a
-        exportação removida em 31/10/2026. As seções 11.1 e 13 indicam os canais
-        do pedido de exclusão da conta, o e-mail privacy@lcv.dev e o formulário
-        de exclusão de conta em www.lcv.dev, e a seção 13 informa que essa
-        exclusão não desfaz a ligação feita com “Iniciar sessão com a Apple”. As
-        demais seções não mudam. A versão 1.21 permanece arquivada.
+        <strong>O que mudou na versão 1.23.</strong> As seções 11.1 e 15.1
+        passam a contar os seis meses da biblioteca da análise paga a partir da
+        primeira entrega da análise, e não mais do primeiro envio. A nova seção
+        11.2 descreve o tratamento de dados da análise paga nos produtos e
+        serviços para iOS: a entrada com “Iniciar sessão com a Apple”, a
+        verificação da compra da App Store pelo nosso servidor, a cópia da
+        biblioteca no iPhone, o botão “Pedir reembolso à Apple”, a entrada com
+        uma conta Google e o vínculo de contas, a junção de bibliotecas, a
+        verificação da integridade do aplicativo e o registro para notificações.
+        A seção 13 informa que uma compra feita enquanto houver um pedido de
+        exclusão da conta pendente cancela esse pedido e que, quando o pedido de
+        exclusão é feito pelo aplicativo para iOS, o próprio aplicativo desfaz a
+        ligação feita com “Iniciar sessão com a Apple” antes de abrir o
+        formulário. As seções 15 e 15.1 passam a incluir os produtos e serviços
+        para iOS no tratamento das compras únicas que geram análises no Google
+        Cloud, nos Estados Unidos, e a seção 15.1 inclui “Iniciar sessão com a
+        Apple” ao lado do login Google e estende a verificação da integridade do
+        aplicativo aos produtos e serviços para iOS descritos na seção 11.2. As
+        demais seções não mudam. A versão 1.22 permanece arquivada.
       </p>
       <p><strong>Versões anteriores:</strong></p>
       <ul>
+        <li><a href="/privacy/1.22/">Versão 1.22</a></li>
         <li><a href="/privacy/1.21/">Versão 1.21</a></li>
         <li><a href="/privacy/1.20/">Versão 1.20</a></li>
         <li><a href="/privacy/1.19/">Versão 1.19</a></li>

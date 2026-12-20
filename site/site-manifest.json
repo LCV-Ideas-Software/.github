@@ -27,6 +27,7 @@
     "privacy/1.2/index.html": "e5218e3dc6513b633df7cd996dc39e0cbf8338a7ef201e594db4fa56238dbdb0",
     "privacy/1.20/index.html": "fb8620439ee1c7c7688e7025d539badf824587a3429103a7570d8ef9de5d5005",
     "privacy/1.21/index.html": "711a96eb7eabb05f7019f7bf4232b95c5bb4a9b930e792680cc95f8aa6e0dc08",
+    "privacy/1.22/index.html": "bc6ca5e710384f6d05c4e020b6faea77f33febf3b78670e681b2d8b7ebeb61ca",
     "privacy/1.3/index.html": "1c3d2f1abdeacec48ef4fce4ec6899ee41dead5063781bce3b67078557298dd8",
     "privacy/1.4/index.html": "8460457666a3289cd36ce30e0815cfda6eb2ffa1f9e8672f0bc98e206603ec7b",
     "privacy/1.5/index.html": "ba3b951c0d975df2dc8fe9aa453ca2ad9a673b7944c8ca7c3194db4eb286bfda",
@@ -34,18 +35,19 @@
     "privacy/1.7/index.html": "9b0cdd2a7846dbc70fdba66dc30e6f8adb6a6d88973f84fdccff792e68646351",
     "privacy/1.8/index.html": "c5f3ef82496fc03081fab389402c03f56b25a63cf44e682623a938d2088857b8",
     "privacy/1.9/index.html": "b29c48a8a0fe3898b6c819c8a681068a3f7d2c979fbfe31cead7d561808f0774",
-    "privacy/index.html": "12fb4b5672f6e76866a2daff87c928d5a4eef7b7db436ef3259678718cc4ae13",
+    "privacy/index.html": "2242394bea4b209ea3ea16391f277e24004f042707b7a95c10da63e9258b2d0a",
     "robots.txt": "20f45a5812e7680953fc899f56922be7c545d30c70f5658203b7c7754ea41929",
     "security/1.0/index.html": "f1a63ef0bdbcf6aabe282fc14bd6f6fe7c1c8c62e0338dd4967d2ceab1a8ae65",
     "security/1.1/index.html": "b0f1f9c144e37d7c82ab5d906dde8142807afa617d19142dea90dd519ff12edf",
     "security/index.html": "5afb4e78579457c435977ce69ba67af3794bb48c47af5ea29cb4073b36b33b12",
-    "sitemap.xml": "834442b7fd8d2e6340b86c15b27d766327198c2cd7f9527a3d34d7ed3d92d9c8",
+    "sitemap.xml": "cab67eb2b8af5ca4a1deb3301e994c3fa6a4aa5d6d3069f5cbbaa50557816132",
     "sponsor/assets/mercadopago-oficial.png": "863719a51c238ef136f6ad53b9c25e3589846e06930bce6c6df5282cd4c1340f",
     "sponsor/index.html": "6c4c162d65b229788d3b2f7ba5c89b182d345c26321b6f763fce3d296ece5350",
     "styles.css": "8bfa51cf890aba696c13485b08f96a83e8a2eb5204549b9e1d24574c34ac5b05",
     "tos/1.0/index.html": "8b7b48cc0e34f07d22f735b95a65050134a25c5b62b263cc1a0009b4d8893109",
     "tos/1.1/index.html": "e525efd3908178a09c894c3e39940a5622f6da08bee860a4f1aec0b35b76de0f",
     "tos/1.2/index.html": "470a210ec5b70af6d89ae02ba81d58911e5ccbb70d45d5b6ecb3edd62bdaafdf",
-    "tos/index.html": "ad1d8eec2beffd7ab5ba1987b86972d461b45353a7fc9cb5506ee2d264295eb8"
+    "tos/1.3/index.html": "41317c697be629a307248d161c048072be6bb1ef021006fe8a21188ccf5cead5",
+    "tos/index.html": "8647eb7c1d14f8e30a5b19c15dbd8109d0bdf1a304123afc797e02ca92fd1303"
   }
 }

@@ -326,15 +326,15 @@ whose 44 files were then byte-identical to this repository's `site/`: the SHA-25
 matched, and both repositories committed the same `site/site-manifest.json` (SHA-256
 `3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`). They hold here unchanged: since
 then, `/privacy/`, `/security/` and `/tos/` changed only above their footers, and each page added
-carries the same footer markup as an existing archive: `/privacy/1.20/` and `/privacy/1.21/` as
-`/privacy/1.19/`, `/security/1.1/` as `/security/1.0/`, and `/tos/1.2/` as `/tos/1.1/`. The 34 site
-pages fall into three footer layouts:
+carries the same footer markup as an existing archive: `/privacy/1.20/`, `/privacy/1.21/` and
+`/privacy/1.22/` as `/privacy/1.19/`, `/security/1.1/` as `/security/1.0/`, and `/tos/1.2/` and
+`/tos/1.3/` as `/tos/1.1/`. The 36 site pages fall into three footer layouts:
 
-- **Contact row, then badges** — 25 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
-  `/privacy/1.8/` to `/privacy/1.21/`, `/security/`, `/security/1.0/`, `/security/1.1/`, `/tos/`,
-  `/tos/1.0/`, `/tos/1.1/` and `/tos/1.2/`. Measured on `/`, `/404.html`, `/privacy/`, `/tos/` and
-  `/account-deletion/`: at 1250 and 504 px, 25.6 px above and 16 px beside; at 320 px, 23.1 px
-  below the App Store badge; at every width, 23.1 px to the credit line.
+- **Contact row, then badges** — 27 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
+  `/privacy/1.8/` to `/privacy/1.22/`, `/security/`, `/security/1.0/`, `/security/1.1/`, `/tos/`,
+  `/tos/1.0/`, `/tos/1.1/`, `/tos/1.2/` and `/tos/1.3/`. Measured on `/`, `/404.html`, `/privacy/`,
+  `/tos/` and `/account-deletion/`: at 1250 and 504 px, 25.6 px above and 16 px beside; at 320 px,
+  23.1 px below the App Store badge; at every width, 23.1 px to the credit line.
 - **Legal block, then badges, with no contact row** — 8 pages: `/privacy/1.0/` to
   `/privacy/1.7/`. Measured on `/privacy/1.0/` and `/privacy/1.4/`: at 1250 and 504 px, 22.4 px
   above and 16 px beside; at 320 px, 23.1 px below the App Store badge; at every width, 23.1 px to
@@ -430,10 +430,10 @@ badge, those measurements were taken on the `.github-private` copy of `site/` fo
 byte-identical to this repository's `site/` (same `site/site-manifest.json`, SHA-256
 `3b331cc52094e13a63880a7d3b92f1fd02894f5e701e7012c4e3cf9c67bf3400`). They hold here for the same
 reason: `/privacy/`, `/security/` and `/tos/` changed only above their footers, and the
-`/privacy/1.20/`, `/privacy/1.21/`, `/security/1.1/` and `/tos/1.2/` archives added since carry the
-same footer markup:
+`/privacy/1.20/`, `/privacy/1.21/`, `/privacy/1.22/`, `/security/1.1/`, `/tos/1.2/` and `/tos/1.3/`
+archives added since carry the same footer markup:
 
-- **Contact row, then badges** (25 pages): at 1250 and 504 px, 32.1 px above, 16 px to the
+- **Contact row, then badges** (27 pages): at 1250 and 504 px, 32.1 px above, 16 px to the
   Google Play badge on its right, and 29.6 px to the credit line below; at 320 px the row wraps,
   with 25.6 px above and 23.1 px to the Google Play badge below it.
 - **Legal block, then badges** (8 pages): at 1250 and 504 px, 28.9 px above, 16 px beside, and
