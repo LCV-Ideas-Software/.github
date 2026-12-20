@@ -3,7 +3,7 @@
   "checkpoint_id": "01MA9ZSTA9V7Y7Y943TS37ZH8Y",
   "strategy": "manual-commit",
   "branch": "claude/termos-1-3-espelho",
-  "checkpoints_count": 1,
+  "checkpoints_count": 2,
   "files_touched": [
     "CHANGELOG.md"
   ],
@@ -14,8 +14,22 @@
       "compact_transcript": "/0/transcript.jsonl",
       "content_hash": "/0/content_hash.txt",
       "prompt": ""
+    },
+    {
+      "metadata": "/1/metadata.json",
+      "transcript": "/1/full.jsonl",
+      "compact_transcript": "/1/transcript.jsonl",
+      "content_hash": "/1/content_hash.txt",
+      "prompt": "/1/prompt.txt"
     }
   ],
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 136978,
+    "cache_read_tokens": 682852,
+    "output_tokens": 1116,
+    "api_call_count": 5
+  },
   "redaction": {
     "replacements": 14,
     "layers": {

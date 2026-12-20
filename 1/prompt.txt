@@ -1,0 +1,12 @@
+# Task: check the mirror CHANGELOG for a stale section list, fix if present, push to PR #518
+
+You run inside C:\Users\lcvle\lcv-workspace\.worktrees\github-termos-1-3 (repository LCV-Ideas-Software/.github, PUBLIC, branch claude/termos-1-3-espelho, PR #518). Follow AGENTS.md/CLAUDE.md. Never use --no-verify, never force-push, never edit the PR title or body, never merge, do not open a new PR. Temporary files only in temp/. Do not delegate. Public repo: no links, names or numbers of private repositories, PRs or Linear issues.
+
+The canonical repository's CHANGELOG had a stale sentence saying the Terms 1.3 change note records the sentences that sections 6, 8 and 9 no longer carry; the note now lists more sections. Check this repository's CHANGELOG.md Unreleased entries for any sentence that lists which sections the change note covers (or otherwise no longer matches `site/tos/index.html`). If present, rewrite only that sentence to say the change note records the sentences the revision removed, without listing sections; run `npm test`; commit SSH-signed (`docs(changelog): describe the Terms 1.3 change note without listing sections`, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`); push. If nothing is stale, change nothing.
+
+Then list `entire trail finding list .github/79 --freshness any --json` and report open findings verbatim.
+
+Final answer: whether a change was needed (before→after), commit SHA if any, open findings.
+
+
+Do not delete temp/run-claude.ps1, temp/mcp.json or any temp/brief-*.md file.
