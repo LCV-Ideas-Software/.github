@@ -17,21 +17,21 @@
     }
   ],
   "token_usage": {
-    "input_tokens": 10,
-    "cache_creation_tokens": 6571,
-    "cache_read_tokens": 945262,
-    "output_tokens": 3021,
-    "api_call_count": 4
+    "input_tokens": 4,
+    "cache_creation_tokens": 1155,
+    "cache_read_tokens": 384681,
+    "output_tokens": 629,
+    "api_call_count": 2
   },
   "redaction": {
-    "replacements": 9,
+    "replacements": 11,
     "layers": {
-      "betterleaks": 4,
+      "betterleaks": 6,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 44,
+      "entropy": 46,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
