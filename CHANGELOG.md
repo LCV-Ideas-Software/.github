@@ -14,6 +14,21 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Publish terms of service 1.3, in force from 19/12/2026, and retain 1.2 at its archive URL
+  `/tos/1.2/`, which the institutional boundary test retains and the sitemap lists. This copy of
+  `site/` mirrors, byte for byte, the terms of service 1.3 release of the canonical copy published
+  at www.lcv.dev. Section 5 states that the only automatic refund is the one for an Oráculo
+  Celestial analysis that our server cannot build or deliver, through Mercado Pago on the web and
+  Google Play on Android, and that on iPhone the refund decision belongs to Apple alone; section 8
+  adds complaints and refund requests at any time through suporte@lcv.dev and a new section 8.1
+  on the seven-day withdrawal counted from the delivery of the analysis; sections 4 and 7
+  drop the export removed on 31/10/2026, section 4 describes saving the analysis PDF and the
+  immediate deletion of an expired analysis, and section 7 names the two account-deletion channels
+  and Apple's steps to remove "Iniciar sessão com a Apple". The
+  `THIRDPARTY.md` badge clear-space inventory now counts 32 site pages, 23 of them in the "contact
+  row, then badges" footer layout, with `/tos/1.2/` added; the measurements are unchanged because
+  `/tos/` changed only above its footer and the new archive carries the same footer markup as
+  `/tos/1.1/`.
 - Group eligible GitHub Actions and npm version updates, including major releases, in one weekly
   Dependabot pull request on Mondays at 05:00 Brasília time. Restore a seven-day cooldown with
   exemptions for GitHub-owned Actions and keep vulnerability-triggered security updates grouped

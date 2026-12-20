@@ -37,12 +37,13 @@
     "robots.txt": "20f45a5812e7680953fc899f56922be7c545d30c70f5658203b7c7754ea41929",
     "security/1.0/index.html": "f1a63ef0bdbcf6aabe282fc14bd6f6fe7c1c8c62e0338dd4967d2ceab1a8ae65",
     "security/index.html": "5a485c26e9c98069c4c031a877a93c6455e5c59b023ba6b9f1c1dbd5c409591e",
-    "sitemap.xml": "cd34b661761fc77e354afaf0a30dfaa50cce3a56726e1b1cc18c066925a789bb",
+    "sitemap.xml": "199e887432caa6799128ea95eb3d23dd32d9d134845ee8a6dbdb7f9f66061529",
     "sponsor/assets/mercadopago-oficial.png": "863719a51c238ef136f6ad53b9c25e3589846e06930bce6c6df5282cd4c1340f",
     "sponsor/index.html": "6c4c162d65b229788d3b2f7ba5c89b182d345c26321b6f763fce3d296ece5350",
     "styles.css": "8bfa51cf890aba696c13485b08f96a83e8a2eb5204549b9e1d24574c34ac5b05",
     "tos/1.0/index.html": "8b7b48cc0e34f07d22f735b95a65050134a25c5b62b263cc1a0009b4d8893109",
     "tos/1.1/index.html": "e525efd3908178a09c894c3e39940a5622f6da08bee860a4f1aec0b35b76de0f",
-    "tos/index.html": "402d92e36520be5a993c4e6723effae4fa2b5285b62829cf904b02135bd792ba"
+    "tos/1.2/index.html": "470a210ec5b70af6d89ae02ba81d58911e5ccbb70d45d5b6ecb3edd62bdaafdf",
+    "tos/index.html": "a3b22206575ccb3a4d3c8c99c0b4ae1b48ebaab66279b0c4b3dcdc9db0e38ccf"
   }
 }
