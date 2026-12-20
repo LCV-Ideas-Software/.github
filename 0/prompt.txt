@@ -1,0 +1,14 @@
+# Task: mirror the operator-approved review corrections into the EXISTING pull request #518
+
+You run inside C:\Users\lcvle\lcv-workspace\.worktrees\github-termos-1-3 (repository LCV-Ideas-Software/.github, PUBLIC, branch claude/termos-1-3-espelho, PR #518). Canonical content: C:\Users\lcvle\lcv-workspace\.worktrees\github-private-termos-1-3 at 747c134 (read only). Follow AGENTS.md/CLAUDE.md. Do NOT open a new pull request. Never use --no-verify, never force-push, never edit the PR title or body, never merge. Temporary files only in temp/. Do not delegate. Public repository: no links, names or numbers of private repositories, private pull requests or Linear issues.
+
+1. Copy byte-for-byte every file under `site/` that differs from the canonical checkout (expected: `site/tos/index.html`, `site/site-manifest.json`); prove `site/` is identical in both checkouts.
+2. The canonical commit also fixed its CHANGELOG entry for Terms 1.3 (it wrongly mentioned an automatic receipt confirmation and a within-7-days check, and needed the general wording, the new section 12 and the Privacy/Security revisions). Make this repository's own CHANGELOG Unreleased entries for the mirror equally accurate. If the canonical commit changed a footer-page count in THIRDPARTY.md, apply the matching count here only if this repository's inventory counts the same pages.
+3. `npm test`, `npm run format:public:check` pass.
+4. Commit SSH-signed (`docs(site): mirror the operator-approved review corrections`, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`); confirm signature and Entire-Checkpoint; `git push origin claude/termos-1-3-espelho`.
+5. Check Entire findings for this repository's change: read `entire agent-help trail finding list`, find this PR's change selector (`entire trail list --json` or `entire trail show`), and list findings with `--freshness any --json`. Report every open finding verbatim (do not resolve anything).
+
+Final answer: files copied, parity proof, checks, pushed head SHA, open findings (verbatim) or "none".
+
+
+Do not delete temp/run-claude.ps1, temp/mcp.json or any temp/brief-*.md file.
