@@ -3,7 +3,7 @@
   "checkpoint_id": "01MA9Y3YWSSQ5ZWQVVT8KNA0TX",
   "strategy": "manual-commit",
   "branch": "claude/termos-1-3-espelho",
-  "checkpoints_count": 2,
+  "checkpoints_count": 3,
   "files_touched": [
     "CHANGELOG.md",
     "THIRDPARTY.md",
@@ -29,24 +29,31 @@
       "compact_transcript": "/1/transcript.jsonl",
       "content_hash": "/1/content_hash.txt",
       "prompt": ""
+    },
+    {
+      "metadata": "/2/metadata.json",
+      "transcript": "/2/full.jsonl",
+      "compact_transcript": "/2/transcript.jsonl",
+      "content_hash": "/2/content_hash.txt",
+      "prompt": "/2/prompt.txt"
     }
   ],
   "token_usage": {
-    "input_tokens": 6,
-    "cache_creation_tokens": 2112,
-    "cache_read_tokens": 492388,
-    "output_tokens": 962,
-    "api_call_count": 3
+    "input_tokens": 30,
+    "cache_creation_tokens": 150017,
+    "cache_read_tokens": 2387378,
+    "output_tokens": 6153,
+    "api_call_count": 14
   },
   "redaction": {
-    "replacements": 18,
+    "replacements": 23,
     "layers": {
       "betterleaks": 10,
       "connection_string": 0,
       "credential_key": 0,
       "credential_value": 0,
       "credentialed_uri": 0,
-      "entropy": 120,
+      "entropy": 163,
       "key_context": 0,
       "provider_token": 0,
       "shell_stdin": 0
