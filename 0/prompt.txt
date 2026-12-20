@@ -1,0 +1,10 @@
+# Task: re-sync the mirror of the Terms of Service 1.3 — commit locally, do NOT push
+
+You run inside C:\Users\lcvle\lcv-workspace\.worktrees\github-termos-1-3 (repository LCV-Ideas-Software/.github, PUBLIC, branch claude/termos-1-3-espelho, open pull request #518). The canonical change lives in the checkout C:\Users\lcvle\lcv-workspace\.worktrees\github-private-termos-1-3 (branch claude/termos-1-3-reembolso-desistencia); read it only, never write there. Follow AGENTS.md/CLAUDE.md. Never use --no-verify. Do NOT push or touch the pull request. Temporary files only in temp/. Do not delegate.
+
+1. Copy byte-for-byte from the canonical checkout every file under `site/` that differs from this checkout (expected: `site/tos/index.html` and `site/site-manifest.json`). Then prove `site/` is identical in both checkouts (recursive byte comparison, or the repository's `scripts/site-parity-check.mjs` if it compares two local trees).
+2. If this repository has surfaces that describe the Terms content in words (CHANGELOG Unreleased entry), update only what became untrue; no links or references to private repositories or Linear (public repo).
+3. `npm ci --ignore-scripts` if node_modules is missing; `npm test`, `npm run format:public:check` must pass.
+4. Commit SSH-signed with message `docs(site): mirror the revised Terms of Service 1.3` ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (message file in temp/). Confirm signature and Entire-Checkpoint trailer.
+
+Final answer: files changed, parity proof, check results, commit SHA.
