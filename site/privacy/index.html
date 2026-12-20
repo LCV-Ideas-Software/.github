@@ -1527,9 +1527,25 @@
         atualização no pedido, o aplicativo registra no nosso servidor um
         identificador de instalação do Firebase Cloud Messaging, vinculado ao
         resumo do identificador da conta. As notificações chegam ao iPhone pelo
-        serviço de notificações da Apple e trazem apenas um texto genérico, sem
-        o conteúdo da análise. Esse identificador é removido quando a instalação
-        deixa de existir, após 30 dias sem renovação ou com a exclusão da conta.
+        serviço de notificações da Apple e levam o tipo do aviso e a referência
+        do pedido e, nos avisos de andamento, a estimativa do progresso; as que
+        aparecem na tela trazem um texto genérico, sem o conteúdo da análise.
+        Esse identificador é removido quando a instalação deixa de existir, após
+        30 dias sem renovação ou com a exclusão da conta. O fundamento desse
+        tratamento é a execução do contrato, o mesmo da verificação da compra da
+        App Store (seção 3).
+      </p>
+      <p>
+        <strong>Histórico de reembolsos.</strong> Nos produtos e serviços para
+        iOS, o nosso servidor consulta periodicamente na Apple o histórico de
+        notificações de reembolso e de reversão de reembolso das compras da App
+        Store. A consulta informa à Apple apenas o período e o tipo de
+        notificação, sem dados da conta ou da compra; a Apple devolve as
+        notificações assinadas, que o servidor confere com a biblioteca oficial
+        da Apple e registra no pedido correspondente, para que o estado da
+        compra acompanhe a decisão da Apple. O fundamento desse tratamento é a
+        execução do contrato, o mesmo da verificação da compra da App Store
+        (seção 3).
       </p>
       <h2 id="atendimento-e-relatos-de-conteudo">
         12. Atendimento e relatos de conteúdo
@@ -1800,9 +1816,12 @@
         alguns produtos e serviços para Android e nos produtos e serviços para
         iOS, os dados recebidos pelo serviço de processamento das compras únicas
         que geram análises e os registros de pedidos são tratados no Google
-        Cloud, nos Estados Unidos, conforme as seções 11 e 11.2. As
-        transferências internacionais, seus fundamentos e suas garantias estão
-        descritos na
+        Cloud, nos Estados Unidos, conforme as seções 11 e 11.2. Nos produtos e
+        serviços para iOS, as notificações chegam ao iPhone pelo serviço de
+        notificações da Apple, com o tipo do aviso e a referência do pedido, e o
+        servidor consulta na Apple o histórico de notificações de reembolso das
+        compras da App Store, conforme a seção 11.2. As transferências
+        internacionais, seus fundamentos e suas garantias estão descritos na
         <a href="#transferencias-internacionais">seção 15.1</a>.
       </p>
       <h3 id="transferencias-internacionais">
@@ -1896,6 +1915,22 @@
           para o Google Play, sediada nos Estados Unidos, na Irlanda ou em
           Singapura, conforme o local de distribuição, que os trata segundo as
           próprias regras e prazos.
+        </li>
+        <li>
+          <strong
+            >Notificações e histórico de reembolsos, nos produtos e serviços
+            para iOS.</strong
+          >
+          As notificações da seção 11.2 seguem do Firebase Cloud Messaging ao
+          serviço de notificações da Apple, que as entrega ao iPhone, com o tipo
+          do aviso e a referência do pedido e, nos avisos de andamento, a
+          estimativa do progresso, para avisar sobre a análise e o pedido. O
+          nosso servidor também consulta na Apple o histórico de notificações de
+          reembolso das compras da App Store, sem enviar dados da conta ou da
+          compra, e recebe as notificações assinadas de reembolso, para manter o
+          estado de cada pedido conforme a decisão da Apple. A Apple trata esses
+          dados segundo as suas próprias regras. O fundamento é a execução do
+          contrato, o mesmo da verificação da compra da App Store (seção 3).
         </li>
         <li>
           <strong>Diagnósticos e desempenho dos aplicativos.</strong> Os
@@ -2078,17 +2113,22 @@
         verificação da compra da App Store pelo nosso servidor, a cópia da
         biblioteca no iPhone, o botão “Pedir reembolso à Apple”, a entrada com
         uma conta Google e o vínculo de contas, a junção de bibliotecas, a
-        verificação da integridade do aplicativo e o registro para notificações.
-        A seção 13 informa que uma compra feita enquanto houver um pedido de
-        exclusão da conta pendente cancela esse pedido e que, quando o pedido de
-        exclusão é feito pelo aplicativo para iOS, o próprio aplicativo desfaz a
-        ligação feita com “Iniciar sessão com a Apple” antes de abrir o
-        formulário. As seções 15 e 15.1 passam a incluir os produtos e serviços
-        para iOS no tratamento das compras únicas que geram análises no Google
-        Cloud, nos Estados Unidos, e a seção 15.1 inclui “Iniciar sessão com a
-        Apple” ao lado do login Google e estende a verificação da integridade do
-        aplicativo aos produtos e serviços para iOS descritos na seção 11.2. As
-        demais seções não mudam. A versão 1.22 permanece arquivada.
+        verificação da integridade do aplicativo, o registro para notificações,
+        o envio das notificações ao iPhone pelo serviço de notificações da
+        Apple, com o tipo do aviso e a referência do pedido, e a consulta, pelo
+        nosso servidor, do histórico de notificações de reembolso das compras da
+        App Store. A seção 13 informa que uma compra feita enquanto houver um
+        pedido de exclusão da conta pendente cancela esse pedido e que, quando o
+        pedido de exclusão é feito pelo aplicativo para iOS, o próprio
+        aplicativo desfaz a ligação feita com “Iniciar sessão com a Apple” antes
+        de abrir o formulário. As seções 15 e 15.1 passam a incluir os produtos
+        e serviços para iOS no tratamento das compras únicas que geram análises
+        no Google Cloud, nos Estados Unidos, e a seção 15.1 inclui “Iniciar
+        sessão com a Apple” ao lado do login Google e estende a verificação da
+        integridade do aplicativo aos produtos e serviços para iOS descritos na
+        seção 11.2. As seções 15 e 15.1 também passam a descrever essas
+        notificações e essa consulta à Apple, com o fundamento de execução do
+        contrato. As demais seções não mudam. A versão 1.22 permanece arquivada.
       </p>
       <p><strong>Versões anteriores:</strong></p>
       <ul>
