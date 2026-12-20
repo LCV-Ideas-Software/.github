@@ -1,0 +1,15 @@
+# Task: re-sync and push the mirror of Terms of Service 1.3 to pull request #518
+
+You run inside C:\Users\lcvle\lcv-workspace\.worktrees\github-termos-1-3 (repository LCV-Ideas-Software/.github, PUBLIC, branch claude/termos-1-3-espelho). The canonical content (approved by the operator on 20/12/2026) is in C:\Users\lcvle\lcv-workspace\.worktrees\github-private-termos-1-3; read it only. Follow AGENTS.md/CLAUDE.md. Never use --no-verify, never force-push, never edit the PR title or body, never merge. Temporary files only in temp/. Do not delegate. This repository is public: no links, names or numbers of private repositories, private pull requests or Linear issues anywhere.
+
+1. Copy byte-for-byte from the canonical checkout every file under `site/` that differs here (expected `site/tos/index.html`, `site/site-manifest.json`), and prove `site/` is identical in both checkouts.
+2. `npm test` and `npm run format:public:check` must pass.
+3. Commit SSH-signed (`docs(site): mirror the final Terms of Service 1.3 wording`, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`); confirm signature and Entire-Checkpoint trailer.
+4. `git push origin claude/termos-1-3-espelho` (the branch also carries the earlier local commit a8e8618).
+5. Post an English PR comment (`gh pr comment 518 --body-file temp/pr-comment.md`): the branch now mirrors, byte for byte, the final Terms of Service 1.3 text approved by the operator (general wording without specific app names, in-app purchases, new section 12 on limitation of liability, no automatic receipt reply, rewritten change note), and it is merged after the canonical site change. End with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+6. Verify remote head equals local HEAD, checkpoint refs pushed, and `gh pr view 518 --json headRefOid,isDraft,mergeStateStatus`.
+
+Final answer: files copied, parity proof, checks, pushed head SHA, comment URL.
+
+
+Do not delete temp/run-claude.ps1, temp/mcp.json or any temp/brief-*.md file.
