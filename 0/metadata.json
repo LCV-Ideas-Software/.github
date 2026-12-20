@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MAA2MECBTEGRQZ6Q4V1CA75A",
+  "session_id": "fc0cd997-52b0-413b-b767-f35c37805d8b",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-20T15:55:27.9907577Z",
+  "branch": "claude/termos-1-4-espelho",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "CHANGELOG.md",
+    "THIRDPARTY.md",
+    "site/privacy/1.22/index.html",
+    "site/privacy/index.html",
+    "site/site-manifest.json",
+    "site/sitemap.xml",
+    "site/tos/1.3/index.html",
+    "site/tos/index.html",
+    "test/institutional-boundary.test.mjs"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "a5b110e0f7c9",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 154340,
+    "cache_read_tokens": 2464129,
+    "output_tokens": 7186,
+    "api_call_count": 15
+  },
+  "session_token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 154340,
+    "cache_read_tokens": 2464129,
+    "output_tokens": 7186,
+    "api_call_count": 15
+  },
+  "redaction": {
+    "replacements": 3,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 3,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
