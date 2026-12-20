@@ -42,7 +42,7 @@ presentation rule this organization applies to text meant for people
   refund a withdrawal without reason after seven days, and the defect (CDC arts. 20 and 26) and
   unfulfilled-offer (art. 35) claims that remain. The new section 12 limits liability within the
   limits the law allows, and the former section 12 becomes section 13 unchanged. The terms change
-  note lists every sentence sections 3, 4, 5, 6, 7, 8, 9 and 11 no longer carry. Privacy sections
+  note records the sentences the revision removed. Privacy sections
   11.1 and 13 name the two account-deletion channels, privacy@lcv.dev and the account-deletion form
   at www.lcv.dev, and section 13 states that this deletion does not undo the link made with
   "Iniciar sessão com a Apple". The `THIRDPARTY.md` badge clear-space inventories count 34 site
