@@ -1,0 +1,21 @@
+# Task: mirror the Terms of Service 1.3 site change into the public `.github` repository
+
+You run inside C:\Users\lcvle\lcv-workspace\.worktrees\.github-termos-1-3 (repository LCV-Ideas-Software/.github, PUBLIC, branch claude/termos-1-3-espelho, based on origin/main). Follow the repository's AGENTS.md/CLAUDE.md, including Section 5.F (governance exceptions #2 and #3) and Section 4.C Steps 1.4 to 4. Use the UltraBrain MCP to structure and check your work (record conclusions and sources, not your chain of thought). Temporary files only in this worktree's temp/. Never use --no-verify, never open a draft, never merge. Never print or write any environment-variable value. Do not delegate to other agents.
+
+## Context
+`site/` must be byte-for-byte identical in `.github-private` (canonical, publishes www.lcv.dev) and `.github` (mirror, publishes org.lcv.dev). The canonical change (Terms of Service 1.3 and the archived 1.2 page) is on the branch checked out at C:\Users\lcvle\lcv-workspace\.worktrees\.github-private-termos-1-3. Read that checkout only; never write there.
+
+## Steps
+1. Compare `site/` of the canonical checkout with `site/` here (`git diff --no-index --stat`). Before the change, the two must already be identical except for the files the canonical branch changed (`git -C <canonical> diff --name-only origin/main...HEAD -- site/`). If anything else differs, stop and report it.
+2. Copy exactly the changed `site/` files from the canonical checkout (binary-safe copy, preserving bytes and line endings). Then confirm `site/` is identical in both with the repository's own parity script (`scripts/site-parity-check.mjs`; read how it is meant to be run first) or with a recursive byte comparison.
+3. Update this repository's own surfaces that enumerate site pages, following each file's existing pattern and the canonical branch's equivalent change as reference, without widening any guard:
+   - `test/institutional-boundary.test.mjs`: add `site/tos/1.2/index.html` to the existing list of retained pages only if this repository's test enumerates them as the canonical one does (governance exception #2 forbids new assertions or new consumers);
+   - `THIRDPARTY.md` footer inventory, if it counts site pages;
+   - `CHANGELOG.md`, Unreleased section, one entry saying the site copy mirrors the Terms of Service 1.3 release.
+4. `npm ci --ignore-scripts` (caches in temp/), `npm test`, `npm run format:public:check`. All must pass.
+5. Commit SSH-signed (`git commit -S -F temp/commit-msg.txt`, Conventional Commits, e.g. `docs(site): mirror Terms of Service 1.3`), ending the message with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Confirm the signature and the Entire-Checkpoint trailer with `git log -1 --show-signature --format=fuller`.
+6. Write temp/pr-body.md in English, in the format of this repository's recent pull request bodies (`gh pr list --state merged -L 3 --json body`). This repository is PUBLIC: the body must not contain links, names or numbers of private repositories, private pull requests or Linear issues. Say that the change mirrors, byte for byte, the canonical site change of the Terms of Service 1.3 and must be merged after the canonical one; summarize what the Terms 1.3 change says (the public page text is public). End with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+7. `git push -u origin claude/termos-1-3-espelho`; `gh pr create --title "docs(site): mirror Terms of Service 1.3" --body-file temp/pr-body.md --label Claude --base main` (create the label `Claude` first if missing, with the color used in other LCV-Ideas-Software repositories). Re-read the body; if a CLI appended text, `gh pr edit --body-file temp/pr-body.md` until equal.
+8. Anti-hang handshake: `git commit --amend --no-edit -S` and `git push --force-with-lease origin claude/termos-1-3-espelho`. Verify the signature, the checkpoint ref (`git ls-remote origin "refs/entire/checkpoints/*"`) and `gh pr view --json number,url,isDraft,labels,headRefOid`.
+
+Final answer: the files changed, the parity result, each check's result, the PR number and URL, and anything you could not do.
