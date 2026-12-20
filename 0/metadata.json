@@ -1,0 +1,41 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MA8HPM678TWMJZ6R73SM6M0A",
+  "session_id": "01a26f92-4639-7413-9b5a-490456678d7c",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-20T01:40:16.5245539Z",
+  "branch": "codex/fix-weekly-dependabot",
+  "checkpoints_count": 3,
+  "save_step_count": 1,
+  "files_touched": [
+    "extensions/auditoria-diaria/.source-write.lock"
+  ],
+  "agent": "Codex",
+  "model": "gpt-6.2-sol",
+  "turn_id": "c658d8fb3b1b",
+  "compact_transcript_start": 0,
+  "session_token_usage": {
+    "input_tokens": 66409,
+    "cache_creation_tokens": 0,
+    "cache_read_tokens": 3711360,
+    "output_tokens": 36076,
+    "api_call_count": 51
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 2,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}
