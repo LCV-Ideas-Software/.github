@@ -14,6 +14,42 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Publish terms of service 1.3, in force from 19/12/2026, privacy policy 1.22 and security page
+  1.2, in force from 20/12/2026, and retain 1.2 at `/tos/1.2/`, 1.21 at `/privacy/1.21/` and 1.1 at
+  `/security/1.1/`, which the institutional boundary test retains and the sitemap lists. This copy
+  of `site/` mirrors, byte for byte, the terms, privacy and security release of the canonical copy
+  published at www.lcv.dev. The three pages stop naming specific products and speak of "produtos e
+  serviços da LCV Ideas & Software"; what applies only to some of them is stated as valid "em
+  alguns produtos e serviços", without changing the providers, regions, retention periods and legal
+  bases already described, and they drop the export feature removed on 31/10/2026. In the terms,
+  section 1 lists withdrawal among the support topics. Section 3 states that the products and
+  services are not meant for children or adolescents. Section 4 states that acquiring the apps is
+  free and that one-time in-app purchases and/or subscriptions, when they exist, are separate paid
+  services, that the purchase confirmation is sent by email by the store or the payment provider
+  while these terms stay available at www.lcv.dev/tos/ with earlier versions archived, and that an
+  expired analysis is deleted immediately, leaving only the PDF the user saved. Section 5 states
+  that the only automatic refund is the one for an analysis that our server cannot build or
+  deliver, through Mercado Pago on the web and Google Play on Android, and that on iPhone the refund
+  decision belongs to Apple alone: the app shows "Pedir reembolso à Apple" and, with the buyer's
+  consent, we inform Apple that the purchase was not delivered because of a server failure. Section
+  7 names the two account-deletion channels and states that deleting the account does not undo the
+  link made with "Iniciar sessão com a Apple". Section 8 adds complaints and refund requests at any
+  time through suporte@lcv.dev, reviewed manually outside the automatic case, points withdrawal to
+  that address, and states that a consumer request made electronically is acknowledged at once
+  through the same channel, without that acknowledgement meaning a solution or an automatic
+  approval; the new section 8.1 states, in bold, the seven-day withdrawal counted from delivery (CDC
+  art. 49), Apple-billed refunds requested through Apple and decided by Apple, no obligation to
+  refund a withdrawal without reason after seven days, and the defect (CDC arts. 20 and 26) and
+  unfulfilled-offer (art. 35) claims that remain. The new section 12 limits liability within the
+  limits the law allows, and the former section 12 becomes section 13 unchanged. The terms change
+  note records the sentences the revision removed. Privacy sections
+  11.1 and 13 name the two account-deletion channels, privacy@lcv.dev and the account-deletion form
+  at www.lcv.dev, and section 13 states that this deletion does not undo the link made with
+  "Iniciar sessão com a Apple". The `THIRDPARTY.md` badge clear-space inventories count 34 site
+  pages, 25 of them in the "contact row, then badges" footer layout, with `/tos/1.2/`,
+  `/privacy/1.21/` and `/security/1.1/` added; the measurements are unchanged because `/tos/`,
+  `/privacy/` and `/security/` changed only above their footers and the new archives carry the same
+  footer markup as `/tos/1.1/`, `/privacy/1.20/` and `/security/1.0/`.
 - Group eligible GitHub Actions and npm version updates, including major releases, in one weekly
   Dependabot pull request on Mondays at 05:00 Brasília time. Restore a seven-day cooldown with
   exemptions for GitHub-owned Actions and keep vulnerability-triggered security updates grouped

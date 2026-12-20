@@ -5,21 +5,24 @@
   </url>
   <url>
     <loc>https://www.lcv.dev/privacy/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.lcv.dev/tos/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://www.lcv.dev/security/</loc>
-    <lastmod>2026-10-30</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://www.lcv.dev/sponsor/</loc>
   </url>
   <url>
     <loc>https://www.lcv.dev/account-deletion/</loc>
+  </url>
+  <url>
+    <loc>https://www.lcv.dev/privacy/1.21/</loc>
   </url>
   <url>
     <loc>https://www.lcv.dev/privacy/1.20/</loc>
@@ -85,10 +88,16 @@
     <loc>https://www.lcv.dev/privacy/1.0/</loc>
   </url>
   <url>
+    <loc>https://www.lcv.dev/tos/1.2/</loc>
+  </url>
+  <url>
     <loc>https://www.lcv.dev/tos/1.1/</loc>
   </url>
   <url>
     <loc>https://www.lcv.dev/tos/1.0/</loc>
+  </url>
+  <url>
+    <loc>https://www.lcv.dev/security/1.1/</loc>
   </url>
   <url>
     <loc>https://www.lcv.dev/security/1.0/</loc>
