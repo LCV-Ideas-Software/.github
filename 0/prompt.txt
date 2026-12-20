@@ -1,0 +1,10 @@
+# Task: re-sync the mirror after the canonical Privacy 1.23 update, push to the EXISTING PR #520
+
+You run inside C:\Users\lcvle\lcv-workspace\.worktrees\github-legais-1-4 (repository LCV-Ideas-Software/.github, PUBLIC, branch claude/termos-1-4-espelho, PR #520). Canonical checkout (read only, current HEAD): C:\Users\lcvle\lcv-workspace\.worktrees\github-private-legais-1-4. Do NOT open a new PR. Never use --no-verify, never force-push, never edit the PR title or body, never merge. Temporary files only in temp/. Do not delegate. Public repo: no private links or references.
+
+Copy byte-for-byte every file under `site/` that differs from the canonical checkout; prove `site/` identical; `npm test`, `npm run format:public:check` pass; commit SSH-signed (`docs(site): mirror the Privacy 1.23 iOS flows update`, ending with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`); confirm signature and Entire-Checkpoint; `git push origin claude/termos-1-4-espelho`.
+
+Final answer: files copied, parity proof, checks, pushed head SHA.
+
+
+Do not delete temp/run-claude.ps1, temp/mcp.json or any temp/brief-*.md file.
