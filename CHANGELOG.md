@@ -14,6 +14,25 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Publish terms of service 1.4 and privacy policy 1.23, in force from 20/12/2026, and retain 1.3 at
+  `/tos/1.3/` and 1.22 at `/privacy/1.22/`, which the institutional boundary test retains and the
+  sitemap lists. This copy of `site/` mirrors, byte for byte, the terms and privacy release of the
+  canonical copy published at www.lcv.dev. Terms section 7 and privacy section 13 state that a
+  purchase made while an account-deletion request is pending cancels that request and that, when
+  the request is made from the iOS app, the app itself undoes the link made with "Iniciar sessão com
+  a Apple" before opening the form. Terms section 8.1 adds, to the two sentences on what applies
+  after the 7 days, the exception for purchases made through Apple, whose refund is requested from
+  and decided by Apple. Privacy sections 11.1 and 15.1 count the six months of the paid-analysis
+  library from the first delivery of the analysis; the new section 11.2 describes the paid analysis
+  in the iOS products and services: "Iniciar sessão com a Apple", the App Store purchase check by
+  our server, the library copy on the iPhone, the "Pedir reembolso à Apple" button, Google sign-in
+  and account linking, library merging, app integrity verification and notification registration.
+  Sections 15 and 15.1 extend to the iOS products and services the processing of one-time purchases
+  that generate analyses, the Apple sign-in and the app integrity verification. The `THIRDPARTY.md`
+  badge clear-space inventories count 36 site pages, 27 of them in the "contact row, then badges"
+  footer layout, with `/tos/1.3/` and `/privacy/1.22/` added; the measurements are unchanged
+  because `/tos/` and `/privacy/` changed only above their footers and the new archives carry the
+  same footer markup as `/tos/1.2/` and `/privacy/1.21/`.
 - Publish terms of service 1.3, in force from 19/12/2026, privacy policy 1.22 and security page
   1.2, in force from 20/12/2026, and retain 1.2 at `/tos/1.2/`, 1.21 at `/privacy/1.21/` and 1.1 at
   `/security/1.1/`, which the institutional boundary test retains and the sitemap lists. This copy
