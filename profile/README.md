@@ -42,7 +42,7 @@ location: Brazil
 model: single-operator studio, multi-agent engineering
 surface:
   public_repositories: 1
-  live_products: 4 web apps + 3 Android apps in production + 1 iOS app on the App Store + 2 operator services + 1 developer tool
+  live_products: 4 web apps + 3 Android apps in production + 1 iOS app on the App Store + 3 operator services + 1 developer tool
   android_portfolio: 3 apps published in Google Play production
   ios_portfolio: 3 native editions, one at a time; Calculadora on the App Store since 30 November 2026, Maestro AI and Oráculo Celestial next
 stack:
