@@ -1,0 +1,17 @@
+<pasted_content id="9008">
+> Desinstalar o UltraBrain deste computador? Ele continua instalado e registrado no Claude, no Codex, no Gemini, no Antigravity e no Copilot, e havia 7 processos dele ou do cross-review abertos. Se ficar, os agentes ainda podem chamar uma ferramenta sem manutenção. Se sair, as sessões abertas perdem a ferramenta na hora. Recomendo remover, porque você já o aposentou.
+</pasted_content id="9008">
+
+Sim ,desinstale e remova a configuração dele dos agentes.
+
+<pasted_content id="9008">
+> Corrigir as cópias do AGENTS.md nos 20 repositórios ativos? Corrigi só o texto principal. Um agente que abra o calculadora-app, por exemplo, ainda lê a ordem de usar as duas ferramentas. Corrigir exige um PR por repositório, ou seja, 20 mesclagens suas. Recomendo fazer, aproveitando para levar também a regra do Dependabot de 13/12, que as cópias ainda não têm.
+</pasted_content id="9008">
+
+Por enquanto, não.
+
+<pasted_content id="9008">
+> Apagar os três dados de Pix do cofre da Cloudflare? PIX_KEY, PIX_NAME e PIX_CITY não são usados por nenhum serviço da Cloudflare e parecem sobra das doações. Recomendo apagar, se você não os usa em outro lugar.
+</pasted_content id="9008">
+
+Sim.
