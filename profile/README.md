@@ -273,16 +273,6 @@ The source repositories for these three services are **private**. Access to the 
 | -------------------------------------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **maestro-app** (private repository)       | [maestro-app.lcv.dev](https://maestro-app.lcv.dev)       | _Maestro Editorial AI_ — portable Windows editorial workbench (Tauri 2 + React 19) supporting nine providers: OpenAI (Codex), Anthropic (Claude), Google (Gemini), DeepSeek, xAI (Grok), Perplexity, Moonshot (Kimi), Z.ai (GLM) and Alibaba Cloud (Qwen). Sessions, editorial artifacts, and NDJSON diagnostics remain local; configuration can optionally use Cloudflare D1 and Secrets Store.                                                                  |
 
-### 🗄️ Retired projects
-
-These projects were retired on 25/12/2026 (25 December 2026) and their repositories are archived. They receive no further updates, security fixes or maintenance.
-
-- **cross-review** — MCP server for multi-model review. The npm package `@lcv-ideas-software/cross-review` is deprecated. Notice: [cross-review.lcv.dev](https://cross-review.lcv.dev).
-- **ultrabrain-mcp** — local MCP reasoning gate. The npm package `@lcv-ideas-software/ultrabrain-mcp` is deprecated. Notice: [ultrabrain-mcp.lcv.dev](https://ultrabrain-mcp.lcv.dev).
-- **sponsor-motor** — payment service of the former sponsor page, replaced by GitHub Sponsors. Notice: [sponsor-motor.lcv.dev](https://sponsor-motor.lcv.dev).
-- **calculadora-app** — web edition of _Calculadora Financeira_. The Android and iOS apps remain published. Notice: [calculadora-app.lcv.dev](https://calculadora-app.lcv.dev).
-- **oraculo-financeiro** — dashboard for inflation-indexed fixed income, unrelated to _Oráculo Celestial_. Notice: [oraculo-financeiro-app.lcv.dev](https://oraculo-financeiro-app.lcv.dev).
-
 ### 📱 Android portfolio
 
 Native Android editions of the products — Kotlin and Jetpack Compose, not web wrappers. As of 25 December 2026, Calculadora Financeira v1.0.18, Maestro AI v1.2.4 and Oráculo Celestial v1.1.1 are published in Google Play production; Oráculo Celestial ships native natal charts, PDF export and the paid AI analysis flow.
@@ -348,7 +338,7 @@ Mobile       Kotlin + Jetpack Compose (Android) · Swift + SwiftUI (iOS)
 
 ## ⚖️ Licensing
 
-Repository visibility and license terms are separate. The private source repositories `admin-app` and `mtasts-motor` remain listed under their existing licenses; their GitHub contents require authorized access. The archived repositories keep the license declared in each of them.
+Repository visibility and license terms are separate. The private source repositories `admin-app` and `mtasts-motor` remain listed under their existing licenses; their GitHub contents require authorized access.
 
 | License                                                         | Software repositories                                                                                                                                                                                  |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
