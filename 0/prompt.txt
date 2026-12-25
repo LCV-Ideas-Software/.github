@@ -1,0 +1,15 @@
+Preste muita atenção no que eu vou te instruir:
+
+Hoje, vamosa ponsentar três repositórios.
+
+1) cross-review;
+2) sponsor-motor;
+3) ultrabrain-mcp.
+
+1 e 3 publicam pacotes NPM, então é preciso informar ao NPM que ambos estão deprecados, arquivados e não receberão mais atualizações nem manutenção.
+
+2 é usado apenas nas páginas sponsor da org LCV Ideas & Software. Nunca recebemos nenhum centavo de doações através dessas páginas. Em um futuro próximo, vamos substituir tudo pelo GitHub Sponsor.
+
+Os três repositórios devem ser arquivados no GitHub e a pasta local em lcv-workspace deve ser excluída. Os três repositóriosd evem revceber um último PR com atualização das documentações e superfícies informando o encerramento. As GitHub Pages dos três devem ser atualizadas informando que nesta data os repositórios foram arquivados e deprecados.
+
+Compreendeu?
