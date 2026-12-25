@@ -14,6 +14,10 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- State that the three apps are published on Google Play and on the App Store, with their versions of
+  25/12/2026, in the organization profile and on the home page (`site/` mirrored from
+  `.github-private`). The profile also names the three AI providers of the paid Oráculo Celestial
+  analysis (it listed seven) and every repository that runs CodeQL in its own CI workflow (LCV-967).
 - Correct the active inventory to 16 private repositories. The former count did not include
   `astrologo-server`, now listed in the organization profile and its licensing table (LCV-967).
 - Mirror the removal of the sponsor page (`site/sponsor/`) from `.github-private`, by the operator
