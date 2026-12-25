@@ -15,7 +15,7 @@ presentation rule this organization applies to text meant for people
 ## Unreleased
 
 - Correct the active inventory to 16 private repositories. The former count did not include
-  `astrologo-server` (LCV-967).
+  `astrologo-server`, now listed in the organization profile and its licensing table (LCV-967).
 - Mirror the removal of the sponsor page (`site/sponsor/`) from `.github-private`, by the operator
   decision of 25/12/2026. GitHub Sponsors (`github.com/sponsors/lcv-ideas-software`) becomes the only
   sponsorship channel: every "Apoiar" link of the site points there, and `site/sponsor/index.html`
