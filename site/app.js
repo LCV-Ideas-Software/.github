@@ -14,8 +14,6 @@
     [[K, "produtos"], [P, ":"]],
     [[P, "  - "], [T, "Reflexos da Alma"], [P, " "], [A, "→"], [S, " blog público + AI "], [P, "["], [T, "Live"], [P, "]"]],
     [[P, "  - "], [T, "Oráculo Celestial"], [P, " "], [A, "→"], [S, " mapas astrais + AI "], [P, "["], [T, "Live"], [P, "]"]],
-    [[P, "  - "], [T, "Calculadora"], [P, " "], [A, "→"], [S, " câmbio internacional "], [P, "["], [T, "Live"], [P, "]"]],
-    [[P, "  - "], [T, "Oráculo Financeiro"], [P, " "], [A, "→"], [S, " renda fixa IPCA+ "], [P, "["], [T, "Live"], [P, "]"]],
     [[P, "  - "], [T, "Maestro"], [P, " "], [A, "→"], [S, " bancada editorial "], [P, "["], [T, "Shipping"], [P, "]"]],
     [[P, "  - "], [T, "Apps Android"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "Google Play"], [P, "]"]],
     [[P, "  - "], [T, "Apps iOS"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "App Store"], [P, "]"]],
