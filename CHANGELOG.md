@@ -4,7 +4,7 @@ Notable changes to this repository are recorded here **from 11/08/2026 onward**.
 summarized in this file; see [Earlier history](#earlier-history) for where it is verifiable.
 
 This repository is **not versioned**: it publishes the organization profile, the static organization
-site, the sponsor page, and shared community-health defaults. It does not publish packages or a
+site, and shared community-health defaults. It does not publish packages or a
 numbered application artifact. Entries are grouped by date rather than semantic version.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) as far as it applies to
@@ -14,6 +14,15 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Mirror the removal of the sponsor page (`site/sponsor/`) from `.github-private`, by the operator
+  decision of 25/12/2026. GitHub Sponsors (`github.com/sponsors/lcv-ideas-software`) becomes the only
+  sponsorship channel: every "Apoiar" link of the site points there, and `site/sponsor/index.html`
+  only forwards the former address there, on both Cloudflare Pages and GitHub Pages. The archived
+  legal pages change only in that link; their text is unchanged (LCV-967).
+- Remove `cross-review`, `sponsor-motor` and `ultrabrain-mcp`, retired and archived on 25/12/2026, from
+  the home page, the active inventory and the licensing table, and list them as retired projects in
+  the organization profile (LCV-967).
+- Track the `.jscpd.json` configuration.
 - Publish terms of service 1.4 and privacy policy 1.23, in force from 20/12/2026, and retain 1.3 at
   `/tos/1.3/` and 1.22 at `/privacy/1.22/`, which the institutional boundary test retains and the
   sitemap lists. This copy of `site/` mirrors, byte for byte, the terms and privacy release of the

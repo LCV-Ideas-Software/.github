@@ -51,7 +51,6 @@ const retainedPublicPaths = [
   "site/robots.txt",
   "scripts/site-manifest.mjs",
   "scripts/site-parity-check.mjs",
-  "site/sponsor/index.html",
   "site/privacy/index.html",
   "site/privacy/1.0/index.html",
   "site/privacy/1.1/index.html",
@@ -83,6 +82,7 @@ const retainedPublicPaths = [
   "site/tos/1.3/index.html",
   "site/security/index.html",
   "site/account-deletion/index.html",
+  "site/sponsor/index.html",
   "site/security/1.0/index.html",
   "site/security/1.1/index.html",
   "CHANGELOG.md",
@@ -144,7 +144,7 @@ test("published pages retain inventoried tracking except the private-data form",
   );
   for (const page of pages) {
     const html = readFileSync(join(repositoryRoot, page), "utf8");
-    if (page === "site/account-deletion/index.html") {
+    if (["site/account-deletion/index.html", "site/sponsor/index.html"].includes(page)) {
       for (const tracking of [
         "googletagmanager.com",
         "google-analytics.com",
@@ -157,7 +157,7 @@ test("published pages retain inventoried tracking except the private-data form",
         assert.equal(
           html.includes(tracking),
           false,
-          `${page} must not expose personal data to tracking`,
+          `${page} must not load tracking`,
         );
       }
     } else {

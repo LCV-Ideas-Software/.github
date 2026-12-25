@@ -1,0 +1,51 @@
+{
+  "threshold": 0,
+  "failOnEmpty": true,
+  "minTokens": 30,
+  "minLines": 4,
+  "mode": "weak",
+  "ignoreIdentifiers": true,
+  "ignoreLiterals": true,
+  "ignoreAnnotations": true,
+  "maxGapLines": 3,
+  "similarity": 0.75,
+  "minNodes": 15,
+  "crossFormats": [
+    ["javascript", "jsx", "typescript", "tsx"],
+    ["css", "scss"]
+  ],
+  "semantic": {
+    "enabled": true,
+    "scope": "all",
+    "model": "CodeRankEmbed",
+    "threshold": 0.4125,
+    "sameThreshold": 0.6375,
+    "cache": true
+  },
+  "deadCode": {
+    "enabled": false,
+    "categories": [
+      "unused-file",
+      "unused-export",
+      "unused-symbol",
+      "unused-import"
+    ],
+    "minConfidence": 60,
+    "threshold": 0
+  },
+  "ignore": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/.next/**",
+    "**/__snapshots__/**",
+    "**/*.min.js",
+    "**/*.d.ts"
+  ],
+  "ignorePattern": [
+    "(?s)\\A/\\*.*?\\*/"
+  ],
+  "reporters": ["console", "ai", "html"],
+  "output": "report"
+}

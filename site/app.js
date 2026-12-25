@@ -16,8 +16,6 @@
     [[P, "  - "], [T, "Oráculo Celestial"], [P, " "], [A, "→"], [S, " mapas astrais + AI "], [P, "["], [T, "Live"], [P, "]"]],
     [[P, "  - "], [T, "Calculadora"], [P, " "], [A, "→"], [S, " câmbio internacional "], [P, "["], [T, "Live"], [P, "]"]],
     [[P, "  - "], [T, "Oráculo Financeiro"], [P, " "], [A, "→"], [S, " renda fixa IPCA+ "], [P, "["], [T, "Live"], [P, "]"]],
-    [[P, "  - "], [T, "cross-review"], [P, " "], [A, "→"], [S, " revisão por 6 AIs "], [P, "["], [T, "npm"], [P, "]"]],
-    [[P, "  - "], [T, "Ultrabrain MCP"], [P, " "], [A, "→"], [S, " raciocínio estruturado "], [P, "["], [T, "npm"], [P, "]"]],
     [[P, "  - "], [T, "Maestro"], [P, " "], [A, "→"], [S, " bancada editorial "], [P, "["], [T, "Shipping"], [P, "]"]],
     [[P, "  - "], [T, "Apps Android"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "Google Play"], [P, "]"]],
     [[P, "  - "], [T, "Apps iOS"], [P, " "], [A, "→"], [S, " Calculadora; Maestro e Oráculo a seguir "], [P, "["], [T, "App Store"], [P, "]"]],
