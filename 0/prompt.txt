@@ -1,0 +1,58 @@
+<pasted_content id="9008">
+> Quer trocar o aviso do npm? Hoje quem instala vê a frase padrão "Package no longer supported". O arquivamento e o fim da manutenção só aparecem na página de cada pacote. Recomendo trocar, porque você pediu que o npm informasse isso. Para isso, rode npm login no PowerShell e me avise; eu faço o resto.
+</pasted_content id="9008">
+
+<pasted_content id="9008">
+PS C:\Users\lcvle\lcv-workspace> npm login
+npm notice Log in on https://registry.npmjs.org/
+npm notice npm tokens that bypass 2FA are being restricted for account changes and direct publishing. Learn how to prepare: https://gh.io/npm-gat-bypass2fa-deprecation
+Login at:
+https://www.npmjs.com/login?next=/login/cli/98a1cd57-6f32-4d88-95f0-c05f298bbba2
+Press ENTER to open in the browser...
+npm error code EPERM
+npm error syscall open
+npm error path C:\Users\lcvle\.npmrc
+npm error errno -4048
+npm error Error: EPERM: operation not permitted, open 'C:\Users\lcvle\.npmrc'
+npm error     at writeFile (node:internal/fs/promises:2240:7)
+npm error     at async Config.save (C:\npm-global\node_modules\npm\node_modules\@npmcli\config\lib\index.js:894:5)
+npm error     at async Login.exec (C:\npm-global\node_modules\npm\lib\commands\login.js:44:5)
+npm error     at async Npm.exec (C:\npm-global\node_modules\npm\lib\npm.js:194:9)
+npm error     at async module.exports (C:\npm-global\node_modules\npm\lib\cli\entry.js:67:5) {
+npm error   errno: -4048,
+npm error   code: 'EPERM',
+npm error   syscall: 'open',
+npm error   path: 'C:\\Users\\lcvle\\.npmrc'
+npm error }
+npm error
+npm error The operation was rejected by your operating system.
+npm error It's possible that the file was already in use (by a text editor or antivirus), or that you lack permissions to access it.
+npm error
+npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator.
+npm error A complete log of this run can be found in: C:\Users\lcvle\AppData\Local\npm-cache\_logs\2026-12-25T16_39_42_154Z-debug-0.log
+PS C:\Users\lcvle\lcv-workspace>
+</pasted_content id="9008">
+
+<pasted_content id="9008">
+> Posso apagar os três segredos do Mercado Pago que ficaram no cofre da Cloudflare? São mp-access-token, mercadopago-webhook-secret e mercadopago-public-key. Nenhum outro serviço da Cloudflare os usa, mas não verifiquei se o Oráculo Celestial usa a mesma credencial por outro caminho. Recomendo apagar só depois dessa conferência, que eu faço se você autorizar.
+</pasted_content id="9008">
+
+Sim.
+
+<pasted_content id="9008">
+> Entire: a documentação não diz o que acontece com o histórico de sessões dos repositórios retirados.
+</pasted_content id="9008">
+
+Eu mesmo resolvo.
+
+<pasted_content id="9008">
+> AGENTS.md: ainda cita cross-review e UltraBrain, e só você edita esse texto. O UltraBrain instalado nesta máquina não receberá mais atualizações.
+</pasted_content id="9008">
+
+Faça o ajuste cirúrgico.
+
+<pasted_content id="9008">
+> Perfis da organização: ainda há textos antigos sobre o Oráculo, como "sem código" para o app de iPhone. Deixei uma sessão sugerida para corrigir.
+</pasted_content id="9008">
+
+Atualize.
