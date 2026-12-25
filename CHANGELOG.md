@@ -14,6 +14,10 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Record the retirement of `calculadora-app` and `oraculo-financeiro`, archived on 25/12/2026: their
+  cards, addresses and counts leave the home page (`site/` mirrored from `.github-private`) and the
+  organization profile, which lists both under the retired projects. The active inventory goes from
+  16 to 14 private repositories (LCV-970).
 - State that the three apps are published on Google Play and on the App Store, with their versions of
   25/12/2026, in the organization profile and on the home page (`site/` mirrored from
   `.github-private`). The profile also names the three AI providers of the paid Oráculo Celestial
