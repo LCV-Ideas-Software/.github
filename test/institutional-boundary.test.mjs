@@ -51,7 +51,7 @@ const retainedPublicPaths = [
   "site/robots.txt",
   "scripts/site-manifest.mjs",
   "scripts/site-parity-check.mjs",
-  "site/sponsor/index.html",
+  "site/_redirects",
   "site/privacy/index.html",
   "site/privacy/1.0/index.html",
   "site/privacy/1.1/index.html",

@@ -198,7 +198,7 @@ img { max-width: 100%; }
 }
 
 .hero__stats {
-  display: grid; grid-template-columns: repeat(4, auto);
+  display: grid; grid-template-columns: repeat(3, auto);
   gap: 1.1rem clamp(1.3rem, 3vw, 2.4rem); margin-top: 2.2rem; width: fit-content;
 }
 @media (max-width: 560px) { .hero__stats { grid-template-columns: repeat(2, auto); } }

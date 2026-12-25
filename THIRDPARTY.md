@@ -148,28 +148,6 @@ of the explicitly permitted colors and the highest-contrast option on their
 dark backgrounds. The path geometry, proportions and aspect ratio are the
 official asset; no gradient, shadow, distortion or other effect is applied.
 
-## Externally hosted scripts — `site/sponsor/index.html`
-
-The sponsor page loads official Mercado Pago browser scripts directly from Mercado Pago's own
-origin. Neither is **vendored** into this repository, neither carries a version pin addressable from
-here, and both are governed by Mercado Pago's terms rather than by an open-source license.
-
-The two are not interchangeable and are not equally required. `MercadoPago.js V2` is the SDK that
-builds the Card Payment Brick secure fields and, as a side effect of constructing
-`new MercadoPago(publicKey, ...)`, sets `window.MP_DEVICE_SESSION_ID` automatically. `security.js`
-is loaded with `output="deviceId"` and only populates `window.deviceId`, which the page uses as the
-**fallback** device identifier — the precedence is explicit at `site/sponsor/index.html:1380-1382`,
-where `window.MP_DEVICE_SESSION_ID` wins and the manual value is used only when it is absent.
-
-| Component                  | Version               | License                    | Scope   | Source                                     |
-| -------------------------- | --------------------- | -------------------------- | ------- | ------------------------------------------ |
-| MercadoPago.js V2          | v2 endpoint, unpinned | Proprietary — Mercado Pago | runtime | https://sdk.mercadopago.com/js/v2          |
-| Mercado Pago `security.js` | v2 endpoint, unpinned | Proprietary — Mercado Pago | runtime | https://www.mercadopago.com/v2/security.js |
-
-What is verifiable here is the shape of the integration, not a justification for it: both scripts
-are fetched at runtime from unversioned provider endpoints, so neither carries a version this
-repository can pin, and neither is vendored.
-
 ## Externally hosted script — Google tag (`gtag.js`) on every page except `site/account-deletion/index.html`
 
 Every `index.html` under `site/`, except `site/account-deletion/index.html`, carries the official Google tag snippet at the top of its
@@ -208,70 +186,6 @@ Google's terms rather than by an open-source license (LCV-452).
 | Google Tag Manager `gtm.js`   | live endpoint, unpinned | Proprietary — Google | runtime, every page except `site/account-deletion/index.html` | https://www.googletagmanager.com/gtm.js?id=GTM-5W9M8KRM      |
 | Google Tag Manager `noscript` | live endpoint, unpinned | Proprietary — Google | no-JavaScript, every page except `site/account-deletion/index.html` | https://www.googletagmanager.com/ns.html?id=GTM-5W9M8KRM     |
 
-## Vendored brand asset — `site/sponsor/assets/mercadopago-oficial.png`
-
-This is a trademark surface, not a software-license surface. The file carries no open-source
-license, and the absence of one is not a defect to be repaired by attaching a license: its use is
-governed by the mark owner's own brand terms, recorded below.
-
-| Component         | Variant                                 | Terms                                                                                    | Scope                     | Immutable source                                                                                        |
-| ----------------- | --------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Mercado Pago logo | `MP_RGB_HANDSHAKE_color_horizontal.png` | Proprietary — Mercado Pago brand terms, _Versión Marzo 2025_, shipped inside the package | published on sponsor page | https://http2.mlstatic.com/storage/pog-cm-admin/calm-assets/Logos%20Mercado%20Pago%202025--fb6f16c9.zip |
-
-### Provenance is proven, not asserted
-
-The committed file is byte-identical to the file of the same name inside the official package:
-
-- committed file: SHA-256 `863719a51c238ef136f6ad53b9c25e3589846e06930bce6c6df5282cd4c1340f`, 35,745 bytes, 1049×426
-- official package: SHA-256 `bc096531b45de70a4e005bbff5183fb2a5b46a1aca6966c7be1610e5461c71b1`, retrieved 30 August 2026 from the brand page https://www.mercadopago.com.br/mp/logo-oficial
-- matching path inside the package: `Logos Mercado Pago 2025/Uso digital - RGB/PNGs/MP_RGB_HANDSHAKE_color_horizontal.png`
-
-The horizontal colour variant is the one the brand page designates as the primary version and
-recommends for most cases.
-
-### Basis for use
-
-The brand page is Mercado Pago's own official distribution point for the mark and states that the
-materials are supplied so that the logo can be used correctly on third-party sites and
-communications. The package's own terms sheet restricts the RGB folder to digital use and names web
-pages among the intended cases.
-
-Use here is descriptive. The logo identifies the payment processor that actually processes the
-contribution; it links to `https://www.mercadopago.com.br`; and its `title` and `aria-label` both
-read _Pagamento processado por Mercado Pago_. No sponsorship, endorsement, partnership, or
-affiliation is implied or claimed.
-
-### Compliance with the published rules, verified at this SHA
-
-| Rule                                                                  | Source              | State at this SHA                                               |
-| --------------------------------------------------------------------- | ------------------- | --------------------------------------------------------------- |
-| RGB assets are for digital use, web pages included                    | package terms sheet | rendered by `site/sponsor/index.html`                           |
-| PNG may be used at the supplied size or smaller, never enlarged       | package terms sheet | supplied 1049×426, rendered 69×28                               |
-| Do not condense, stretch, or deform; keep the iso-to-logo proportion  | brand page          | 1049 ÷ 426 = 2.4624; 69 ÷ 28 = 2.4643                           |
-| Do not alter colours or typography, and apply no shadows or effects   | brand page          | file byte-identical, and `.mp-logo` carries no shadow or effect |
-| Colour versions may be placed on a white background                   | brand page          | `.mp-logo` sets `background: #ffffff`, fully opaque             |
-| Never on institutional cyan, institutional blue, or non-brand colours | brand page          | the opaque badge is the only surface behind the mark            |
-
-Byte identity settles the stored artwork, not what the browser paints. The last three rows are
-therefore evidenced from the page's own rules rather than from the file digest: `.mp-logo` applies
-no `box-shadow`, `filter`, `opacity`, or other effect, and its background is fully opaque, so the
-dark panel gradient behind the panel never shows through under the mark.
-
-The asset is vendored rather than hot-linked because Mercado Pago's CDN answers HTTP 403 to
-requests for it from outside its own properties, so the published page cannot reference it
-remotely.
-
-### One published rule could not be checked
-
-The brand page describes a minimum size and a maximum reduction, but presents both only as a
-figure. On 30 August 2026 that figure's URL served the same image as the logo-versions figure —
-confirmed by downloading both at two resolutions and comparing digests, which matched. No numeric
-minimum is therefore published at the official source. The binding rule from the package's own
-terms sheet, which states no minimum and forbids only enlargement, is satisfied.
-
-Copyright © 2026 Mercado Pago Instituição de Pagamento Ltda., CNPJ 10.573.521/0001-91. The mark
-belongs to its owner; nothing in this repository transfers, licenses, or sublicenses it.
-
 ## Vendored brand asset — `profile/assets/google-play-oficial.png` and `site/assets/google-play-oficial.png`
 
 This is a trademark surface, not a software-license surface. The file carries no open-source
@@ -307,12 +221,12 @@ partnership, or affiliation is implied or claimed.
 | Digital badge height must be at least 28 px                     | Partner Marketing Hub | rendered at `height="56"` on every surface that carries it                            |
 | Do not change the badge colour                                  | Partner Marketing Hub | file byte-identical; no `filter`, `opacity`, or colour rule applies to it             |
 | Do not remove, rearrange, or otherwise adjust the badge         | Partner Marketing Hub | file byte-identical; scaling is uniform, `width: auto` against the fixed height       |
-| Clear space of at least one quarter of the badge height (14 px) | Partner Marketing Hub | measured on each of the three footer layouts below, at 1250, 504 and 320 px: 16 px beside the App Store badge, 22.4–25.6 px above, or 21.4–23.1 px above to the App Store badge when the row wraps, and 21.4–23.1 px to the credit line below |
+| Clear space of at least one quarter of the badge height (14 px) | Partner Marketing Hub | measured on each of the two footer layouts below, at 1250, 504 and 320 px: 16 px beside the App Store badge, 22.4–25.6 px above, or 23.1 px above to the App Store badge when the row wraps, and 23.1 px to the credit line below |
 | Always use current artwork from Partner Marketing Hub           | Partner Marketing Hub | downloaded 16 September 2026; digest recorded above                                   |
 
 Byte identity settles the stored artwork, not what the browser paints. The colour and clear-space
-rows are therefore evidenced from the pages' own rules: `.footer__store` and `.footer-store` carry
-only margin, flex layout and sizing. They lay the two store badges out as one centred row that
+rows are therefore evidenced from the pages' own rules: `.footer__store` carries
+only margin, flex layout and sizing. It lays the two store badges out as one centred row that
 wraps on narrow screens, with a 16 px gap and the App Store badge first, and the trademark credit
 line follows the row. The clear space was measured in headless Edge 158 on 30 November 2026, at
 1250, 504 and 320 px wide, from the rendered 144.7 × 56 px box, whose opaque badge is the middle
@@ -328,7 +242,8 @@ matched, and both repositories committed the same `site/site-manifest.json` (SHA
 then, `/privacy/`, `/security/` and `/tos/` changed only above their footers, and each page added
 carries the same footer markup as an existing archive: `/privacy/1.20/`, `/privacy/1.21/` and
 `/privacy/1.22/` as `/privacy/1.19/`, `/security/1.1/` as `/security/1.0/`, and `/tos/1.2/` and
-`/tos/1.3/` as `/tos/1.1/`. The 36 site pages fall into three footer layouts:
+`/tos/1.3/` as `/tos/1.1/`. On 25 December 2026 the sponsorship link of every page changed only its
+address, not its text. The 35 site pages fall into two footer layouts:
 
 - **Contact row, then badges** — 27 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
   `/privacy/1.8/` to `/privacy/1.22/`, `/security/`, `/security/1.0/`, `/security/1.1/`, `/tos/`,
@@ -339,9 +254,6 @@ carries the same footer markup as an existing archive: `/privacy/1.20/`, `/priva
   `/privacy/1.7/`. Measured on `/privacy/1.0/` and `/privacy/1.4/`: at 1250 and 504 px, 22.4 px
   above and 16 px beside; at 320 px, 23.1 px below the App Store badge; at every width, 23.1 px to
   the credit line.
-- **Address text, then `.footer-store`** — 1 page: `/sponsor/`. Measured: at 1250 and 504 px,
-  22.4 px above and 16 px beside; at 320 px, 21.4 px below the App Store badge; at every width,
-  21.4 px to the credit line.
 
 Every measurement exceeds the 14 px minimum. Measured from the opaque badge instead of the box,
 each vertical figure grows by 6.5 px. On the two Markdown surfaces (`profile/README.md` and
@@ -415,13 +327,13 @@ No sponsorship, endorsement, partnership, or affiliation is implied or claimed.
 | With badges of other app platforms, use the preferred black badge                                                          | Marketing Guidelines, badges             | black variant on every surface                                                                                                                                                                                                    |
 | Place the App Store badge first in the lineup                                                                              | Marketing Guidelines, badges             | first in source order on every surface; rendered left of the Google Play badge, or above it when the row wraps, on every page and width measured                                                                                  |
 | Minimum height 40 px onscreen                                                                                              | Marketing Guidelines, badges             | 43 × 128.6 px on the site; 42.8 × 128 px on the organization profile and this README                                                                                                                                              |
-| Minimum clear space of one quarter of the badge height (10.75 px), with nothing inside it                                  | Marketing Guidelines, badges             | at least 16 px on every side measured, on each of the three footer layouts below                                                                                                                                                  |
+| Minimum clear space of one quarter of the badge height (10.75 px), with nothing inside it                                  | Marketing Guidelines, badges             | at least 16 px on every side measured, on each of the two footer layouts below                                                                                                                                                    |
 | Never modify, angle, or animate the badge                                                                                  | Marketing Guidelines, badges             | file byte-identical; scaling is uniform: on the site, `width: auto` against the fixed height, and on the Markdown surfaces only `width` is set, so the height follows the artwork's ratio; on the site, no `transform`, `filter`, `opacity`, `animation`, or `transition` applies to it or its ancestors, and hovering its link repaints no pixel of it |
 | Credit Apple and the Apple logo as trademarks and App Store as a service mark ("App Store is a service mark of Apple Inc."), once, where legal notification is given; the notice may be translated, the marks not ("The service mark App Store always appears in English.") | Marketing Guidelines, Legal Requirements; the two quoted sentences as published at `https://developer.apple.com/app-store/marketing/guidelines/`, fetched 30 November 2026 | each site page carries the credit line in Portuguese, with _Apple_ and _App Store_ in English, in its legal footer directly below the badges, where _são marcas_ covers trademarks and service marks alike; the organization profile and this README carry it in English after their badges, crediting Apple and the Apple logo as trademarks and App Store as a service mark of Apple Inc. |
 
 Byte identity settles the stored artwork, not what the browser paints. The rows on position, size,
 clear space, and effects are therefore evidenced from the pages' own rules and from rendering:
-`.footer__store img[src$="app-store-oficial.svg"]` and its `/sponsor/` counterpart set only
+`.footer__store img[src$="app-store-oficial.svg"]` sets only
 `height: 43px`, against `height: 56px` for the Google Play badge, so the two opaque badges have the
 same height (43 px and 43.0 px) and the flex row centres them on the same line. The clear space was
 measured in headless Edge 158 on 30 November 2026, at 1250, 504 and 320 px wide, from the rendered
@@ -438,13 +350,9 @@ archives added since carry the same footer markup:
   with 25.6 px above and 23.1 px to the Google Play badge below it.
 - **Legal block, then badges** (8 pages): at 1250 and 504 px, 28.9 px above, 16 px beside, and
   29.6 px to the credit line; at 320 px, 22.4 px above and 23.1 px to the Google Play badge below.
-- **Address text, then `.footer-store`** (`/sponsor/`): at 1250 and 504 px, 28.9 px above, 16 px
-  beside, and 27.9 px to the credit line; at 320 px, 22.4 px above and 21.4 px to the Google Play
-  badge below.
 
 On the left, the badge is bounded only by the remaining width of the footer. The credit line ends
-39.6 to 40.5 px before the end of the page on the first two layouts and 79.8 to 80.1 px before it on
-`/sponsor/`.
+39.6 to 40.5 px before the end of the page.
 
 The two Markdown surfaces (`profile/README.md` and `README.md`) carry the same markup. The image
 carries `width="128"` without a height. GitHub's Markdown API (`POST /markdown`, `gfm` mode, called
