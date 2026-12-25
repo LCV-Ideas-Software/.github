@@ -1,7 +1,6 @@
 {
   "files": {
     "_headers": "8642f55718287cefba380dbb061d64b612672ffa75f97db4bc822c25d159aed3",
-    "_redirects": "3349d9b341161e7f6c2fba79490ccf292bd6e4b22b835722a6c4b1c77c1eb003",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     ".well-known/com.apple.remotemanagement": "9b4896bfb2db2e96c012cedf374c9ecea4575dfc89707d2978275320deebde6a",
     "404.html": "335004623c68169871a53cdc1c5b94b2028070a08f3ad43a9d6fe5a2627ddce3",
@@ -42,6 +41,7 @@
     "security/1.1/index.html": "b830818b0e2bdfffe6ae5e2c5ee775c43b1ff39d554a20259fcf7167c407b3af",
     "security/index.html": "bad0916e5378a477ef69891f85b8723ad4cf06316562e76b6b4707fa187e3caf",
     "sitemap.xml": "7eeca89054927cf1d93d470b7d74c250b61bdb2b17467abe403c03d855bbc6e7",
+    "sponsor/index.html": "4341f9396bfd88fcb9e075f59da43c7d615a56747a19c74dd85f3d5ef6f0409d",
     "styles.css": "5e739346aba4b2c04d3c3fc3aa9cb718f074186fc0d6fad31aad9af5b03f894a",
     "tos/1.0/index.html": "2aad0ee8b9c06afda98cf60bc963155c7f01311c74b3bce717405cb0875b9cf3",
     "tos/1.1/index.html": "295b5c8f071f1832c5074e20d0ce7cc59f6acfadc6b862069d10b1abe7ff7a99",

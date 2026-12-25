@@ -16,9 +16,9 @@ presentation rule this organization applies to text meant for people
 
 - Mirror the removal of the sponsor page (`site/sponsor/`) from `.github-private`, by the operator
   decision of 25/12/2026. GitHub Sponsors (`github.com/sponsors/lcv-ideas-software`) becomes the only
-  sponsorship channel: every "Apoiar" link of the site points there, and `site/_redirects` sends the
-  former `/sponsor` address there on Cloudflare Pages. The archived legal pages change only in that
-  link; their text is unchanged (LCV-967).
+  sponsorship channel: every "Apoiar" link of the site points there, and `site/sponsor/index.html`
+  only forwards the former address there, on both Cloudflare Pages and GitHub Pages. The archived
+  legal pages change only in that link; their text is unchanged (LCV-967).
 - Remove `cross-review`, `sponsor-motor` and `ultrabrain-mcp`, retired and archived on 25/12/2026, from
   the home page, the active inventory and the licensing table, and list them as retired projects in
   the organization profile (LCV-967).

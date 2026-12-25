@@ -148,9 +148,9 @@ of the explicitly permitted colors and the highest-contrast option on their
 dark backgrounds. The path geometry, proportions and aspect ratio are the
 official asset; no gradient, shadow, distortion or other effect is applied.
 
-## Externally hosted script — Google tag (`gtag.js`) on every page except `site/account-deletion/index.html`
+## Externally hosted script — Google tag (`gtag.js`) on every page except `site/account-deletion/index.html` and `site/sponsor/index.html`
 
-Every `index.html` under `site/`, except `site/account-deletion/index.html`, carries the official Google tag snippet at the top of its
+Every `index.html` under `site/`, except `site/account-deletion/index.html` and `site/sponsor/index.html`, carries the official Google tag snippet at the top of its
 `<head>`, right after the Google Tag Manager loader described below. The snippet loads
 `gtag.js` asynchronously from Google's own origin and then configures two tag IDs inline:
 `gtag("config", "AW-18511303830")` for the Google Ads account and
@@ -162,7 +162,7 @@ rather than by an open-source license (LCV-450, LCV-451).
 
 | Component              | Version                 | License              | Scope                   | Source                                                       |
 | ---------------------- | ----------------------- | -------------------- | ----------------------- | ------------------------------------------------------------ |
-| Google tag (`gtag.js`) | live endpoint, unpinned | Proprietary — Google | runtime, every page except `site/account-deletion/index.html` | https://www.googletagmanager.com/gtag/js?id=AW-18511303830   |
+| Google tag (`gtag.js`) | live endpoint, unpinned | Proprietary — Google | runtime, every page except `site/account-deletion/index.html` and `site/sponsor/index.html` | https://www.googletagmanager.com/gtag/js?id=AW-18511303830   |
 
 The account-deletion page loads neither Google tag nor Google Tag Manager, including its
 `<noscript>` iframe, to keep personal data and credentials from the deletion flow out of tracking.
@@ -170,9 +170,9 @@ The account-deletion page loads neither Google tag nor Google Tag Manager, inclu
 The archived privacy policies under `site/privacy/1.x/` carry the same snippet in their `<head>`;
 their policy text is unchanged.
 
-## Externally hosted script — Google Tag Manager container on every page except `site/account-deletion/index.html`
+## Externally hosted script — Google Tag Manager container on every page except `site/account-deletion/index.html` and `site/sponsor/index.html`
 
-Every `index.html` under `site/`, except `site/account-deletion/index.html`, also carries the official Google Tag Manager snippets for the
+Every `index.html` under `site/`, except `site/account-deletion/index.html` and `site/sponsor/index.html`, also carries the official Google Tag Manager snippets for the
 container `GTM-5W9M8KRM`, placed where Google's installation screen requires: the loader script as
 high as possible in `<head>` (the first script, ahead of the Google tag above), and the `<noscript>`
 iframe immediately after the opening `<body>` tag. Only `<meta charset="utf-8" />` precedes the
@@ -183,8 +183,8 @@ Google's terms rather than by an open-source license (LCV-452).
 
 | Component                     | Version                 | License              | Scope                         | Source                                                       |
 | ----------------------------- | ----------------------- | -------------------- | ----------------------------- | ------------------------------------------------------------ |
-| Google Tag Manager `gtm.js`   | live endpoint, unpinned | Proprietary — Google | runtime, every page except `site/account-deletion/index.html` | https://www.googletagmanager.com/gtm.js?id=GTM-5W9M8KRM      |
-| Google Tag Manager `noscript` | live endpoint, unpinned | Proprietary — Google | no-JavaScript, every page except `site/account-deletion/index.html` | https://www.googletagmanager.com/ns.html?id=GTM-5W9M8KRM     |
+| Google Tag Manager `gtm.js`   | live endpoint, unpinned | Proprietary — Google | runtime, every page except `site/account-deletion/index.html` and `site/sponsor/index.html` | https://www.googletagmanager.com/gtm.js?id=GTM-5W9M8KRM      |
+| Google Tag Manager `noscript` | live endpoint, unpinned | Proprietary — Google | no-JavaScript, every page except `site/account-deletion/index.html` and `site/sponsor/index.html` | https://www.googletagmanager.com/ns.html?id=GTM-5W9M8KRM     |
 
 ## Vendored brand asset — `profile/assets/google-play-oficial.png` and `site/assets/google-play-oficial.png`
 
@@ -243,7 +243,7 @@ then, `/privacy/`, `/security/` and `/tos/` changed only above their footers, an
 carries the same footer markup as an existing archive: `/privacy/1.20/`, `/privacy/1.21/` and
 `/privacy/1.22/` as `/privacy/1.19/`, `/security/1.1/` as `/security/1.0/`, and `/tos/1.2/` and
 `/tos/1.3/` as `/tos/1.1/`. On 25 December 2026 the sponsorship link of every page changed only its
-address, not its text. The 35 site pages fall into two footer layouts:
+address, not its text. The 35 site pages with a footer fall into two layouts:
 
 - **Contact row, then badges** — 27 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
   `/privacy/1.8/` to `/privacy/1.22/`, `/security/`, `/security/1.0/`, `/security/1.1/`, `/tos/`,
