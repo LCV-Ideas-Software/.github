@@ -14,6 +14,8 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Remove the retired Android and iOS programme repositories, archived on 25/12/2026, from the
+  organization profile. The active inventory goes from 14 to 12 private repositories (LCV-974).
 - Remove the list of retired projects from the organization profile and the paragraph about them from
   `README.md`, by the operator decision of 25/12/2026: active documents name only active projects.
 - Record the retirement of `calculadora-app` and `oraculo-financeiro`, archived on 25/12/2026: their
