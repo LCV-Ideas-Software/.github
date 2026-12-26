@@ -14,6 +14,12 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Mirror from `.github-private` the description of the company for search engines and AI agents, by the
+  operator decision of 26/12/2026: the structured data of the home page with the legal name, address,
+  telephone, e-mail, D-U-N-S number and store profiles the page already shows, the date of the last
+  update, the breadcrumb of the privacy, terms, security and account deletion pages, `llms.txt`, the
+  page description, the 1200×630 PNG of the sharing card and the real numbers of the three counters in
+  the HTML (LCV-1033).
 - Mirror from `.github-private` the store names in full, "Google Play Store" and "Apple App Store", in
   privacy policy 1.24 and terms of service 1.4, by the operator decision of 26/12/2026 to correct the
   versions in force without publishing new ones (LCV-1032).
