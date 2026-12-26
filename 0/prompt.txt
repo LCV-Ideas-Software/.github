@@ -1,0 +1,6 @@
+Claude, há um chat (session id 61053328-7dc5-43c6-8a17-21422b3fca6a) que trata do Android Project, que diz respeito aos quatro *-android.
+Aqui, neste chat, vamos inaugurar o iOS Project, que trata dos 4 *-ios.
+Assim como no Android Project, este chat tratará somente do desenvolvimento dos mesmos apps android, mas na plataforma iOS.
+Já sei que não existe xCode para Windows, então, a compilação e o testes de emulador serão feitos nos servidores GitHub através das actions corretas. Creios que Codex já tenha lançado algo nos GitHub Projects/Discussion/Issues e nos Linear Issues/Projects/Teams/Iniciatives/Cycles/Milestones nos 4 *-ios.
+
+Faça todas as pesquisas, todos os estudos e todos os levantamentos necessários para o início do desenvolvimento dos três apps *-ios e atualize os GitHub Projects/Discussion/Issues e Linear Issues/Projects/Teams/Iniciatives/Cycles/Milestones sobre esses apps ios.
