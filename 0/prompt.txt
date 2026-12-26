@@ -1,0 +1,2 @@
+O site lcv-leo.lcv.dev (C:\Users\lcvle\lcv-workspace\lcv-leo\site) está desatualizado em relação ao site da Enterprise www.lcv.dev (C:\Users\lcvle\lcv-workspace\.github-private\site).
+Traduza todo o site lcv-leo para o pt_BR e atualize as informações nele de acordo com o site institucional. Não faço o PR ao final, vou conferir primeiro e, só então, dar a on=rde,m de enviar o PR.
