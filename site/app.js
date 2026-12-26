@@ -12,8 +12,8 @@
     [[K, "site"], [P, ": "], [S, "https://www.lcv.dev"]],
     [[K, "modelo"], [P, ": "], [S, "vibe coding com portões determinísticos"]],
     [[K, "produtos"], [P, ":"]],
-    [[P, "  - "], [T, "Apps Android"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "Google Play"], [P, "]"]],
-    [[P, "  - "], [T, "Apps iOS"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "App Store"], [P, "]"]],
+    [[P, "  - "], [T, "Apps Android"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "Google Play Store"], [P, "]"]],
+    [[P, "  - "], [T, "Apps iOS"], [P, " "], [A, "→"], [S, " Calculadora, Maestro AI, Oráculo Celestial "], [P, "["], [T, "Apple App Store"], [P, "]"]],
     [[P, "  - "], [T, "Reflexos da Alma"], [P, " "], [A, "→"], [S, " blog público + AI "], [P, "["], [T, "Live"], [P, "]"]],
     [[P, "  - "], [T, "Oráculo Celestial"], [P, " "], [A, "→"], [S, " mapas astrais + AI "], [P, "["], [T, "Live"], [P, "]"]],
     [[P, "  - "], [T, "Maestro Editorial AI"], [P, " "], [A, "→"], [S, " bancada editorial "], [P, "["], [T, "Shipping"], [P, "]"]],
@@ -148,12 +148,14 @@
   }
 
   /* ============ contadores animados ============ */
-  function animateCount(el, target) {
-    if (reduceMotion) { el.textContent = String(target); return; }
+  // o alvo é relido a cada quadro: a API do GitHub pode responder no meio da animação
+  function animateCount(el) {
+    const target = () => Number(el.dataset.count) || 0;
+    if (reduceMotion) { el.textContent = String(target()); return; }
     const dur = 900, t0 = performance.now();
     (function tick(t) {
       const p = Math.min(1, (t - t0) / dur);
-      el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+      el.textContent = String(Math.round(target() * (1 - Math.pow(1 - p, 3))));
       if (p < 1) requestAnimationFrame(tick);
     })(t0);
   }
@@ -162,7 +164,7 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
-          animateCount(e.target, Number(e.target.dataset.count) || 0);
+          animateCount(e.target);
           io.unobserve(e.target);
         }
       });

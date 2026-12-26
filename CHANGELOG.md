@@ -14,6 +14,9 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Mirror from `.github-private` the full store names on the home page, "Google Play Store" and
+  "Apple App Store", and the counter of public repositories that keeps the value GitHub returns
+  when it arrives during the animation (LCV-1031).
 - Keep the Entire checkpoints of this repository in this repository, by the operator decision of
   26/12/2026: remove the `checkpoint_remote` setting that had sent them to `.github-private` since
   04/11/2026 (#432). The 174 records stored there were returned to this repository (LCV-517).
