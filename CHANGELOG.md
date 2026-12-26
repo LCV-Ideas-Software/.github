@@ -14,6 +14,9 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Mirror from `.github-private` the removal of the archived terms of service, 1.0 to 1.3, from search
+  results, by the operator decision of 26/12/2026: `site/_headers` marks them `noindex` and the sitemap
+  drops them and lists the pages of the six store applications (LCV-1033).
 - Mirror from `.github-private` the description of the company for search engines and AI agents, by the
   operator decision of 26/12/2026: the structured data of the home page with the legal name, address,
   telephone, e-mail, D-U-N-S number and store profiles the page already shows, the date of the last

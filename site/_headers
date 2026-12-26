@@ -4,3 +4,6 @@
 
 /.well-known/com.apple.remotemanagement
   Content-Type: application/json
+
+/tos/1.*
+  X-Robots-Tag: noindex
