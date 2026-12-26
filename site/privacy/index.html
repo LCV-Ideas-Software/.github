@@ -296,7 +296,7 @@
       </h1>
       <p class="publication-date">
         <strong
-          >Versão 1.23 — vigente a partir de 20 de dezembro de 2026.</strong
+          >Versão 1.24 — vigente a partir de 26 de dezembro de 2026.</strong
         >
       </p>
       <hr />
@@ -445,6 +445,17 @@
               Legítimo interesse, quando cabível e após avaliação dos direitos
               afetados.
             </td>
+          </tr>
+          <tr>
+            <td>
+              Entregar aos aplicativos os valores de referência dos cálculos, em
+              alguns produtos e serviços para Android e iOS
+            </td>
+            <td>
+              Identificador de instalação, país, idioma, fuso horário, versões
+              do sistema e do aplicativo e data da primeira abertura
+            </td>
+            <td>Execução do serviço solicitado.</td>
           </tr>
           <tr>
             <td>Realizar uso opcional que dependa de consentimento</td>
@@ -951,6 +962,28 @@
         validação, com os mesmos tokens e prazos descritos acima. Essa
         verificação não envia o conteúdo das sessões nem as chaves de acesso e
         não exige conta.
+      </p>
+      <h3 id="valores-de-referencia">
+        7.5 Valores de referência recebidos do Google
+      </h3>
+      <p>
+        Em alguns produtos e serviços para Android e iOS, os valores de
+        referência usados nos cálculos, como impostos e margens, são recebidos
+        pelo <strong>Google Firebase Remote Config</strong>. Nessa consulta, o
+        aplicativo envia o identificador de instalação (<strong
+          >Firebase Installation ID</strong
+        >), que não é um dado anônimo, o país, o idioma e o fuso horário
+        configurados no aparelho, a versão do sistema, a identificação e a
+        versão do aplicativo e a data da primeira abertura registrada pelo
+        Google Analytics for Firebase. Os valores digitados e os resultados dos
+        cálculos não são enviados nessa consulta. Esses dados servem para
+        entregar os valores de referência ao aplicativo. O Google informa que
+        conserva o identificador de instalação até que a LCV Ideas &amp;
+        Software solicite sua exclusão e que, depois disso, o remove dos
+        sistemas ativos e das cópias de segurança em até 180 dias. Consulte a
+        <a href="https://firebase.google.com/support/privacy"
+          >privacidade e segurança do Firebase</a
+        >.
       </p>
       <h2 id="inteligencia-artificial-com-suas-proprias-chaves">
         8. Inteligência artificial com suas próprias chaves
@@ -1963,6 +1996,13 @@
           Os tokens resultantes valem por até sete dias.
         </li>
         <li>
+          <strong>Valores de referência recebidos do Google.</strong> Os dados
+          da seção 7.5 vão para o Google Firebase, para entregar os valores de
+          referência ao aplicativo, e podem ser tratados em qualquer país onde o
+          Google ou seus subcontratados mantêm instalações, pelo prazo indicado
+          nessa seção e conforme os termos de tratamento de dados do Firebase.
+        </li>
+        <li>
           <strong>Atendimento.</strong> As mensagens enviadas aos endereços de
           atendimento são organizadas no Linear, cujas operações principais
           ocorrem nos Estados Unidos, segundo o fornecedor, pelo tempo
@@ -2110,33 +2150,15 @@
     </main>
     <aside class="publication-note" aria-label="Publicação e histórico">
       <p>
-        <strong>O que mudou na versão 1.23.</strong> As seções 11.1 e 15.1
-        passam a contar os seis meses da biblioteca da análise paga a partir da
-        primeira entrega da análise, e não mais do primeiro envio. A nova seção
-        11.2 descreve o tratamento de dados da análise paga nos produtos e
-        serviços para iOS: a entrada com “Iniciar sessão com a Apple”, a
-        verificação da compra da App Store pelo nosso servidor, a cópia da
-        biblioteca no iPhone, o botão “Pedir reembolso à Apple”, a entrada com
-        uma conta Google e o vínculo de contas, a junção de bibliotecas, a
-        verificação da integridade do aplicativo, o registro para notificações,
-        o envio das notificações ao iPhone pelo serviço de notificações da
-        Apple, com o tipo do aviso e a referência do pedido, e a consulta, pelo
-        nosso servidor, do histórico de notificações de reembolso das compras da
-        App Store. A seção 13 informa que uma compra feita enquanto houver um
-        pedido de exclusão da conta pendente cancela esse pedido e que, quando o
-        pedido de exclusão é feito pelo aplicativo para iOS, o próprio
-        aplicativo desfaz a ligação feita com “Iniciar sessão com a Apple” antes
-        de abrir o formulário. As seções 15 e 15.1 passam a incluir os produtos
-        e serviços para iOS no tratamento das compras únicas que geram análises
-        no Google Cloud, nos Estados Unidos, e a seção 15.1 inclui “Iniciar
-        sessão com a Apple” ao lado do login Google e estende a verificação da
-        integridade do aplicativo aos produtos e serviços para iOS descritos na
-        seção 11.2. As seções 15 e 15.1 também passam a descrever essas
-        notificações e essa consulta à Apple, com o fundamento de execução do
-        contrato. As demais seções não mudam. A versão 1.22 permanece arquivada.
+        <strong>O que mudou na versão 1.24.</strong> A nova seção 7.5 descreve a
+        consulta que alguns produtos e serviços para Android e iOS fazem ao
+        Google para receber os valores de referência usados nos cálculos. As
+        seções 3 e 15.1 passam a incluir essa consulta. As demais seções não
+        mudam. A versão 1.23 permanece arquivada.
       </p>
       <p><strong>Versões anteriores:</strong></p>
       <ul>
+        <li><a href="/privacy/1.23/">Versão 1.23</a></li>
         <li><a href="/privacy/1.22/">Versão 1.22</a></li>
         <li><a href="/privacy/1.21/">Versão 1.21</a></li>
         <li><a href="/privacy/1.20/">Versão 1.20</a></li>
