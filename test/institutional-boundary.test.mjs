@@ -75,6 +75,7 @@ const retainedPublicPaths = [
   "site/privacy/1.20/index.html",
   "site/privacy/1.21/index.html",
   "site/privacy/1.22/index.html",
+  "site/privacy/1.23/index.html",
   "site/tos/index.html",
   "site/tos/1.0/index.html",
   "site/tos/1.1/index.html",

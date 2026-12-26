@@ -14,6 +14,18 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Mirror from `.github-private` the three rows of published applications on the home page (Android
+  apps, iOS apps and web apps with _Maestro Editorial AI_), by the operator decision of 26/12/2026.
+  `admin-app` and `mtasts-motor`, internal tools, leave the page, and so do the two sections this
+  empties. The introduction, the license note, the platform paragraph and two engineering principles
+  carry the operator's new wording. The `lcv.yaml` panel lists the products in the same order, adds
+  GCP to `edge` and no longer counts the AI providers. The counter of integrated AI providers goes
+  from 9 to 6, and DeepSeek, Grok and Perplexity leave the AI row of the shared platform. Google
+  Cloud Platform joins its runtime row. The license note spans the width of the three cards above
+  it (LCV-1026).
+- Mirror from `.github-private` privacy policy 1.24, in force from 26/12/2026, with the new section
+  7.5 on the reference values some Android and iOS apps receive from Firebase Remote Config, which
+  sections 3 and 15.1 now include, and the archive of 1.23 at `/privacy/1.23/` (LCV-1026).
 - Remove the retired Android and iOS programme repositories, archived on 25/12/2026, from the
   organization profile. The active inventory goes from 14 to 12 private repositories (LCV-974).
 - Remove the list of retired projects from the organization profile and the paragraph about them from

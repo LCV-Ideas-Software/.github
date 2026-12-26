@@ -104,8 +104,6 @@
         </a>
         <nav class="nav__links" aria-label="Seções">
           <a href="#products">Produtos</a>
-          <a href="#operator">Infraestrutura</a>
-          <a href="#tooling">Ferramentas</a>
           <a href="#stack">Plataforma</a>
           <a href="#principles">Princípios</a>
           <a href="#connect">Sobre</a>
@@ -181,11 +179,11 @@
               </div>
               <div class="stat">
                 <dt>aplicações publicadas</dt>
-                <dd data-count="5">0</dd>
+                <dd data-count="9">0</dd>
               </div>
               <div class="stat">
                 <dt>provedores de AI integrados</dt>
-                <dd data-count="9">0</dd>
+                <dd data-count="6">0</dd>
               </div>
             </dl>
             <p class="hero__live mono">
@@ -250,11 +248,163 @@
           <p class="eyebrow mono">$ ls ~/produtos</p>
           <h2>Aplicações Publicadas</h2>
           <p class="section__note">
-            Aplicações web na Cloudflare e aplicativos nativos para Android e
-            iOS. Calculadora, Maestro e Oráculo Celestial estão publicados na
-            Google Play e, para iPhone, na App Store. Os aplicativos são
-            gratuitos; só a análise por IA do Oráculo Celestial é paga.
+            Aplicações web e aplicativos nativos para Android e iOS, publicados
+            na Google Play Store e na Apple App Store. Os aplicativos são
+            gratuitos, e alguns deles podem possuir compras in-app.
           </p>
+        </div>
+        <div class="cards">
+          <article class="card reveal" style="--accent: var(--emerald)">
+            <div class="card__badges">
+              <span class="chip chip--blue">App Android</span>
+              <span class="chip chip--green">Na Google Play</span>
+              <span class="chip chip--muted">Kotlin · Compose</span>
+            </div>
+            <h3>Calculadora Financeira</h3>
+            <p class="card__repo">calculadora-android</p>
+            <p>
+              Simulador do custo real, em reais, de uma compra internacional:
+              Kotlin com Jetpack Compose e Material 3, motor de cálculo em
+              Kotlin puro no módulo <code>:core:calc</code>, cotações atrás de
+              Retrofit/OkHttp com cache em Room e injeção com Hilt. Sem IA, sem
+              anúncio e sem conta.
+            </p>
+            <div class="card__links">
+              <a
+                href="https://calculadora-android.lcv.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Página do projeto ↗</a
+              >
+              <span>Repositório privado</span>
+            </div>
+          </article>
+
+          <article class="card reveal" style="--accent: var(--amber)">
+            <div class="card__badges">
+              <span class="chip chip--blue">App Android</span>
+              <span class="chip chip--green">Na Google Play</span>
+              <span class="chip chip--muted">Kotlin · Compose</span>
+            </div>
+            <h3>Maestro AI</h3>
+            <p class="card__repo">maestro-android</p>
+            <p>
+              Escrita com vários agentes de AI, usando as chaves do próprio
+              usuário para nove provedores — OpenAI, Anthropic (Claude), Google
+              (Gemini), DeepSeek, xAI (Grok), Perplexity, Moonshot (Kimi), Z.ai
+              (GLM) e Alibaba Cloud (Qwen).
+            </p>
+            <div class="card__links">
+              <a
+                href="https://maestro-android.lcv.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Página do projeto ↗</a
+              >
+              <span>Repositório privado</span>
+            </div>
+          </article>
+
+          <article class="card reveal" style="--accent: var(--sky)">
+            <div class="card__badges">
+              <span class="chip chip--blue">App Android</span>
+              <span class="chip chip--green">Na Google Play</span>
+              <span class="chip chip--muted">Kotlin · Compose</span>
+            </div>
+            <h3>Oráculo Celestial</h3>
+            <p class="card__repo">astrologo-android</p>
+            <p>
+              Perfis de nascimento locais, mapas natais salvos e exportação
+              nativa de PDF, sem conta. A análise do mapa por IA é paga pelo
+              Google Play; só para ela, o app pede login com Google, a fim de
+              vincular a compra à sua conta e permitir recuperá-la. Detalhes na
+              <a href="/privacy/#google-user-data">Política de Privacidade</a>.
+            </p>
+            <div class="card__links">
+              <a
+                href="https://astrologo-android.lcv.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Página do projeto ↗</a
+              >
+              <span>Repositório privado</span>
+            </div>
+          </article>
+        </div>
+        <div class="cards">
+          <article class="card reveal" style="--accent: var(--emerald)">
+            <div class="card__badges">
+              <span class="chip chip--blue">App iOS</span>
+              <span class="chip chip--green">Na App Store</span>
+              <span class="chip chip--muted">Swift · SwiftUI</span>
+            </div>
+            <h3>Calculadora Financeira</h3>
+            <p class="card__repo">calculadora-ios</p>
+            <p>
+              O mesmo simulador, nativo para iPhone: Swift com SwiftUI, motor de
+              cálculo e dados no pacote Swift <code>CalculadoraKit</code> e
+              dados locais em SQLite. Sem IA, sem anúncio e sem conta.
+            </p>
+            <div class="card__links">
+              <a
+                href="https://calculadora-ios.lcv.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Página do projeto ↗</a
+              >
+              <span>Repositório privado</span>
+            </div>
+          </article>
+
+          <article class="card reveal" style="--accent: var(--amber)">
+            <div class="card__badges">
+              <span class="chip chip--blue">App iOS</span>
+              <span class="chip chip--green">Na App Store</span>
+              <span class="chip chip--muted">Swift · SwiftUI</span>
+            </div>
+            <h3>Maestro AI</h3>
+            <p class="card__repo">maestro-ios</p>
+            <p>
+              Uma AI escreve e outras revisam, com as chaves do próprio usuário
+              para os mesmos nove provedores. As chaves ficam no Keychain do
+              iPhone, e o texto final sai em Markdown, texto simples ou PDF.
+            </p>
+            <div class="card__links">
+              <a
+                href="https://maestro-ios.lcv.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Página do projeto ↗</a
+              >
+              <span>Repositório privado</span>
+            </div>
+          </article>
+
+          <article class="card reveal" style="--accent: var(--sky)">
+            <div class="card__badges">
+              <span class="chip chip--blue">App iOS</span>
+              <span class="chip chip--green">Na App Store</span>
+              <span class="chip chip--muted">Swift · SwiftUI</span>
+            </div>
+            <h3>Oráculo Celestial</h3>
+            <p class="card__repo">astrologo-ios</p>
+            <p>
+              Mapa natal, trânsitos, sinastria e localidades calculados no
+              iPhone, com PDFs gerados no aparelho, sem conta. A análise do mapa
+              por IA é paga pela App Store; só para ela, o app pede “Iniciar
+              sessão com a Apple” ou login com Google. Detalhes na
+              <a href="/privacy/#analise-paga-ios">Política de Privacidade</a>.
+            </p>
+            <div class="card__links">
+              <a
+                href="https://astrologo-ios.lcv.dev/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Página do projeto ↗</a
+              >
+              <span>Repositório privado</span>
+            </div>
+          </article>
         </div>
         <div class="cards">
           <article class="card reveal" style="--accent: var(--cyan)">
@@ -306,147 +456,6 @@
             </div>
           </article>
 
-          <article class="card reveal" style="--accent: var(--emerald)">
-            <div class="card__badges">
-              <span class="chip chip--blue">App Android</span>
-              <span class="chip chip--green">v1.0.18 na Google Play</span>
-              <span class="chip chip--muted">Kotlin · Compose</span>
-            </div>
-            <h3>Calculadora Android</h3>
-            <p class="card__repo">calculadora-android</p>
-            <p>
-              Port nativo da Calculadora Financeira: Kotlin com Jetpack Compose
-              e Material 3, motor de cálculo em Kotlin puro no módulo
-              <code>:core:calc</code>, cotações atrás de Retrofit/OkHttp com
-              cache em Room e injeção com Hilt. Sem IA, sem anúncio e sem conta.
-              Versão publicada em produção.
-            </p>
-            <div class="card__links">
-              <a
-                href="https://calculadora-android.lcv.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Página do projeto ↗</a
-              >
-              <span>Repositório privado</span>
-            </div>
-          </article>
-          <article class="card reveal" style="--accent: var(--amber)">
-            <div class="card__badges">
-              <span class="chip chip--blue">App Android</span>
-              <span class="chip chip--green">v1.2.4 na Google Play</span>
-              <span class="chip chip--muted">Kotlin · Compose</span>
-            </div>
-            <h3>Maestro Android</h3>
-            <p class="card__repo">maestro-android</p>
-            <p>
-              Edição Android nativa do Maestro AI: escrita com vários agentes de
-              AI, usando as chaves do próprio usuário para nove provedores —
-              OpenAI, Anthropic (Claude), Google (Gemini), DeepSeek, xAI (Grok),
-              Perplexity, Moonshot (Kimi), Z.ai (GLM) e Alibaba Cloud (Qwen). A
-              versão 1.2.4 está publicada em produção na Google Play.
-            </p>
-            <div class="card__links">
-              <a
-                href="https://maestro-android.lcv.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Página do projeto ↗</a
-              >
-              <span>Repositório privado</span>
-            </div>
-          </article>
-          <article class="card reveal" style="--accent: var(--sky)">
-            <div class="card__badges">
-              <span class="chip chip--blue">App Android</span>
-              <span class="chip chip--green">v1.1.1 na Google Play</span>
-              <span class="chip chip--muted">Kotlin · Compose</span>
-            </div>
-            <h3>Oráculo Celestial</h3>
-            <p class="card__repo">astrologo-android</p>
-            <p>
-              Perfis de nascimento locais, mapas natais salvos e exportação
-              nativa de PDF, sem conta. A análise do mapa por IA é paga pelo
-              Google Play; só para ela, o app pede login com Google, a fim de
-              vincular a compra à sua conta e permitir recuperá-la. Detalhes na
-              <a href="/privacy/#google-user-data">Política de Privacidade</a>.
-            </p>
-            <div class="card__links">
-              <a
-                href="https://astrologo-android.lcv.dev/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Página do projeto ↗</a
-              >
-              <span>Repositório privado</span>
-            </div>
-          </article>
-        </div>
-        <p class="section__note">
-          Nas versões Android indicadas, o conteúdo próprio da LCV Ideas &amp;
-          Software usa licença proprietária. As licenças e os avisos de
-          terceiros e os direitos das versões anteriores permanecem preservados.
-        </p>
-      </section>
-
-      <!-- ============ INFRAESTRUTURA ============ -->
-      <section class="section" id="operator">
-        <div class="section__head reveal">
-          <p class="eyebrow mono">$ systemctl status frota</p>
-          <h2>Infraestrutura de Operação</h2>
-          <p class="section__note">
-            O control plane single-tenant e os serviços de suporte que governam
-            os produtos públicos — superfícies de operador gateadas por
-            Cloudflare Access (Zero Trust).
-          </p>
-        </div>
-        <div class="cards">
-          <article class="card reveal" style="--accent: var(--blue)">
-            <div class="card__badges">
-              <span class="chip chip--amber">Operator</span>
-              <span class="chip chip--muted">Control plane</span>
-              <span class="chip chip--muted">Repositório privado</span>
-            </div>
-            <h3>Admin Dashboard</h3>
-            <p class="card__repo">admin-app</p>
-            <p>
-              Painel único do operador para a frota multi-app: moderação, editor
-              de posts, seleção de modelo de AI, Maestro AI com nove provedores,
-              ordem dos provedores da análise do Oráculo Celestial, DNS, ciclo
-              de vida de Pages e Workers, MTA-STS, TLS-RPT e telemetria
-              operacional.
-            </p>
-          </article>
-
-          <article class="card reveal" style="--accent: var(--cyan)">
-            <div class="card__badges">
-              <span class="chip chip--blue">Worker</span>
-              <span class="chip chip--muted">Infra · RFC 8461</span>
-              <span class="chip chip--muted">Repositório privado</span>
-            </div>
-            <h3>MTA-STS Motor</h3>
-            <p class="card__repo">mtasts-motor</p>
-            <p>
-              Políticas MTA-STS dinâmicas servidas na edge a partir de um D1
-              backing store: um único Worker resolve múltiplos domínios pelo
-              host
-              <code>mta-sts.&lt;domínio&gt;</code>, com respostas endurecidas.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- ============ FERRAMENTAS ============ -->
-      <section class="section" id="tooling">
-        <div class="section__head reveal">
-          <p class="eyebrow mono">$ ls ferramentas</p>
-          <h2>Ferramentas para Desenvolvedores</h2>
-          <p class="section__note">
-            Bancada editorial construída em torno de convergência multi-agente
-            de AI.
-          </p>
-        </div>
-        <div class="cards">
           <article class="card reveal" style="--accent: var(--amber)">
             <div class="card__badges">
               <span class="chip chip--blue">Desktop</span>
@@ -473,6 +482,11 @@
             </div>
           </article>
         </div>
+        <p class="section__note">
+          Os aplicativos possuem conteúdo próprio da LCV Ideas &amp; Software,
+          que usa licença proprietária. As licenças e os avisos de terceiros
+          permanecem preservados.
+        </p>
       </section>
 
       <!-- ============ PLATAFORMA ============ -->
@@ -481,11 +495,10 @@
           <p class="eyebrow mono">$ cat plataforma.lock</p>
           <h2>Plataforma Compartilhada</h2>
           <p class="section__note">
-            As aplicações web do portfólio rodam na Cloudflare e compartilham o
-            D1 unificado — leituras cross-app via bindings, nunca URLs públicas
-            entre apps irmãos. Os aplicativos Android são nativos e mantêm seus
-            dados locais no aparelho, salvo nos recursos descritos na Política
-            de Privacidade.
+            As aplicações web do portfólio rodam na Cloudflare e no Google Cloud
+            Platform. Os aplicativos Android e iOS são nativos e mantêm seus
+            dados locais no aparelho, salvo especificações diferenciadas como
+            descritas na Política de Privacidade.
           </p>
         </div>
         <div class="stackgrid">
@@ -528,6 +541,7 @@
               <li style="--dot: #f38020">D1 (SQLite)</li>
               <li style="--dot: #f38020">R2</li>
               <li style="--dot: #f38020">Cron Triggers</li>
+              <li style="--dot: #4285f4">Google Cloud Platform</li>
             </ul>
           </div>
           <div class="stackrow reveal" style="--accent: var(--emerald)">
@@ -544,9 +558,6 @@
               <li style="--dot: #d97757">Claude</li>
               <li style="--dot: #a78bfa">Codex</li>
               <li style="--dot: #4285f4">Gemini (Vertex AI)</li>
-              <li style="--dot: #4d6bfe">DeepSeek</li>
-              <li style="--dot: #f1f5fb">Grok</li>
-              <li style="--dot: #1fb8cd">Perplexity</li>
               <li style="--dot: #f1f5fb">Kimi (Moonshot)</li>
               <li style="--dot: #2d6cdf">GLM (Z.ai)</li>
               <li style="--dot: #615ced">Qwen (Alibaba Cloud)</li>
@@ -609,16 +620,16 @@
             pull request mergeado em main
           </p>
           <p role="listitem">
-            <span class="terminal__n">5</span>Revisão adversarial em três lentes
-            antes de cada push nosso — achado aberto não mergeia
+            <span class="terminal__n">5</span>Revisão adversarial em múltiplas
+            lentes antes de cada push nosso — achado aberto não mergeia
           </p>
           <p role="listitem">
             <span class="terminal__n">6</span>Evidência acima de narrativa:
             logs, SHAs e run IDs, ou não aconteceu
           </p>
           <p role="listitem">
-            <span class="terminal__n">7</span>Da ideia ao worker rodando na edge
-            — essa é a jornada favorita da casa
+            <span class="terminal__n">7</span>Da ideia à nuvem — essa é a
+            jornada favorita da casa
           </p>
         </div>
       </section>

@@ -298,6 +298,12 @@ img { max-width: 100%; }
   display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.1rem;
 }
+.cards + .cards { margin-top: 1.1rem; }
+.cards + .section__note { max-width: none; text-align: justify; }
+/* Uma linha só, da largura dos três cartões. */
+@media (min-width: 1020px) {
+  .cards + .section__note { font-size: min(1.28vw, 14.5px); text-align-last: justify; }
+}
 .card {
   position: relative;
   background: var(--grad-card);
