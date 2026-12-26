@@ -14,6 +14,9 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Mirror from `.github-private` the store names in full, "Google Play Store" and "Apple App Store", in
+  privacy policy 1.24 and terms of service 1.4, by the operator decision of 26/12/2026 to correct the
+  versions in force without publishing new ones (LCV-1032).
 - Mirror from `.github-private` the full store names on the home page, "Google Play Store" and
   "Apple App Store", and the counter of public repositories that keeps the value GitHub returns
   when it arrives during the animation (LCV-1031).
