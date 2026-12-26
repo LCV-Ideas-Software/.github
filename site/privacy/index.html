@@ -537,7 +537,7 @@
         extensão de transferência de dados do sistema, que o iOS executa ao
         migrar de um aparelho Android, não grava nenhum arquivo: ela aceita
         apenas uma transferência vinda da edição para Android do mesmo
-        aplicativo, instalada pela Google Play, e a recusa se ela contiver
+        aplicativo, instalada pela Google Play Store, e a recusa se ela contiver
         qualquer arquivo; o aplicativo começa sem histórico, como em uma
         instalação nova. Também nesse caso não existe cópia recuperável pela LCV
         Ideas &amp; Software.
@@ -549,10 +549,10 @@
         como excluída dos backups. A extensão de transferência de dados do
         sistema, que o iOS executa ao migrar de um aparelho Android, não grava
         nenhum arquivo: ela aceita apenas uma transferência vinda da edição para
-        Android do mesmo aplicativo, instalada pela Google Play, e a recusa se
-        ela contiver qualquer arquivo; o aplicativo começa sem sessões,
-        configurações ou chaves, como em uma instalação nova. Também nesse caso
-        não existe cópia recuperável pela LCV Ideas &amp; Software.
+        Android do mesmo aplicativo, instalada pela Google Play Store, e a
+        recusa se ela contiver qualquer arquivo; o aplicativo começa sem
+        sessões, configurações ou chaves, como em uma instalação nova. Também
+        nesse caso não existe cópia recuperável pela LCV Ideas &amp; Software.
       </p>
       <h2 id="exportacao-compartilhamento-e-publicacao">
         5. Cópias salvas, compartilhamento e publicação
@@ -834,13 +834,13 @@
         próprio Google, como a primeira abertura do aplicativo, o início de uma
         sessão, a exibição de uma tela, o tempo de uso em primeiro plano, a
         atualização do aplicativo ou do sistema e as compras feitas no
-        aplicativo pelo Google Play, com identificação, nome e preço do produto.
-        Os registros incluem modelo, marca e categoria do aparelho, versão do
-        sistema, idioma, versão do aplicativo, loja de instalação e país ou
-        região estimados pelo Google a partir do endereço IP mascarado, além do
-        identificador da instância do aplicativo, que não é um dado anônimo. Os
-        aplicativos desativam o envio do identificador de publicidade do Android
-        por meio da
+        aplicativo pela Google Play Store, com identificação, nome e preço do
+        produto. Os registros incluem modelo, marca e categoria do aparelho,
+        versão do sistema, idioma, versão do aplicativo, loja de instalação e
+        país ou região estimados pelo Google a partir do endereço IP mascarado,
+        além do identificador da instância do aplicativo, que não é um dado
+        anônimo. Os aplicativos desativam o envio do identificador de
+        publicidade do Android por meio da
         <a
           href="https://firebase.google.com/docs/analytics/android/configure-data-collection"
           >configuração do Firebase</a
@@ -1087,9 +1087,9 @@
         torna os dados anônimos nem apaga o que o primeiro destinatário recebeu.
         A explicação e a autorização aplicáveis ao recurso devem abranger essa
         possibilidade. Se for necessária uma nova escolha, apenas listar a
-        alternativa nesta política não a substitui. Em recursos sujeitos à App
-        Store, o compartilhamento de dados pessoais com IA de terceiros observa
-        também a exigência de permissão explícita da
+        alternativa nesta política não a substitui. Em recursos sujeitos à Apple
+        App Store, o compartilhamento de dados pessoais com IA de terceiros
+        observa também a exigência de permissão explícita da
         <a href="https://developer.apple.com/app-store/review/guidelines/"
           >regra 5.1.2(i) da Apple</a
         >.
@@ -1348,7 +1348,7 @@
         exclusão.
       </p>
       <p>
-        Na verificação de compras pelo <strong>Google Play</strong> e no
+        Na verificação de compras pela <strong>Google Play Store</strong> e no
         registro de pedidos em <strong>Cloud Firestore</strong>, os dados
         incluem identificadores de conta e pedido, comprovação da compra, valor,
         moeda, estado, horários e informações necessárias para evitar
@@ -1368,13 +1368,13 @@
         <strong>Mercado Pago</strong>, que recebe os dados necessários ao
         pagamento segundo suas próprias regras; nosso servidor recebe do Mercado
         Pago apenas o identificador, o estado e o valor do pedido, sem dados de
-        cartão. Compras feitas na web e pelo Google Play entram na mesma
+        cartão. Compras feitas na web e pela Google Play Store entram na mesma
         biblioteca da conta.
       </p>
       <p>
         A loja ou o processador apresentado na contratação também trata dados
         segundo suas próprias regras. Login Google não significa, por si só,
-        pagamento pelo Google Play; as regras de uma loja não descrevem
+        pagamento pela Google Play Store; as regras de uma loja não descrevem
         automaticamente outra plataforma. Não solicitamos senhas ou dados
         completos de cartão por nossos canais de atendimento.
       </p>
@@ -1404,10 +1404,10 @@
       </p>
       <p>
         <strong>Uso.</strong> Esses dados servem apenas para identificar a conta
-        que comprou a análise, vincular a compra feita pelo Google Play a essa
-        conta e permitir verificar e recuperar esse direito com a mesma conta.
-        Não são usados para publicidade, criação de perfis ou treinamento de
-        modelos de inteligência artificial.
+        que comprou a análise, vincular a compra feita pela Google Play Store a
+        essa conta e permitir verificar e recuperar esse direito com a mesma
+        conta. Não são usados para publicidade, criação de perfis ou treinamento
+        de modelos de inteligência artificial.
       </p>
       <p>
         <strong>Armazenamento.</strong> A conta de acesso é criada e mantida
@@ -1495,8 +1495,8 @@
         recebida pela LCV Ideas &amp; Software.
       </p>
       <p>
-        A compra é feita pela App Store e faturada pela Apple, que trata os
-        dados do pagamento segundo as próprias regras. O aplicativo envia ao
+        A compra é feita pela Apple App Store e faturada pela Apple, que trata
+        os dados do pagamento segundo as próprias regras. O aplicativo envia ao
         nosso servidor a transação assinada pela Apple para essa compra, e o
         servidor confere, com a biblioteca oficial da Apple, a assinatura e a
         validade da transação e o seu vínculo com o pedido. Os registros do
@@ -1571,19 +1571,19 @@
         Esse identificador é removido quando a instalação deixa de existir, após
         30 dias sem renovação ou com a exclusão da conta. O fundamento desse
         tratamento é a execução do contrato, o mesmo da verificação da compra da
-        App Store (seção 3).
+        Apple App Store (seção 3).
       </p>
       <p>
         <strong>Histórico de reembolsos.</strong> Nos produtos e serviços para
         iOS, o nosso servidor consulta periodicamente na Apple o histórico de
-        notificações de reembolso e de reversão de reembolso das compras da App
-        Store. A consulta informa à Apple apenas o período e o tipo de
+        notificações de reembolso e de reversão de reembolso das compras da
+        Apple App Store. A consulta informa à Apple apenas o período e o tipo de
         notificação, sem dados da conta ou da compra; a Apple devolve as
         notificações assinadas, que o servidor confere com a biblioteca oficial
         da Apple e registra no pedido correspondente, para que o estado da
         compra acompanhe a decisão da Apple. O fundamento desse tratamento é a
-        execução do contrato, o mesmo da verificação da compra da App Store
-        (seção 3).
+        execução do contrato, o mesmo da verificação da compra da Apple App
+        Store (seção 3).
       </p>
       <h2 id="atendimento-e-relatos-de-conteudo">
         12. Atendimento e relatos de conteúdo
@@ -1675,7 +1675,7 @@
         desfaz essa ligação antes de abrir o formulário. Consulte a
         <a
           href="https://support.google.com/googleplay/android-developer/answer/10144311?hl=en"
-          >política de dados e exclusão do Google Play</a
+          >política de dados e exclusão da Google Play Store</a
         >
         e a
         <a href="https://developer.apple.com/app-store/review/guidelines/"
@@ -1858,7 +1858,7 @@
         serviços para iOS, as notificações chegam ao iPhone pelo serviço de
         notificações da Apple, com o tipo do aviso e a referência do pedido, e o
         servidor consulta na Apple o histórico de notificações de reembolso das
-        compras da App Store, conforme a seção 11.2. As transferências
+        compras da Apple App Store, conforme a seção 11.2. As transferências
         internacionais, seus fundamentos e suas garantias estão descritos na
         <a href="#transferencias-internacionais">seção 15.1</a>.
       </p>
@@ -1947,10 +1947,10 @@
           esses casos, valem os prazos e as regras de uso descritos na seção 10.
         </li>
         <li>
-          <strong>Verificação de compras.</strong> O Google Play confirma a
-          compra com os identificadores de conta e de pedido, para validar o
+          <strong>Verificação de compras.</strong> A Google Play Store confirma
+          a compra com os identificadores de conta e de pedido, para validar o
           pagamento e a entrega. Os dados vão à empresa do Google contratada
-          para o Google Play, sediada nos Estados Unidos, na Irlanda ou em
+          para a Google Play Store, sediada nos Estados Unidos, na Irlanda ou em
           Singapura, conforme o local de distribuição, que os trata segundo as
           próprias regras e prazos.
         </li>
@@ -1964,11 +1964,12 @@
           do aviso e a referência do pedido e, nos avisos de andamento, a
           estimativa do progresso, para avisar sobre a análise e o pedido. O
           nosso servidor também consulta na Apple o histórico de notificações de
-          reembolso das compras da App Store, sem enviar dados da conta ou da
-          compra, e recebe as notificações assinadas de reembolso, para manter o
-          estado de cada pedido conforme a decisão da Apple. A Apple trata esses
-          dados segundo as suas próprias regras. O fundamento é a execução do
-          contrato, o mesmo da verificação da compra da App Store (seção 3).
+          reembolso das compras da Apple App Store, sem enviar dados da conta ou
+          da compra, e recebe as notificações assinadas de reembolso, para
+          manter o estado de cada pedido conforme a decisão da Apple. A Apple
+          trata esses dados segundo as suas próprias regras. O fundamento é a
+          execução do contrato, o mesmo da verificação da compra da Apple App
+          Store (seção 3).
         </li>
         <li>
           <strong>Diagnósticos e desempenho dos aplicativos.</strong> Os
@@ -2030,9 +2031,10 @@
           repasse dos dados a terceiros.
         </li>
         <li>
-          No Google Play, a transferência segue as cláusulas-padrão contratuais
-          aprovadas pela ANPD para relações entre controladores, nas quais a LCV
-          Ideas &amp; Software é a exportadora, isto é, quem envia os dados.
+          Na Google Play Store, a transferência segue as cláusulas-padrão
+          contratuais aprovadas pela ANPD para relações entre controladores, nas
+          quais a LCV Ideas &amp; Software é a exportadora, isto é, quem envia
+          os dados.
         </li>
         <li>
           O envio do conteúdo da análise paga à Anthropic, à OpenAI, à DeepSeek,
@@ -2070,15 +2072,15 @@
         Google atua conforme os termos do Firebase nos diagnósticos e no
         desempenho e como operador, conforme os termos de tratamento de dados do
         Google Ads, nas estatísticas de uso. A Apple trata o material de
-        atestado do App Attest segundo as suas próprias regras. O Google Play
-        atua como controlador independente. O Linear e o Resend atuam como
-        operadores, conforme os seus acordos de tratamento de dados; a OpenAI
-        atua conforme o seu acordo de tratamento de dados; a Anthropic atua
-        conforme o acordo de tratamento de dados e a lista de subcontratados
-        publicados por ela, pelos prazos da seção 10; a Z.ai atua conforme o
-        adendo de tratamento de dados da sua API; a Alibaba Cloud atua conforme
-        o contrato de adesão e a política de privacidade do seu site
-        internacional; e a DeepSeek e a Moonshot AI atuam conforme os seus
+        atestado do App Attest segundo as suas próprias regras. A Google Play
+        Store atua como controladora independente. O Linear e o Resend atuam
+        como operadores, conforme os seus acordos de tratamento de dados; a
+        OpenAI atua conforme o seu acordo de tratamento de dados; a Anthropic
+        atua conforme o acordo de tratamento de dados e a lista de
+        subcontratados publicados por ela, pelos prazos da seção 10; a Z.ai atua
+        conforme o adendo de tratamento de dados da sua API; a Alibaba Cloud
+        atua conforme o contrato de adesão e a política de privacidade do seu
+        site internacional; e a DeepSeek e a Moonshot AI atuam conforme os seus
         termos e as suas políticas de privacidade, descritos na seção 10. As
         comunicações usam conexões cifradas (HTTPS), e cada pedido ao nosso
         serviço exige comprovação de autenticação válida, verificada inclusive
@@ -2118,7 +2120,7 @@
         >
         e
         <a href="https://business.safety.google/lgpd/controllerterms/sccs/c2c/"
-          >cláusulas do Google Play</a
+          >cláusulas da Google Play Store</a
         >. Você pode pedir a íntegra das cláusulas usadas nessas transferências
         por <a href="mailto:privacy@lcv.dev">privacy@lcv.dev</a>, e
         responderemos em até quinze dias, observados os segredos comercial e
@@ -2153,8 +2155,9 @@
         <strong>O que mudou na versão 1.24.</strong> A nova seção 7.5 descreve a
         consulta que alguns produtos e serviços para Android e iOS fazem ao
         Google para receber os valores de referência usados nos cálculos. As
-        seções 3 e 15.1 passam a incluir essa consulta. As demais seções não
-        mudam. A versão 1.23 permanece arquivada.
+        seções 3 e 15.1 passam a incluir essa consulta. As demais seções mudam
+        apenas no nome das lojas, agora por extenso: Google Play Store e Apple
+        App Store. A versão 1.23 permanece arquivada.
       </p>
       <p><strong>Versões anteriores:</strong></p>
       <ul>
