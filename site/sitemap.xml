@@ -92,21 +92,27 @@
     <loc>https://www.lcv.dev/privacy/1.0/</loc>
   </url>
   <url>
-    <loc>https://www.lcv.dev/tos/1.3/</loc>
-  </url>
-  <url>
-    <loc>https://www.lcv.dev/tos/1.2/</loc>
-  </url>
-  <url>
-    <loc>https://www.lcv.dev/tos/1.1/</loc>
-  </url>
-  <url>
-    <loc>https://www.lcv.dev/tos/1.0/</loc>
-  </url>
-  <url>
     <loc>https://www.lcv.dev/security/1.1/</loc>
   </url>
   <url>
     <loc>https://www.lcv.dev/security/1.0/</loc>
+  </url>
+  <url>
+    <loc>https://astrologo-android.lcv.dev/</loc>
+  </url>
+  <url>
+    <loc>https://astrologo-ios.lcv.dev/</loc>
+  </url>
+  <url>
+    <loc>https://calculadora-android.lcv.dev/</loc>
+  </url>
+  <url>
+    <loc>https://calculadora-ios.lcv.dev/</loc>
+  </url>
+  <url>
+    <loc>https://maestro-android.lcv.dev/</loc>
+  </url>
+  <url>
+    <loc>https://maestro-ios.lcv.dev/</loc>
   </url>
 </urlset>
