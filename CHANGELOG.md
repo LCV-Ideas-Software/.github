@@ -14,6 +14,10 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Keep the Entire checkpoints of this repository in this repository, by the operator decision of
+  26/12/2026: remove the `checkpoint_remote` setting that had sent them to `.github-private` since
+  04/11/2026 (#432). The 174 records stored there were returned to this repository (LCV-517).
+
 - Mirror from `.github-private` the three rows of published applications on the home page (Android
   apps, iOS apps and web apps with _Maestro Editorial AI_), by the operator decision of 26/12/2026.
   `admin-app` and `mtasts-motor`, internal tools, leave the page, and so do the two sections this
