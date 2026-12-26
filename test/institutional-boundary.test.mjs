@@ -49,6 +49,8 @@ const retainedPublicPaths = [
   "site/site-manifest.json",
   "site/sitemap.xml",
   "site/robots.txt",
+  "site/llms.txt",
+  "site/assets/lcv-ideas-software-share.png",
   "scripts/site-manifest.mjs",
   "scripts/site-parity-check.mjs",
   "site/privacy/index.html",

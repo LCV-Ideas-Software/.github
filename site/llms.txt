@@ -1,0 +1,29 @@
+# LCV Ideas & Software
+
+> Estúdio independente de software em São Paulo, Brasil. Publica aplicações web e aplicativos nativos para Android e iOS.
+
+Os aplicativos são gratuitos na Google Play Store e na Apple App Store; alguns podem ter compras no aplicativo.
+
+## Empresa
+
+- [Página inicial](https://www.lcv.dev/): produtos, plataforma, princípios e contato
+- [GitHub](https://github.com/LCV-Ideas-Software): perfil oficial da organização
+
+## Produtos
+
+- [Calculadora Financeira para Android](https://calculadora-android.lcv.dev/): custo real, em reais, de compras internacionais
+- [Calculadora Financeira para iPhone](https://calculadora-ios.lcv.dev/): o mesmo simulador, nativo para iPhone
+- [Maestro AI para Android](https://maestro-android.lcv.dev/): escrita com vários agentes de IA, com as chaves do próprio usuário
+- [Maestro AI para iPhone](https://maestro-ios.lcv.dev/): uma IA escreve e outras revisam
+- [Maestro Editorial AI](https://maestro-app.lcv.dev): bancada editorial para Windows
+- [Oráculo Celestial](https://oraculo-celestial.app): mapas astrais na web
+- [Oráculo Celestial para Android](https://astrologo-android.lcv.dev/): mapa natal no aparelho
+- [Oráculo Celestial para iPhone](https://astrologo-ios.lcv.dev/): mapa natal, trânsitos e sinastria no aparelho
+- [Reflexos da Alma](https://www.reflexosdaalma.blog): blog pessoal público
+
+## Políticas
+
+- [Política de Privacidade](https://www.lcv.dev/privacy/): versão em vigor
+- [Termos dos Serviços](https://www.lcv.dev/tos/): versão em vigor
+- [Segurança](https://www.lcv.dev/security/): como relatar vulnerabilidades
+- [Exclusão de conta e de dados](https://www.lcv.dev/account-deletion/): como pedir a exclusão
