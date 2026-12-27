@@ -14,6 +14,11 @@ presentation rule this organization applies to text meant for people
 
 ## Unreleased
 
+- Mirror from `.github-private` the remaining items of the AI visibility report, by the operator order
+  of 26/12/2026: the first publication date and the breadcrumb of the home page, the publication and
+  update dates of the privacy, terms, security and account deletion pages, the new `/about/` page,
+  `llms-full.txt`, and `site/legal.css`, the stylesheet the three policy pages carried inline. The
+  footer inventory of `THIRDPARTY.md` counts the new page (LCV-1039).
 - Mirror from `.github-private` the removal of the archived terms of service, 1.0 to 1.3, from search
   results, by the operator decision of 26/12/2026: `site/_headers` marks them `noindex` and the sitemap
   drops them and lists the pages of the six store applications (LCV-1033).

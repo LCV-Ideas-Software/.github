@@ -243,9 +243,9 @@ then, `/privacy/`, `/security/` and `/tos/` changed only above their footers, an
 carries the same footer markup as an existing archive: `/privacy/1.20/` to
 `/privacy/1.23/` as `/privacy/1.19/`, `/security/1.1/` as `/security/1.0/`, and `/tos/1.2/` and
 `/tos/1.3/` as `/tos/1.1/`. On 25 December 2026 the sponsorship link of every page changed only its
-address, not its text. The 36 site pages with a footer fall into two layouts:
+address, not its text. The 37 site pages with a footer fall into two layouts:
 
-- **Contact row, then badges** — 28 pages: `/`, `/404.html`, `/account-deletion/`, `/privacy/`,
+- **Contact row, then badges** — 29 pages: `/`, `/404.html`, `/about/`, `/account-deletion/`, `/privacy/`,
   `/privacy/1.8/` to `/privacy/1.23/`, `/security/`, `/security/1.0/`, `/security/1.1/`, `/tos/`,
   `/tos/1.0/`, `/tos/1.1/`, `/tos/1.2/` and `/tos/1.3/`. Measured on `/`, `/404.html`, `/privacy/`,
   `/tos/` and `/account-deletion/`: at 1250 and 504 px, 25.6 px above and 16 px beside; at 320 px,
@@ -345,7 +345,7 @@ reason: `/privacy/`, `/security/` and `/tos/` changed only above their footers, 
 `/privacy/1.20/` to `/privacy/1.23/`, `/security/1.1/`, `/tos/1.2/` and `/tos/1.3/`
 archives added since carry the same footer markup:
 
-- **Contact row, then badges** (28 pages): at 1250 and 504 px, 32.1 px above, 16 px to the
+- **Contact row, then badges** (29 pages): at 1250 and 504 px, 32.1 px above, 16 px to the
   Google Play badge on its right, and 29.6 px to the credit line below; at 320 px the row wraps,
   with 25.6 px above and 23.1 px to the Google Play badge below it.
 - **Legal block, then badges** (8 pages): at 1250 and 504 px, 28.9 px above, 16 px beside, and
