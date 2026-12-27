@@ -7,6 +7,8 @@ Os aplicativos são gratuitos na Google Play Store e na Apple App Store; alguns 
 ## Empresa
 
 - [Página inicial](https://www.lcv.dev/): produtos, plataforma, princípios e contato
+- [Sobre](https://www.lcv.dev/about/): a empresa, os produtos, o contato e as políticas
+- [Texto completo](https://www.lcv.dev/llms-full.txt): a apresentação inteira do site em um só arquivo
 - [GitHub](https://github.com/LCV-Ideas-Software): perfil oficial da organização
 
 ## Produtos

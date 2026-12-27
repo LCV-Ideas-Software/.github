@@ -1,0 +1,124 @@
+# LCV Ideas & Software: texto completo
+
+> Estúdio independente de software em São Paulo, Brasil. Publica aplicações web e aplicativos nativos para Android e iOS.
+
+Endereço: https://www.lcv.dev/
+Publicado em 01/05/2026. Atualizado em 26/12/2026.
+
+Os aplicativos são gratuitos na Google Play Store e na Apple App Store; alguns podem ter compras no aplicativo.
+
+## A empresa
+
+- Razão social: LEONARDO CARDOZO VARGAS TECNOLOGIA DA INFORMACAO LTDA
+- CNPJ: 66.584.678/0001-77
+- Inscrição municipal: 3039854
+- D-U-N-S: 583149431
+- Endereço: Rua Pais Leme, 215 Conj 1713 - Pinheiros, São Paulo - SP, CEP 05424-150
+- Fundador: Leonardo Cardozo Vargas (https://lcv-leo.lcv.dev)
+- Sobre a empresa: https://www.lcv.dev/about/
+- Perfil no GitHub: https://github.com/LCV-Ideas-Software
+- Google Play Store: https://play.google.com/store/apps/dev?id=8615566246127797211
+- Apple App Store: https://apps.apple.com/br/developer/leonardo-cardozo-vargas-tecnologia-da-informacao-ltda/id6838468283
+
+Aplicações públicas e ferramentas com repositórios de código privados. Toda mudança que escrevemos passa por revisão adversarial antes do push e pela revisão do pull request antes de chegar à produção.
+
+## Aplicações publicadas
+
+Aplicações web e aplicativos nativos para Android e iOS, publicados na Google Play Store e na Apple App Store. Os aplicativos são gratuitos, e alguns deles podem possuir compras in-app.
+
+### Calculadora Financeira para Android
+
+https://calculadora-android.lcv.dev/
+
+Simulador do custo real, em reais, de uma compra internacional: Kotlin com Jetpack Compose e Material 3, motor de cálculo em Kotlin puro no módulo `:core:calc`, cotações atrás de Retrofit/OkHttp com cache em Room e injeção com Hilt. Sem IA, sem anúncio e sem conta.
+
+### Maestro AI para Android
+
+https://maestro-android.lcv.dev/
+
+Escrita com vários agentes de AI, usando as chaves do próprio usuário para nove provedores: OpenAI, Anthropic (Claude), Google (Gemini), DeepSeek, xAI (Grok), Perplexity, Moonshot (Kimi), Z.ai (GLM) e Alibaba Cloud (Qwen).
+
+### Oráculo Celestial para Android
+
+https://astrologo-android.lcv.dev/
+
+Perfis de nascimento locais, mapas natais salvos e exportação nativa de PDF, sem conta. A análise do mapa por IA é paga pela Google Play Store; só para ela, o app pede login com Google, a fim de vincular a compra à sua conta e permitir recuperá-la. Detalhes na Política de Privacidade (https://www.lcv.dev/privacy/#google-user-data).
+
+### Calculadora Financeira para iPhone
+
+https://calculadora-ios.lcv.dev/
+
+O mesmo simulador, nativo para iPhone: Swift com SwiftUI, motor de cálculo e dados no pacote Swift `CalculadoraKit` e dados locais em SQLite. Sem IA, sem anúncio e sem conta.
+
+### Maestro AI para iPhone
+
+https://maestro-ios.lcv.dev/
+
+Uma AI escreve e outras revisam, com as chaves do próprio usuário para os mesmos nove provedores. As chaves ficam no Keychain do iPhone, e o texto final sai em Markdown, texto simples ou PDF.
+
+### Oráculo Celestial para iPhone
+
+https://astrologo-ios.lcv.dev/
+
+Mapa natal, trânsitos, sinastria e localidades calculados no iPhone, com PDFs gerados no aparelho, sem conta. A análise do mapa por IA é paga pela Apple App Store; só para ela, o app pede “Iniciar sessão com a Apple” ou login com Google. Detalhes na Política de Privacidade (https://www.lcv.dev/privacy/#analise-paga-ios).
+
+### Reflexos da Alma
+
+https://www.reflexosdaalma.blog
+
+Blog pessoal público com experiência de leitura moderna: smart-polling reader, chatbot público de AI contextualizado nos posts, comentários e ratings com moderação por sentimento e design accessibility-first.
+
+### Oráculo Celestial
+
+https://oraculo-celestial.app
+
+Mapas astrais completos com cálculos astrométricos determinísticos e auditáveis (roda natal SVG interativa, Casas Placidus, trânsitos, sinastria consentida) e interpretação narrada por AI.
+
+### Maestro Editorial AI
+
+https://maestro-app.lcv.dev
+
+Bancada editorial portátil para Windows com modelo estilo tribunal: quem redige não vota como revisor. Nove provedores de AI (OpenAI, Anthropic, Google, DeepSeek, xAI, Perplexity, Moonshot, Z.ai e Alibaba Cloud), citações ABNT estruturadas, auditoria de links e verificação de evidências web antes do texto final.
+
+Os aplicativos possuem conteúdo próprio da LCV Ideas & Software, que usa licença proprietária. As licenças e os avisos de terceiros permanecem preservados.
+
+## Plataforma compartilhada
+
+As aplicações web do portfólio rodam na Cloudflare e no Google Cloud Platform. Os aplicativos Android e iOS são nativos e mantêm seus dados locais no aparelho, salvo especificações diferenciadas como descritas na Política de Privacidade.
+
+- Frontend: React 19, Vite 8, TypeScript
+- Mobile (Android): Kotlin, Jetpack Compose, Material 3, Hilt, Room, Retrofit / OkHttp, Gradle
+- Mobile (iOS): Swift, SwiftUI, Xcode, Swift Package, SQLite, Firebase
+- Runtime e dados: Cloudflare Pages, Workers (Hono), D1 (SQLite), R2, Cron Triggers, Google Cloud Platform
+- Auth e anti-abuso: Cloudflare Access (Zero Trust JWT), Turnstile, GCP Natural Language
+- AI: Claude, Codex, Gemini (Vertex AI), Kimi (Moonshot), GLM (Z.ai), Qwen (Alibaba Cloud)
+- Integrações: Mercado Pago Checkout Pro, Google Play Billing, Resend, Slack, Linear
+- Qualidade e segurança: Vitest, Zod, Biome, CodeQL, Zizmor, OpenSSF Scorecard, Actions pinadas por SHA, Rulesets Enterprise
+- Desktop: Tauri 2 (Rust), React 19 + WebView2
+
+## Princípios de engenharia
+
+1. Fail closed: um portão que não consegue verificar recusa, nunca chuta.
+2. RED antes de GREEN: o teste que falha é metade da prova.
+3. Toda action externa pinada em SHA completo, toda dependência em lockfile.
+4. Nada chega à produção fora de um pull request mergeado em main.
+5. Revisão adversarial em múltiplas lentes antes de cada push nosso: achado aberto não mergeia.
+6. Evidência acima de narrativa: logs, SHAs e run IDs, ou não aconteceu.
+7. Da ideia à nuvem: essa é a jornada favorita da casa.
+
+## Contato
+
+- Contato geral: contato@lcv.dev
+- Suporte: suporte@lcv.dev
+- Privacidade: privacy@lcv.dev
+- Segurança: security@lcv.dev
+- Telefones: +55 (11) 5229-0077 e +55 (21) 99152-4643
+
+## Políticas
+
+O texto integral de cada política está na página dela, na versão em vigor.
+
+- Política de Privacidade: https://www.lcv.dev/privacy/
+- Termos dos Serviços: https://www.lcv.dev/tos/
+- Segurança: https://www.lcv.dev/security/
+- Exclusão de conta e de dados: https://www.lcv.dev/account-deletion/
